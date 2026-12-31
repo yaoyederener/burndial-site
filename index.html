@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172338">
+<title>燃历 BurnDial｜LGNS 燃烧计算器、600 天 gLGNS 归属日历与重置时钟</title>
+<meta name="description" content="输入 Polygon LGNS 燃烧数量与归属起算时间，查看 Anubis gLGNS 的 600 天线性归属日历、多笔理论累计 DAI 账面值及全球重置倒计时。免费本地计算，无需连接钱包，支持 CSV、日历与隐私时间票导出。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://burndial.org/">
+<link rel="alternate" hreflang="zh-CN" href="https://burndial.org/">
+<link rel="alternate" hreflang="en" href="https://burndial.org/en/burn-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://burndial.org/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="燃历 BurnDial">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="燃历 BurnDial｜给每一笔 LGNS 燃烧一张 600 天时间票">
+<meta property="og:description" content="600 格归属日历、多笔账面值计算与全球重置时钟。所有个人记录留在你的浏览器。">
+<meta property="og:url" content="https://burndial.org/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="燃历 BurnDial · 600 天归属日历">
+<meta name="twitter:description" content="从起算日到第 600 天，逐日查看理论归属账面值。">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication","@id":"https://burndial.org/#app",
+      "name":"燃历 BurnDial","url":"https://burndial.org/",
+      "description":"Polygon LGNS 燃烧与 Anubis gLGNS 600 天线性归属规划工具，支持多笔理论账面值计算、重置倒计时与本地导出。",
+      "applicationCategory":"FinanceApplication","operatingSystem":"Any",
+      "browserRequirements":"Requires JavaScript and SVG","inLanguage":"zh-CN",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "featureList":["600 天交互归属日历","多笔 LGNS 燃烧计算","UTC 重置倒计时","CSV 与 iCalendar 导出","隐私时间票"],
+      "dateModified":"2026-12-31"
+    },
+    {
+      "@type":"FAQPage","@id":"https://burndial.org/#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"LGNS 燃烧后多久归属完？","acceptedAnswer":{"@type":"Answer","text":"从确认的归属起算时间开始，按 600 天线性归属。每燃烧 1 LGNS 对应 1 DAI 账面价值，在 Anubis 链以 gLGNS 归属。"}},
+        {"@type":"Question","name":"多笔 LGNS 燃烧如何合并计算？","acceptedAnswer":{"@type":"Answer","text":"每笔按自己的起算时间独立计算，再将理论累计账面值相加。600 LGNS 已过 150 天，1200 LGNS 已过 30 天，合计为 210 DAI 账面值。"}},
+        {"@type":"Question","name":"LGNS 燃烧每天几点重置？","acceptedAnswer":{"@type":"Answer","text":"Polygon 燃烧网关每日 UTC 00:00，即北京时间 08:00 重置。每日总额度为 84,000 LGNS，最低燃烧数量为 500 LGNS。"}},
+        {"@type":"Question","name":"1 LGNS 对应 1 DAI 是否代表实际到账 1 DAI？","acceptedAnswer":{"@type":"Answer","text":"1 DAI 是归属计算所用的账面价值。实际归属资产为 gLGNS，实际数量、可领取状态与市场价值需要另行核实。"}},
+        {"@type":"Question","name":"燃历需要连接钱包吗？","acceptedAnswer":{"@type":"Answer","text":"无需连接钱包。计算在浏览器本地完成，个人记录仅保存在当前浏览器，可随时清除。"}}
+      ]
+    },
+    {
+      "@type":"BreadcrumbList","@id":"https://burndial.org/#breadcrumb",
+      "itemListElement":[{"@type":"ListItem","position":1,"name":"燃历 BurnDial","item":"https://burndial.org/"}]
+    }
+  ]
+}
+</script>
+<script src="/app.js" defer></script>
+</head>
+<body data-page="home" data-lang="zh">
+<a class="skip-link" href="#main">跳至计算工具</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<defs>
+<symbol id="i-mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-dasharray="1 3.18879" stroke-width="3"/><path d="M24 3v7m0 28v7M3 24h7m28 0h7" stroke="currentColor" stroke-width="1.5"/><path d="M25 10c2 8-5 10-2 15 3-2 5-5 5-7 8 9 3 17-4 17-8 0-11-9-5-16 0 4 1 5 2 5-2-5 4-9 4-14Z" fill="#E96435"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></g></symbol>
+</defs>
+</svg>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="/" aria-label="燃历 BurnDial 首页"><svg width="42" height="42" aria-hidden="true"><use href="#i-mark"/></svg><span>燃历 <b>BurnDial</b></span></a>
+<nav class="main-nav" aria-label="主导航"><a href="#calculator">归属计算</a><a href="#calendar">时间票</a><a href="#reset">重置时钟</a><a href="#method">计算方法</a></nav>
+<a class="language-switch" href="/en/burn-calculator/" lang="en" hreflang="en">EN <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+<main id="main" class="container">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-copy">
+<p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> POLYGON 137 <span aria-hidden="true">→</span> ANUBIS 6714</p>
+<h1 id="hero-title">每一笔燃烧，<br>都有自己的<em>时间刻度。</em></h1>
+<p class="hero-answer">每燃烧 1 LGNS 对应 1 DAI 账面价值，从确认的起算时间开始，分 600 天线性归属为 Anubis 链上的 gLGNS。</p>
+<p class="privacy-note"><svg width="16" height="16" aria-hidden="true"><use href="#i-lock"/></svg> 免费使用 · 无需钱包 · 记录仅留在本机</p>
+</div>
+<aside class="hero-dial" aria-label="归属周期示意，完整周期为六百天">
+<svg viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="dial-title">
+<title id="dial-title">600 天归属天文钟</title>
+<g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="112" stroke-width=".7"/><circle cx="120" cy="120" r="104" stroke-width="7" stroke-dasharray="1.1 4.34543"/><circle cx="120" cy="120" r="99" stroke-width="12" stroke-dasharray="1.6 24.31814"/><circle cx="120" cy="120" r="87" stroke-width=".7"/><circle cx="120" cy="120" r="76" stroke-dasharray="2 5" opacity=".5"/><path d="M120 0v27m0 186v27M0 120h27m186 0h27" stroke-width="1.3"/></g>
+<circle id="dial-progress" cx="120" cy="120" r="87" fill="none" stroke="#E96435" stroke-width="4" pathLength="600" stroke-dasharray="0 600" transform="rotate(-90 120 120)"/>
+<g fill="currentColor" text-anchor="middle" font-family="ui-monospace,monospace"><text x="120" y="77" font-size="9" letter-spacing="2">VESTING</text><text x="120" y="137" font-size="53" font-weight="600">600</text><text x="120" y="160" font-size="10" letter-spacing="4">DAYS</text></g>
+<g id="dial-hand" transform="rotate(0 120 120)"><path d="M120 12l-5 15h10Z" fill="#E96435"/><circle cx="120" cy="33" r="4" fill="#E96435"/></g>
+</svg>
+</aside>
+</section>
+<noscript><p class="notice">请启用 JavaScript 以生成时间票、进行本地计算和导出。下方计算公式与规则说明可直接阅读。</p></noscript>
+<div class="workspace">
+<section class="panel calculator-panel" id="calculator" aria-labelledby="calculator-title">
+<header class="section-head"><span class="section-no">01 / INPUT</span><h2 id="calculator-title">记下一笔燃烧</h2></header>
+<form id="burn-form" autocomplete="off">
+<label for="amount">燃烧数量 <span class="field-unit">LGNS</span></label>
+<div class="input-wrap"><input id="amount" name="amount" type="text" inputmode="decimal" pattern="[0-9]+([.][0-9]{1,9})?" maxlength="24" placeholder="600" required aria-describedby="amount-hint amount-error"><span aria-hidden="true">LGNS</span></div>
+<small id="amount-hint">最低 500 LGNS，最多 9 位小数。每日总额度 84,000 LGNS。</small>
+<p id="amount-error" class="field-error" role="alert" hidden></p>
+<label for="start-time">确认的归属起算时间</label>
+<input id="start-time" name="start" type="datetime-local" step="1" required aria-describedby="timezone-note">
+<small id="timezone-note">按设备当地时间输入 · <span id="local-timezone">自动识别时区</span></small>
+<button class="button primary" type="submit" id="add-burn"><svg width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg>加入时间票</button>
+<div class="button-row"><button type="button" class="button secondary" id="load-demo">载入两笔示例</button><button type="button" class="button text-button" id="clear-burns" disabled>清空记录</button></div>
+<p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+</form>
+<div class="portfolio">
+<div class="portfolio-head"><h3>我的记录 <span id="burn-count">0</span></h3><span class="local-badge">LOCAL</span></div>
+<p id="empty-state">还没有记录。添加一笔，或载入示例试算。</p>
+<ol id="burn-list" class="burn-list" aria-label="燃烧记录"></ol>
+<template id="burn-row-template"><li class="burn-row"><button type="button" class="burn-select" data-action="select"><strong data-field="amount"></strong><time data-field="start"></time></button><button type="button" class="remove-burn" data-action="remove" aria-label="删除这笔记录">×</button></li></template>
+</div>
+</section>
+<section class="ticket panel" id="calendar" aria-labelledby="ticket-title">
+<header class="ticket-head"><div><span class="section-no">02 / TIME TICKET</span><h2 id="ticket-title">600 天归属时间票</h2></div><span id="ticket-number" class="ticket-number">Nº 000</span></header>
+<div class="ticket-controls"><label for="burn-select">查看记录</label><select id="burn-select" disabled><option value="">等待添加记录</option></select></div>
+<div class="ticket-summary"><div><span>当前时间票进度</span><strong id="ticket-day">0 <small>/ 600 天</small></strong></div><output id="ticket-percent">0.00%</output></div>
+<div class="ticket-grid-wrap">
+<svg id="vesting-grid" class="vesting-grid" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="grid-title grid-desc" style="display:block;width:100%;height:auto">
+<title id="grid-title">600 天打孔日历</title>
+<desc id="grid-desc">每行 30 天，共 20 行。橙色代表已过时间。点击格子或使用下方日期滑块查看每日详情。</desc>
+<defs><pattern id="empty-punches" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="6.6" fill="none" stroke="currentColor" stroke-opacity=".23" stroke-width="1.4"/><circle cx="10" cy="10" r="1.25" fill="currentColor" opacity=".13"/></pattern></defs>
+<rect width="600" height="400" fill="url(#empty-punches)"/>
+<g id="grid-cells" data-columns="30" data-rows="20" data-days="600"></g>
+<rect id="grid-cursor" x="1" y="1" width="18" height="18" rx="4" fill="none" stroke="#397D72" stroke-width="2" pointer-events="none" visibility="hidden"/>
+</svg>
+</div>
+<div class="grid-legend"><span><i class="dot elapsed"></i>已过</span><span><i class="dot remaining"></i>待归属</span><span><i class="dot selected"></i>选中</span><span>30 × 20</span></div>
+<label class="day-selector" for="day-slider">查看第 <output id="selected-day" for="day-slider">1</output> 天</label>
+<input id="day-slider" type="range" min="1" max="600" step="1" value="1" disabled aria-describedby="day-detail">
+<div id="day-detail" class="day-detail" aria-live="polite"><time id="day-date">选择时间票后查看日期</time><span>截至当日的理论累计账面值</span><strong><output id="day-value">—</output> DAI</strong></div>
+<div class="ticket-stub"><span>起算 <time id="ticket-start">—</time></span><span>预计完成 <time id="ticket-end">—</time></span></div>
+</section>
+</div>
+<section class="panel results-panel" id="results" aria-labelledby="results-title">
+<header class="section-head"><span class="section-no">03 / PORTFOLIO</span><h2 id="results-title">合并归属进度</h2></header>
+<div class="projection-controls"><label for="as-of">计算截至</label><input type="datetime-local" id="as-of" step="1"><button type="button" class="button secondary" id="use-now">回到现在</button></div>
+<dl class="metrics" aria-live="polite">
+<div><dt>累计燃烧</dt><dd><output id="total-burned">0</output> <small>LGNS</small></dd></div>
+<div class="metric-accent"><dt>理论累计归属账面值</dt><dd><output id="total-vested">0</output> <small>DAI</small></dd></div>
+<div><dt>剩余账面值</dt><dd><output id="total-remaining">0</output> <small>DAI</small></dd></div>
+<div><dt>全部预计完成</dt><dd><time id="portfolio-end">—</time></dd></div>
+</dl>
+<div class="progress-row"><progress id="portfolio-progress" max="100" value="0" aria-label="合并账面值归属进度"></progress><output id="portfolio-percent">0.00%</output></div>
+<p class="fine-print">按每笔燃烧数量加权计算。账面值不等于实际 gLGNS 数量、链上可领取余额或市场价值。</p>
+<div class="export-actions">
+<button type="button" class="button secondary" id="export-csv" disabled><svg width="18" height="18" aria-hidden="true"><use href="#i-download"/></svg>导出 CSV</button>
+<button type="button" class="button secondary" id="export-ics" disabled><svg width="18" height="18" aria-hidden="true"><use href="#i-download"/></svg>完成日 .ics</button>
+<button type="button" class="button secondary" id="share-ticket" disabled>微信分享时间票</button>
+<button type="button" class="button text-button" id="print-ticket" disabled>打印</button>
+</div>
+<p id="export-status" role="status"></p>
+<a class="context-link" href="https://ailgns.dev/#/scan" target="_blank" rel="noopener noreferrer">去 Anubis 核对实际链上记录 <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<small>前往 AiLGNS 独立社区非托管工具与 OTC 平台，非官方站点。不会附带你的计算数据。</small>
+</section>
+<section class="reset-panel panel" id="reset" aria-labelledby="reset-title">
+<div class="reset-clock">
+<span class="section-no">04 / GLOBAL RESET</span><h2 id="reset-title">距离下一次燃烧重置</h2>
+<time id="countdown" class="countdown" role="timer" aria-live="off">--:--:--</time>
+<p>每日 UTC 00:00 <span aria-hidden="true">·</span> 北京时间 08:00</p>
+<p>下次当地重置 <time id="next-reset">正在读取设备时间</time></p>
+<button type="button" class="button secondary" id="reset-ics"><svg width="18" height="18" aria-hidden="true"><use href="#i-download"/></svg>添加每日提醒 .ics</button>
+</div>
+<div class="reset-rules">
+<h3>参与前，先核对数量</h3>
+<dl class="rule-list"><div><dt>单笔最低</dt><dd>500 LGNS</dd></div><div><dt>每日全网总额度</dt><dd>84,000 LGNS</dd></div></dl>
+<form id="quota-form"><label for="quota-amount">计划燃烧数量（LGNS）</label><div class="inline-form"><input type="text" inputmode="decimal" id="quota-amount" pattern="[0-9]+([.][0-9]{1,9})?" maxlength="24" placeholder="500" required><button class="button primary" type="submit">检查数量</button></div><output id="quota-result" role="status" for="quota-amount"></output></form>
+<p class="fine-print">倒计时依据设备时钟计算。数量检查仅比较规则上下限，无法确认实时剩余额度或参与成功率。</p>
+<a class="context-link" href="https://ailgns.dev/#/power" target="_blank" rel="noopener noreferrer">查看社区燃烧与算力辅助工具 <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<small>AiLGNS · 独立社区非托管工具与 OTC 平台，非官方站点。</small>
+</div>
+</section>
+<section class="method-section" id="method" aria-labelledby="method-title">
+<header class="section-head"><span class="section-no">05 / METHODOLOGY</span><h2 id="method-title">一张时间票怎么算？</h2></header>
+<div class="method-grid">
+<article><h3>一笔一条时间线</h3><p>以确认的归属起算时间为第 0 天。每满 24 小时计一天，不足一天按实际经过时间折算。起算前按零计，第 600 天后按完整账面值计。</p><p class="formula">理论累计账面值（DAI）<br>= 燃烧数量（LGNS） × min(1, max(0, 已过秒数 ÷ 51,840,000))</p></article>
+<article><h3>两笔燃烧的可复算示例</h3><table><caption>同一查询时刻的累计账面值</caption><thead><tr><th scope="col">燃烧数量</th><th scope="col">已过天数</th><th scope="col">账面值</th></tr></thead><tbody><tr><td>600 LGNS</td><td>150 天</td><td>150 DAI</td></tr><tr><td>1,200 LGNS</td><td>30 天</td><td>60 DAI</td></tr></tbody><tfoot><tr><th scope="row" colspan="2">合计</th><td>210 DAI</td></tr></tfoot></table></article>
+</div>
+<details class="contract-details"><summary>规则版本与链上地址</summary>
+<p>规则版本 <time datetime="2026-12-31">2026-12-31</time>。本站按已列出的网关规则进行静态推算，不读取实时合约状态。参与前请独立核对网络、地址和最新规则。</p>
+<dl class="addresses">
+<div><dt>Polygon · Chain ID 137 · LGNS（9 位小数）</dt><dd><code>0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01</code></dd></div>
+<div><dt>Polygon · gLGNS 燃烧网关</dt><dd><code id="gateway-address">0x0e2B1AD54dfd25D9BB09B6244B5975D1098cdF24</code> <button type="button" class="button secondary" id="copy-gateway" data-copy-target="gateway-address">复制地址</button><span id="copy-status" role="status"></span></dd></div>
+<div><dt>Anubis · Chain ID 6714 · gLGNS（18 位小数）</dt><dd><code>0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</code></dd></div>
+</dl>
+<p>Anubis 使用 DAI（gasDAI）支付 Gas。gLGNS 卖出税为 2%，本工具仅计算归属账面值，不模拟交易或扣除卖出税。</p>
+<a class="context-link" href="https://ailgns.dev" target="_blank" rel="noopener noreferrer">探索 AiLGNS 独立社区非托管工具与 OTC 平台 ↗</a>
+</details>
+</section>
+<section class="guide-section" aria-labelledby="guide-title"><h2 id="guide-title">沿着时间线，读懂每一步</h2>
+<nav class="guide-grid" aria-label="燃烧与归属指南">
+<a href="/zh/burn-calculator/"><span>01</span><strong>LGNS 燃烧计算器</strong><small>从最低 500 LGNS 开始试算 ↗</small></a>
+<a href="/zh/vesting-calendar/"><span>02</span><strong>600 天归属日历</strong><small>查询任意一天的理论进度 ↗</small></a>
+<a href="/zh/reset-time/"><span>03</span><strong>全球燃烧重置时间</strong><small>换算 UTC 与当地时间 ↗</small></a>
+<a href="/zh/book-value/"><span>04</span><strong>DAI 账面值说明</strong><small>区分归属数量与市场价值 ↗</small></a>
+</nav></section>
+<section class="faq-section" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">常见问题</h2>
+<details><summary>LGNS 燃烧后多久归属完？</summary><p>从确认的归属起算时间开始，按 600 天线性归属。每燃烧 1 LGNS 对应 1 DAI 账面价值，在 Anubis 链以 gLGNS 归属。</p></details>
+<details><summary>多笔 LGNS 燃烧如何合并计算？</summary><p>每笔按自己的起算时间独立计算，再将理论累计账面值相加。600 LGNS 已过 150 天，1200 LGNS 已过 30 天，合计为 210 DAI 账面值。</p></details>
+<details><summary>LGNS 燃烧每天几点重置？</summary><p>Polygon 燃烧网关每日 UTC 00:00，即北京时间 08:00 重置。每日总额度为 84,000 LGNS，最低燃烧数量为 500 LGNS。</p></details>
+<details><summary>1 LGNS 对应 1 DAI 是否代表实际到账 1 DAI？</summary><p>1 DAI 是归属计算所用的账面价值。实际归属资产为 gLGNS，实际数量、可领取状态与市场价值需要另行核实。</p></details>
+<details><summary>燃历需要连接钱包吗？</summary><p>无需连接钱包。计算在浏览器本地完成，个人记录仅保存在当前浏览器，可随时清除。清除浏览器站点数据也会删除记录，请按需提前导出。</p></details>
+</section>
+</main>
+<dialog id="share-dialog" aria-labelledby="share-title">
+<div class="dialog-head"><h2 id="share-title">微信分享时间票</h2><form method="dialog"><button class="dialog-close" aria-label="关闭分享窗口">×</button></form></div>
+<p>默认隐藏金额。保存竖版图片后，可在微信中自行分享。</p>
+<label class="check-row"><input type="checkbox" id="share-show-amount"> 在图片中显示我的金额</label>
+<canvas id="share-canvas" width="1080" height="1620" style="display:block;width:100%;max-width:360px;height:auto;margin:auto" aria-label="竖版时间票预览"></canvas>
+<button type="button" class="button primary" id="save-share">保存时间票 PNG</button><p id="share-status" role="status"></p>
+</dialog>
+<dialog id="clear-dialog" aria-labelledby="clear-title">
+<h2 id="clear-title">清空全部本地记录？</h2><p>此操作无法撤销。已导出的文件不会受到影响。</p>
+<form method="dialog" class="button-row"><button class="button secondary" value="cancel" autofocus>保留记录</button><button class="button primary" id="confirm-clear" value="confirm">确认清空</button></form>
+</dialog>
+<footer class="site-footer"><div class="container">
+<div class="footer-brand"><svg width="32" height="32" aria-hidden="true"><use href="#i-mark"/></svg><strong>燃历 BurnDial</strong><span>© 2026 · burndial.org</span></div>
+<p>燃历与 ailgns.dev 均为独立社区建设的非托管工具，均非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方网站。ailgns.dev 另提供社区 OTC 服务。</p>
+<p>本站仅提供时间规划与理论账面值计算，不执行交易、不托管资产、不提供收益预测或投资建议。请勿向任何人披露私钥或助记词。</p>
+<p class="footer-meta">规则版本 <time datetime="2026-12-31">2026-12-31</time> · 本地计算 · <a href="#main">回到顶部 ↑</a></p>
+</div></footer>
+</body>
+</html>

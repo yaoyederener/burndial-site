@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LGNS 燃烧计算器｜500 LGNS 怎么算？600 天归属账面值 · 燃历 BurnDial</title>
+  <meta name="description" content="输入 Polygon LGNS 燃烧数量和已归属天数，计算 Anubis gLGNS 的理论累计归属账面值。含最低 500 LGNS、每日 84,000 LGNS 总额度、燃烧网关地址及分阶段算例。">
+  <meta name="theme-color" content="#F5F0E6">
+  <link rel="canonical" href="https://burndial.org/zh/burn-calculator/">
+  <link rel="alternate" hreflang="zh-CN" href="https://burndial.org/zh/burn-calculator/">
+  <link rel="alternate" hreflang="en" href="https://burndial.org/en/burn-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://burndial.org/zh/burn-calculator/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="燃历 BurnDial">
+  <meta property="og:title" content="LGNS 燃烧计算器｜600 天线性归属怎么算？">
+  <meta property="og:description" content="从最低 500 LGNS 开始，按已过天数计算理论归属账面值，查看第 30、150、300 和 600 天的结果。">
+  <meta property="og:url" content="https://burndial.org/zh/burn-calculator/">
+  <meta property="article:modified_time" content="2026-12-31">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {
+        "@type":["Article","TechArticle"],
+        "@id":"https://burndial.org/zh/burn-calculator/#article",
+        "mainEntityOfPage":"https://burndial.org/zh/burn-calculator/",
+        "headline":"LGNS 燃烧计算器：500 LGNS 的 600 天归属账面值怎么算？",
+        "description":"每燃烧 1 LGNS 对应 1 DAI 账面价值，在 Anubis 上以 gLGNS 形式分 600 天线性归属。",
+        "inLanguage":"zh-CN","dateModified":"2026-12-31",
+        "author":{"@type":"Organization","name":"燃历 BurnDial","url":"https://burndial.org/"}
+      },
+      {
+        "@type":"BreadcrumbList",
+        "itemListElement":[
+          {"@type":"ListItem","position":1,"name":"燃历","item":"https://burndial.org/"},
+          {"@type":"ListItem","position":2,"name":"LGNS 燃烧计算器","item":"https://burndial.org/zh/burn-calculator/"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    .bc{max-width:820px;margin:auto;padding:0 clamp(16px,5vw,44px) 36px;color:#172338;line-height:1.8;overflow-wrap:anywhere}
+    .bc nav,.bc form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .bc nav{justify-content:space-between;padding:16px 0;border-bottom:1px solid #17233840}
+    .bc a{color:#28665d;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+    .bc h1,.bc h2{font-family:"Songti SC","STSong",serif;line-height:1.35}
+    .bc h1{font-size:clamp(1.8rem,5vw,2.8rem);margin:12px 0}
+    .bc section,.bc footer{margin-top:30px;padding-top:18px;border-top:1px dashed #17233855}
+    .bc .answer{border-left:4px solid #e96435;padding:12px 16px;background:#e9643510}
+    .bc form{align-items:end}.bc label{flex:1 1 160px;min-width:0}
+    .bc input,.bc button{box-sizing:border-box;min-height:48px;border:1px solid #397d72;border-radius:7px;padding:10px 14px;font:inherit}
+    .bc input{width:100%;display:block;background:#fffdf7;color:#172338;font:16px monospace}
+    .bc button{background:#172338;color:#fff;cursor:pointer}
+    .bc output{display:block;margin:16px 0;padding:16px;background:#172338;color:#f5f0e6;border-radius:8px;font:600 1.1rem/1.7 monospace}
+    .bc table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+    .bc th,.bc td{text-align:right;padding:10px 4px;border-bottom:1px solid #17233825}
+    .bc th:first-child,.bc td:first-child{text-align:left}.bc code{white-space:normal;word-break:break-all}
+    .bc small,.bc footer{font-size:.88rem;color:#435366}body{margin:0;background:#f5f0e6}
+  </style>
+</head>
+<body>
+  <div class="bc">
+    <nav aria-label="主导航"><a href="/"><img src="/favicon.svg" width="32" height="32" alt="">　燃历 BurnDial</a><a href="/en/burn-calculator/" lang="en" hreflang="en">English ↗</a></nav>
+    <main>
+      <article>
+        <header>
+          <p><small>POLYGON 137　→　ANUBIS 6714　／　计算手册 01</small></p>
+          <h1>LGNS 燃烧计算器</h1>
+          <p class="answer">每燃烧 1 LGNS 对应 1 DAI 账面价值，在 Anubis 上以 gLGNS 形式分 600 天线性归属。最低燃烧 500 LGNS。</p>
+        </header>
+        <section aria-labelledby="calc-title">
+          <h2 id="calc-title">这笔燃烧，已归属多少？</h2>
+          <p>从确认的归属起算时间开始计时。每满 24 小时计一天，可输入小数天数。</p>
+          <form id="burn-form">
+            <label>燃烧数量（LGNS）<input id="amount" inputmode="decimal" value="500" required maxlength="15" autocomplete="off"></label>
+            <label>已过天数<input id="days" inputmode="decimal" value="150" required maxlength="16" autocomplete="off"></label>
+            <button type="submit">计算账面值</button>
+          </form>
+          <output id="result" for="amount days" aria-live="polite">理论累计归属 125 DAI　·　进度 25%</output>
+          <small>仅在浏览器本地计算，结果最多保留 9 位小数。无需连接钱包，不读取链上余额。</small>
+          <noscript><p>启用 JavaScript 可修改参数计算，也可使用下方公式手算。</p></noscript>
+        </section>
+        <section>
+          <h2>500 LGNS 的 600 天时间表</h2>
+          <p><strong>理论累计归属账面值（DAI）＝燃烧数量（LGNS）× min(1, max(0, 已过天数 ÷ 600))</strong></p>
+          <p>以 500 LGNS 为例，满 150 天时，500 × 150 ÷ 600 ＝ 125 DAI，剩余待归属账面值为 375 DAI。</p>
+          <table>
+            <caption>单笔燃烧 500 LGNS · 理论累计值</caption>
+            <thead><tr><th scope="col">已过天数</th><th scope="col">归属进度</th><th scope="col">账面值（DAI）</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0 天</th><td>0%</td><td>0</td></tr>
+              <tr><th scope="row">30 天</th><td>5%</td><td>25</td></tr>
+              <tr><th scope="row">150 天</th><td>25%</td><td>125</td></tr>
+              <tr><th scope="row">300 天</th><td>50%</td><td>250</td></tr>
+              <tr><th scope="row">600 天</th><td>100%</td><td>500</td></tr>
+            </tbody>
+          </table>
+          <p>起算前按零计算，满 600 天后累计值封顶。多笔燃烧分别使用各自的起算时间，再将结果相加。</p>
+          <a href="/zh/vesting-calendar/">按起算日期查看 600 天归属日历 →</a>
+        </section>
+        <section>
+          <h2>燃烧前，核对 Polygon 网关</h2>
+          <p>Polygon（链 ID 137）燃烧网关合约</p>
+          <code>0x0e2B1AD54dfd25D9BB09B6244B5975D1098cdF24</code>
+          <p>单笔最低 <strong>500 LGNS</strong>，每日全网总额度 <strong>84,000 LGNS</strong>。每日 UTC 00:00（北京时间 08:00）重置。总额度不能用于推断实时剩余额度或参与成功率。</p>
+          <a href="https://ailgns.dev/#/power" target="_blank" rel="noopener noreferrer">查看 AiLGNS 社区燃烧与算力辅助工具 ↗</a>
+        </section>
+        <section>
+          <h2>125 DAI 就是到账 125 gLGNS 吗？</h2>
+          <p>不能这样换算。125 DAI 表示理论累计归属账面值，不能据此推算实际 gLGNS 数量、可领取余额或市场价值。实际记录需在 Anubis（链 ID 6714）核对。</p>
+          <a href="https://ailgns.dev/#/scan" target="_blank" rel="noopener noreferrer">去 Anubis 浏览器核对实际链上记录 ↗</a>
+          <p><small>以上外链均前往 ailgns.dev，独立社区建设的非托管工具与 OTC 平台。链接不携带你的计算参数。</small></p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p>燃历 BurnDial · 网关规则版本 <time datetime="2026-12-31">2026-12-31</time></p>
+      <p>本站与 ailgns.dev 均为独立社区非托管工具，均非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官网。本站不代办燃烧，不索取私钥或助记词。计算结果仅供时间规划，不构成收益预测或投资建议。</p>
+    </footer>
+  </div>
+  <script type="module">
+    const form=document.querySelector('#burn-form'), result=document.querySelector('#result');
+    const unit=1000000000n;
+    function parseFixed(value){
+      const [whole,fraction='']=value.split('.');
+      return BigInt(whole)*unit+BigInt(fraction.padEnd(9,'0'));
+    }
+    function format(value){
+      return (value/unit).toLocaleString('zh-CN')+('.'+String(value%unit).padStart(9,'0')).replace(/0+$/,'').replace(/\.$/,'');
+    }
+    function calculate(event){
+      event.preventDefault();
+      const amount=form.querySelector('#amount').value.trim(), days=form.querySelector('#days').value.trim();
+      const valid=/^\d+(?:\.\d{1,9})?$/;
+      if(!valid.test(amount)||!valid.test(days)){
+        result.textContent='请输入非负数字，最多保留 9 位小数。';return;
+      }
+      const quantity=parseFixed(amount), elapsed=parseFixed(days), duration=600n*unit;
+      if(quantity<500n*unit||quantity>84000n*unit){
+        result.textContent='单笔最低 500 LGNS，且不能超过每日全网总额度 84,000 LGNS。';return;
+      }
+      const time=elapsed>duration?duration:elapsed;
+      const vested=(quantity*time+duration/2n)/duration;
+      const progress=(time*100n*unit+duration/2n)/duration;
+      result.textContent=`理论累计归属 ${format(vested)} DAI　·　进度 ${format(progress)}%`;
+    }
+    form.addEventListener('submit',calculate);
+    form.addEventListener('input',()=>{result.textContent='参数已修改，请重新计算。';});
+  </script>
+</body>
+</html>

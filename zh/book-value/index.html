@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172338">
+<title>1 LGNS = 1 DAI 账面价值是什么意思？与 gLGNS 市价和 2% 卖出税的区别 | 燃历 BurnDial</title>
+<meta name="description" content="厘清 Polygon LGNS 燃烧 600 天线性归属中的 1 DAI 账面价值定义：它不等于直接到账 1 DAI 现金，也不等于市场价格；Anubis 链 gLGNS 卖出时另存在 2% DEX 卖出税。">
+<link rel="canonical" href="https://burndial.org/zh/book-value/">
+<link rel="alternate" hreflang="zh-CN" href="https://burndial.org/zh/book-value/">
+<link rel="alternate" hreflang="en" href="https://burndial.org/en/burn-calculator/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"1 LGNS = 1 DAI 账面价值与 gLGNS 实际数量、市价及 2% 卖出税的区别","url":"https://burndial.org/zh/book-value/","inLanguage":"zh-CN","dateModified":"2026-12-31"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"燃历 BurnDial","item":"https://burndial.org/"},{"@type":"ListItem","position":2,"name":"DAI 账面值说明","item":"https://burndial.org/zh/book-value/"}]}]}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="/"><span>燃历 <b>BurnDial</b></span></a>
+<nav class="main-nav"><a href="/">返回时间票</a><a href="/zh/burn-calculator/">燃烧计算</a><a href="/zh/vesting-calendar/">600 天日历</a><a href="/zh/reset-time/">重置时钟</a></nav>
+<a class="language-switch" href="/en/burn-calculator/" lang="en">EN ↗</a>
+</div></header>
+<main class="container">
+<section class="panel">
+<p class="section-no">04 / BOOK VALUE VS MARKET PRICE</p>
+<h1>1 LGNS = 1 DAI 账面价值是什么意思？</h1>
+<p class="hero-answer"><strong>直接回答：</strong>「1 LGNS = 1 DAI」仅是燃烧合约记账用的<strong>600 天线性归属账面口径</strong>，并不代表到期直接发放 1 DAI，也不构成收益承诺。Anubis 链（6714）实际归属资产为 gLGNS（<code>0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</code>，18 位小数），且在 DEX 卖出时存在 2% 卖出税。</p>
+<table>
+<caption>三类口径严格区分表</caption>
+<thead><tr><th>概念</th><th>含义</th><th>是否等于市场成交价</th></tr></thead>
+<tbody>
+<tr><td>理论归属账面值 (DAI)</td><td>燃烧 LGNS 数量 × min(1, 已过时间 / 600 天)</td><td>否（仅记账进度）</td></tr>
+<tr><td>链上可领取 gLGNS</td><td>由 Anubis 归属合约实际结算并可领取的代币数量</td><td>需以链上合约为准</td></tr>
+<tr><td>二级市场净到手</td><td>受实时行情、池子深度、滑点及 2% gLGNS 卖出税影响</td><td>实时波动</td></tr>
+</tbody>
+</table>
+<p><a class="context-link" href="https://ailgns.dev" target="_blank" rel="noopener noreferrer">探索 AiLGNS 独立社区非托管工具与 OTC 平台 ↗</a></p>
+<p><small>燃历 BurnDial 与 ailgns.dev 均为独立社区非托管工具，非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方站点。不预测收益，不索取私钥。</small></p>
+</section>
+</main>
+<footer class="site-footer"><div class="container"><p>© 2026 燃历 BurnDial · <a href="/">返回 600 天时间票工作台</a></p></div></footer>
+</body>
+</html>

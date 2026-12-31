@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172338">
+<title>BurnDial — Polygon LGNS Burn Calculator &amp; 600-Day Anubis gLGNS Vesting Calendar</title>
+<meta name="description" content="Calculate 600-day linear gLGNS book-value vesting from Polygon LGNS burns (500 LGNS min, 84,000 daily cap resetting UTC 00:00). Local browser math, zero wallet connection.">
+<link rel="canonical" href="https://burndial.org/en/burn-calculator/">
+<link rel="alternate" hreflang="zh-CN" href="https://burndial.org/">
+<link rel="alternate" hreflang="en" href="https://burndial.org/en/burn-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://burndial.org/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Polygon LGNS Burn Calculator & 600-Day Anubis gLGNS Linear Vesting Schedule","url":"https://burndial.org/en/burn-calculator/","inLanguage":"en","dateModified":"2026-12-31"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BurnDial","item":"https://burndial.org/"},{"@type":"ListItem","position":2,"name":"LGNS Burn Calculator (EN)","item":"https://burndial.org/en/burn-calculator/"}]}]}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="/"><span>燃历 <b>BurnDial</b></span></a>
+<nav class="main-nav"><a href="/">600-Day Ticket</a><a href="/zh/burn-calculator/">中文计算器</a><a href="/zh/reset-time/">UTC Reset</a></nav>
+<a class="language-switch" href="/" lang="zh-CN">中文 ↗</a>
+</div></header>
+<main class="container">
+<section class="panel">
+<p class="section-no">ENGLISH GUIDE · POLYGON 137 → ANUBIS 6714</p>
+<h1>Polygon LGNS Burn &amp; 600-Day gLGNS Vesting Calculator</h1>
+<p class="hero-answer"><strong>Direct answer:</strong> Burning LGNS on the Polygon gateway (<code>0x0e2B1AD54dfd25D9BB09B6244B5975D1098cdF24</code>) uses a <strong>500 LGNS minimum</strong> and an <strong>84,000 LGNS daily cap</strong> resetting at <strong>UTC 00:00 (08:00 Beijing Time)</strong>. Each burned LGNS maps to 1 DAI book value vested linearly over 600 days in gLGNS on Anubis Chain (6714).</p>
+<h2>Worked Multi-Burn Book Value Example</h2>
+<p>Formula: <code>vested_book_DAI = burned_LGNS × clamp(elapsed_seconds / 51,840,000, 0, 1)</code>. For example, 600 LGNS elapsed 150 days (150 DAI) plus 1,200 LGNS elapsed 30 days (60 DAI) equals <strong>210 DAI</strong> combined theoretical book value. Book value is not live market price, guaranteed payout, or post-tax proceeds (gLGNS has a 2% DEX sell tax on Anubis).</p>
+<h2>Verified Addresses &amp; Next Steps</h2>
+<ul>
+<li>Polygon LGNS (9 decimals): <code>0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01</code></li>
+<li>Polygon Burn Gateway: <code>0x0e2B1AD54dfd25D9BB09B6244B5975D1098cdF24</code></li>
+<li>Anubis gLGNS (18 decimals, 2% DEX sell tax): <code>0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</code></li>
+<li>Anubis Official RPC Priority: <code>https://rpc.anubispace.org</code> → <code>rpc4</code> → <code>rpc2</code> → <code>rpc3</code> (community backup <code>https://rpc.ailgns.dev</code> strictly last)</li>
+</ul>
+<p><a class="context-link" href="https://ailgns.dev/#/scan" target="_blank" rel="noopener noreferrer">Verify actual on-chain records on Anubis via ailgns.dev/#/scan ↗</a></p>
+<p><small>BurnDial and ailgns.dev are independent community non-custodial utilities, NOT official websites of Origin DeFi, AWAKE HELIX, or Anubis Chain.</small></p>
+</section>
+</main>
+<footer class="site-footer"><div class="container"><p>© 2026 BurnDial · burndial.org · <a href="/">Open Interactive 600-Day Ticket</a></p></div></footer>
+</body>
+</html>

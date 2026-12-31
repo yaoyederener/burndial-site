@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>gLGNS 600 天归属日历｜LGNS 燃烧释放日期与计算公式 · 燃历 BurnDial</title>
+  <meta name="description" content="LGNS 燃烧后多久归属完？按确认的起算时间计算 gLGNS 的 600 天线性归属进度、预计完成日和多笔累计 DAI 账面值，了解账面价值与市场价值的区别。">
+  <link rel="canonical" href="https://burndial.org/zh/vesting-calendar/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="theme-color" content="#F5F0E6">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="燃历 BurnDial">
+  <meta property="og:title" content="gLGNS 的 600 天归属日历怎么算？">
+  <meta property="og:description" content="从第 0 天到第 600 天，用两笔燃烧记录算清理论累计归属账面值与预计完成日。">
+  <meta property="og:url" content="https://burndial.org/zh/vesting-calendar/">
+  <meta property="article:modified_time" content="2026-12-31">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {
+        "@type":"Article",
+        "@id":"https://burndial.org/zh/vesting-calendar/#article",
+        "headline":"gLGNS 的 600 天归属日历怎么算？",
+        "description":"按每笔 LGNS 燃烧记录的归属起算时间，计算线性归属进度、理论累计 DAI 账面值与预计完成日。",
+        "inLanguage":"zh-CN",
+        "dateModified":"2026-12-31",
+        "mainEntityOfPage":"https://burndial.org/zh/vesting-calendar/",
+        "author":{"@type":"Organization","name":"燃历 BurnDial","url":"https://burndial.org/"}
+      },
+      {
+        "@type":"BreadcrumbList",
+        "itemListElement":[
+          {"@type":"ListItem","position":1,"name":"燃历首页","item":"https://burndial.org/"},
+          {"@type":"ListItem","position":2,"name":"600 天归属日历","item":"https://burndial.org/zh/vesting-calendar/"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    body{margin:0;background:#f5f0e6;color:#172338;font:17px/1.85 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+    .guide{width:min(760px,calc(100% - 40px));margin:auto;padding:24px 0 48px;overflow-wrap:anywhere}
+    .guide nav,.guide footer,.stamp{font-size:14px;color:#495867}
+    .guide a{display:inline-flex;align-items:center;min-height:44px;color:#25665d;text-underline-offset:5px}
+    .guide h1,.guide h2{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;line-height:1.35}
+    .guide h1{font-size:clamp(30px,5vw,46px);margin:12px 0 24px}
+    .guide h2{font-size:24px;margin:36px 0 12px}
+    .guide p{margin:12px 0}
+    .answer,.formula{padding:18px 20px;background:#fffaf0;border-left:4px solid #e96435}
+    .formula,.stamp,.guide td{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+    .formula{border-color:#397d72;font-size:16px}
+    .guide table{width:100%;border-collapse:collapse;font-size:clamp(14px,2.5vw,17px)}
+    .guide th,.guide td{text-align:right;padding:10px 4px;border-bottom:1px solid #c9c4b8}
+    .guide th:first-child,.guide td:first-child{text-align:left}
+    .guide .cta{background:#172338;color:#fffaf0;padding:4px 18px;border-radius:5px;text-decoration:none}
+    .guide footer{margin-top:32px;padding-top:18px;border-top:1px dashed #918e87}
+  </style>
+</head>
+<body>
+  <main class="guide">
+    <nav aria-label="面包屑"><a href="/">燃历 BurnDial</a>　/　600 天归属日历</nav>
+    <article>
+      <header>
+        <p class="stamp">POLYGON 137 → ANUBIS 6714　/　600 DAYS</p>
+        <h1>gLGNS 的 600 天归属日历怎么算？</h1>
+        <p class="answer">每燃烧 1 LGNS 对应 1 DAI 账面价值，从确认的归属起算时刻起，在 Anubis 上以 gLGNS 线性归属，满 600 天完成。</p>
+      </header>
+      <h2>先确定起算时刻，再算进度</h2>
+      <p>为每笔 Polygon 燃烧记录填写已确认的归属起算时间，并选定查询时刻。两个时刻统一到同一时区后，按实际经过的时间计算，每 24 小时计 1 天，保留不足一天的部分。</p>
+      <div class="formula">
+        归属比例 = min(1, max(0, 已过天数 ÷ 600))<br>
+        理论累计账面值（DAI）= 燃烧数量（LGNS）× 归属比例<br>
+        预计完成时刻 = 起算时刻 + 600 × 24 小时
+      </div>
+      <p>起算前和第 0 天起点的进度为 0%。满 300 天归属 50%，满 600 天归属 100%，此后不再增加。网关每日北京时间 08:00 重置额度，不能用这个时间代替个人归属起点。</p>
+      <h2>两笔燃烧，为什么合计是 210 DAI？</h2>
+      <p>在同一个查询时刻，第一笔已过 150 天，第二笔已过 30 天。分别计算每笔的账面值，再相加。</p>
+      <table>
+        <thead><tr><th scope="col">燃烧量 LGNS</th><th scope="col">归属比例</th><th scope="col">账面值 DAI</th></tr></thead>
+        <tbody>
+          <tr><td>600</td><td>150 ÷ 600 = 25%</td><td>150</td></tr>
+          <tr><td>1,200</td><td>30 ÷ 600 = 5%</td><td>60</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">合计 1,800</th><td>约 11.67%</td><td><strong>210</strong></td></tr></tfoot>
+      </table>
+      <p>合并进度为 210 ÷ 1,800 ≈ 11.67%。第一笔还需 450 天，第二笔还需 570 天，因此两笔全部归属完成还需 570 天。</p>
+      <p><a class="cta" href="/">打开燃历，生成我的 600 天时间票 →</a></p>
+      <h2>账面值能直接当作市值吗？</h2>
+      <p>不能。示例中的 210 DAI 是按规则计算的理论累计账面值，不代表收到 210 DAI、持有 210 枚 gLGNS 或当前可领取的数量。市场价值取决于实际持有数量与当时的市场价格。</p>
+      <p>核对实际 gLGNS 数量和归属记录时，可前往 <a href="https://ailgns.dev/#/scan" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">AiLGNS 的 Anubis 链上浏览器 ↗</a>。可领取状态以链上实际情况为准。</p>
+      <h2>规则与适用范围</h2>
+      <p>本页采用 Polygon（链 ID 137）LGNS 燃烧网关的 600 天线性归属规则，归属资产为 Anubis（链 ID 6714）上的 gLGNS。</p>
+      <p>Polygon 燃烧网关<br><code>0x0e2B1AD54dfd25D9BB09B6244B5975D1098cdF24</code></p>
+      <p class="stamp">规则版本及更新日期　<time datetime="2026-12-31">2026-12-31</time></p>
+    </article>
+    <footer>
+      <p>燃历 BurnDial 与 ailgns.dev 均为独立社区非托管工具，后者亦提供 OTC 服务。两站均非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官网。</p>
+      <p>本页仅用于时间规划，不预测收益。无需连接钱包，外链不会携带个人金额或日历记录。</p>
+    </footer>
+  </main>
+</body>
+</html>
