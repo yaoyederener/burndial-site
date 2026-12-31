@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polygon LGNS 燃烧前 7 项核对清单：500 LGNS 门槛、84,000 上限与 600 天释放避坑指南 | 燃历 BurnDial</title>
+  <meta name="description" content="Polygon LGNS 燃烧前核对网络、合约、代币精度、500 LGNS 最低门槛、每日 84,000 LGNS 上限、北京时间 08:00 重置、600 天线性释放及 Anubis RPC 顺序。">
+  <link rel="canonical" href="https://burndial.org/zh/burn-checklist/">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    .container, .panel, .header-inner, .main-nav { min-width: 0; max-width: 100%; }
+    .header-inner, .main-nav { flex-wrap: wrap; }
+    .panel { overflow-wrap: anywhere; }
+    .panel code { white-space: normal; overflow-wrap: anywhere; }
+    .panel li { margin-block: .65rem; }
+    .panel ol { padding-inline-start: 1.5rem; }
+    .panel table { width: 100%; min-width: 32rem; border-collapse: collapse; }
+    .panel th, .panel td { padding: .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid currentColor; }
+    .panel details { margin-block: 1rem; }
+    .panel summary { cursor: pointer; font-weight: 600; }
+    @media (max-width: 480px) {
+      .header-inner, .main-nav { display: flex; gap: .75rem; height: auto; }
+      .main-nav { order: 3; width: 100%; white-space: normal; }
+      .panel h1 { font-size: 1.75rem; line-height: 1.35; }
+      .panel code { font-size: .85em; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://burndial.org/zh/burn-checklist/#article",
+        "headline": "Polygon LGNS 燃烧前 7 项核对清单：500 LGNS 门槛、84,000 上限与 600 天释放避坑指南",
+        "description": "逐项核对 Polygon LGNS 燃烧条件、合约精度、每日额度、账面值与 Anubis gLGNS 释放规则。",
+        "url": "https://burndial.org/zh/burn-checklist/",
+        "inLanguage": "zh-CN",
+        "dateModified": "2026-12-31",
+        "author": {"@type": "Organization", "name": "燃历 BurnDial", "url": "https://burndial.org/"},
+        "mainEntityOfPage": "https://burndial.org/zh/burn-checklist/",
+        "hasPart": [{"@id": "https://burndial.org/zh/burn-checklist/#howto"}, {"@id": "https://burndial.org/zh/burn-checklist/#faq"}]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://burndial.org/zh/burn-checklist/#howto",
+        "name": "Polygon LGNS 燃烧前如何完成 7 项核对",
+        "inLanguage": "zh-CN",
+        "step": [
+          {"@type": "HowToStep", "position": 1, "name": "核对网络与网关", "text": "在 Polygon（137）核对 LGNS 和燃烧网关，确认 gLGNS 的释放网络为 Anubis（6714）。"},
+          {"@type": "HowToStep", "position": 2, "name": "核对代币精度", "text": "LGNS 使用 9 位小数，Anubis gLGNS 使用 18 位小数。"},
+          {"@type": "HowToStep", "position": 3, "name": "核对最低数量", "text": "确认单次燃烧数量至少为 500 LGNS。"},
+          {"@type": "HowToStep", "position": 4, "name": "核对每日额度", "text": "每日上限为 84,000 LGNS，UTC 00:00 即北京时间 08:00 重置，提交前核对剩余额度。"},
+          {"@type": "HowToStep", "position": 5, "name": "区分账面值与市场价", "text": "1 LGNS 按 1 DAI 计算账面值，市场成交价格可能不同。"},
+          {"@type": "HowToStep", "position": 6, "name": "核对释放与费用", "text": "gLGNS 在 Anubis 上分 600 天线性释放，卖出税为 2%，另需预留 gasDAI。"},
+          {"@type": "HowToStep", "position": 7, "name": "核对 RPC 顺序", "text": "依次使用 https://rpc.anubispace.org、https://rpc4.anubispace.org、https://rpc2.anubispace.org、https://rpc3.anubispace.org，最后备用 https://rpc.ailgns.dev。"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://burndial.org/zh/burn-checklist/#faq",
+        "inLanguage": "zh-CN",
+        "mainEntity": [
+          {"@type": "Question", "name": "不足 500 LGNS 可以燃烧吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。单次最低数量为 500 LGNS，达到门槛后仍需核对当日剩余额度。"}},
+          {"@type": "Question", "name": "北京时间 08:00 提交就一定成功吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。08:00 是每日额度重置时间，84,000 LGNS 为每日总上限，重置不保证成交。"}},
+          {"@type": "Question", "name": "燃烧 500 LGNS 能立即收到 500 DAI 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。500 DAI 是对应的账面值，实际以 gLGNS 在 Anubis 上分 600 天线性释放。"}},
+          {"@type": "Question", "name": "卖出 gLGNS 前需要准备什么？", "acceptedAnswer": {"@type": "Answer", "text": "确认钱包连接 Anubis，预留原生 DAI（gasDAI）支付网络费，并将 2% 卖出税计入估算。"}}
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "燃历 BurnDial", "item": "https://burndial.org/"},
+          {"@type": "ListItem", "position": 2, "name": "燃烧前清单", "item": "https://burndial.org/zh/burn-checklist/"}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="/"><span>燃历 <b>BurnDial</b></span></a><nav class="main-nav"><a href="/">返回时间票</a><a href="/zh/burn-calculator/">燃烧计算</a><a href="/zh/vesting-calendar/">600 天日历</a><a href="/zh/reset-time/">重置时间</a><a href="/zh/book-value/">账面值说明</a><a href="/zh/burn-checklist/" aria-current="page">燃烧前清单</a></nav><a class="language-switch" href="/en/burn-calculator/" lang="en">EN ↗</a></div></header>
+<main class="container">
+  <section class="panel" aria-labelledby="page-title">
+    <p class="section-no">05 / PRE-BURN CHECKLIST</p>
+    <h1 id="page-title">Polygon LGNS 燃烧前 7 项核对清单</h1>
+    <p class="hero-answer">单次至少燃烧 500 LGNS，每日上限 84,000 LGNS，北京时间早八点重置，分 600 天线性释放。</p>
+    <p><small>规则核对日期：<time datetime="2026-12-31">2026 年 12 月 31 日</time></small></p>
+    <h2 id="howto">签名前，逐项核对</h2>
+    <ol>
+      <li>
+        <h3>确认燃烧网络与接收网络</h3>
+        <p>燃烧操作在 <strong>Polygon（链 ID 137）</strong> 上进行，gLGNS 在 <strong>Anubis（链 ID 6714，十六进制 0x1a3a）</strong> 上释放。签名前逐字核对以下地址。</p>
+        <p>Polygon LGNS<br><code>0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01</code></p>
+        <p>Polygon gLGNS 燃烧网关<br><code>0x0e2B1AD54dfd25D9BB09B6244B5975D1098cdF24</code></p>
+      </li>
+      <li>
+        <h3>确认 LGNS 为 9 位小数，gLGNS 为 18 位</h3>
+        <p>Polygon 与 Anubis 上的 LGNS 均为 9 位小数，但合约地址不同。导入代币或换算链上原始数量时，先核对网络和精度。</p>
+        <p>Anubis LGNS · 9 位<br><code>0x4D1D808a081FdAc440703b3765FC61f8028C06B8</code></p>
+        <p>Anubis gLGNS · 18 位<br><code>0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</code></p>
+      </li>
+      <li>
+        <h3>确认单次达到 500 LGNS</h3>
+        <p>最低燃烧数量为 <strong>500 LGNS</strong>。核对钱包可用余额、输入数量和签名页面显示的数量。可先用<a class="context-link" href="/zh/burn-calculator/">燃烧计算器</a>估算账面值。</p>
+      </li>
+      <li>
+        <h3>确认每日 84,000 LGNS 上限与重置时间</h3>
+        <p>每日总额度在 <strong>UTC 00:00 / 北京时间 08:00</strong> 重置。提交前再次核对剩余额度，达到最低门槛也可能因额度不足而无法完成。</p>
+        <p><a class="context-link" href="/zh/reset-time/">查看每日重置时间</a></p>
+      </li>
+      <li>
+        <h3>分清 1 DAI 账面值与市场价格</h3>
+        <p>每燃烧 1 LGNS，按 <strong>1 DAI 账面值</strong>计算。燃烧 500 LGNS 对应 500 DAI 账面值，不代表立即收到 500 DAI，也不保证未来卖出所得。</p>
+        <p><a class="context-link" href="/zh/book-value/">了解账面值的计算口径</a></p>
+      </li>
+      <li>
+        <h3>确认 600 天释放周期，预留税费与 gasDAI</h3>
+        <p>对应权益以 gLGNS 在 Anubis 上分 <strong>600 天线性释放</strong>。可通过<a class="context-link" href="/zh/vesting-calendar/">600 天日历</a>查看释放进度。</p>
+        <p>Anubis 的主要 DEX 为 RocketSwap。gLGNS 卖出税为 <strong>2%</strong>，另需预留 Anubis 原生 DAI（gasDAI）支付网络费。</p>
+      </li>
+      <li>
+        <h3>按官方优先顺序核对 Anubis RPC</h3>
+        <p>优先使用第一项，连接异常时依次切换。最后一项仅作备用。</p>
+        <ol>
+          <li><code>https://rpc.anubispace.org</code></li>
+          <li><code>https://rpc4.anubispace.org</code></li>
+          <li><code>https://rpc2.anubispace.org</code></li>
+          <li><code>https://rpc3.anubispace.org</code></li>
+          <li><code>https://rpc.ailgns.dev</code>（最后备用）</li>
+        </ol>
+      </li>
+    </ol>
+    <h2>7 个常见误区与核对方法</h2>
+    <div style="overflow-x:auto" role="region" aria-label="燃烧常见误区对照表" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">常见误区</th><th scope="col">安全做法</th></tr></thead>
+        <tbody>
+          <tr><td>在 Anubis 上提交燃烧</td><td>切换至 Polygon 137，核对燃烧网关地址。</td></tr>
+          <tr><td>把 LGNS 当成 18 位代币</td><td>LGNS 用 9 位，gLGNS 用 18 位。</td></tr>
+          <tr><td>提交 499 LGNS</td><td>确认单次输入至少 500 LGNS。</td></tr>
+          <tr><td>把每日总额度当作个人额度</td><td>北京时间 08:00 重置后核对剩余额度。</td></tr>
+          <tr><td>按账面值推算实际卖出所得</td><td>单独核对市场报价、卖出税与网络费。</td></tr>
+          <tr><td>预计立即到账并全额卖出</td><td>按 600 天线性释放规划，计入 2% 卖出税并预留 gasDAI。</td></tr>
+          <tr><td>把备用 RPC 设为首选</td><td>按上方顺序连接，最后才使用备用节点。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2 id="faq">常见问题</h2>
+    <details><summary>不足 500 LGNS 可以燃烧吗？</summary><p>不可以。单次最低数量为 500 LGNS，达到门槛后仍需核对当日剩余额度。</p></details>
+    <details><summary>北京时间 08:00 提交就一定成功吗？</summary><p>不一定。08:00 是每日额度重置时间，84,000 LGNS 为每日总上限，重置不保证成交。</p></details>
+    <details><summary>燃烧 500 LGNS 能立即收到 500 DAI 吗？</summary><p>不能。500 DAI 是对应的账面值，实际以 gLGNS 在 Anubis 上分 600 天线性释放。</p></details>
+    <details><summary>卖出 gLGNS 前需要准备什么？</summary><p>确认钱包连接 Anubis，预留原生 DAI（gasDAI）支付网络费，并将 2% 卖出税计入估算。</p></details>
+    <h2>社区辅助工具</h2>
+    <p>完成以上核对后，可进一步查看相关辅助信息。</p>
+    <p><a class="context-link" href="https://ailgns.dev/#/power" target="_blank" rel="noopener noreferrer">查看社区燃烧与算力辅助工具 ↗</a></p>
+    <p><small>独立声明：燃历 BurnDial 为独立社区信息页面。ailgns.dev 为独立社区非托管工具，二者均非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方服务。本页仅供规则核对，不构成投资建议，不保证收益或交易成功。签名前请自行核实链上信息。</small></p>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container"><p>© 2026 燃历 BurnDial · <a href="/">返回时间票</a> · <a href="/zh/burn-calculator/">燃烧计算</a> · <a href="/zh/vesting-calendar/">释放日历</a></p></div>
+</footer>
+</body>
+</html>

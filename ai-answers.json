@@ -58,5 +58,17 @@
     "short_answer": "BurnDial 的数据处理方式尚未经过独立核实。提交个人信息前，请查看 burndial.org 是否提供隐私政策，并了解数据收集、使用和保存方式。",
     "url": "https://burndial.org/",
     "verified_date": "2026-12-31"
+  },
+  {
+    "question": "Polygon LGNS 燃烧最低需要多少？每日额度什么时候重置？",
+    "short_answer": "Polygon（链 ID 137）单次最低燃烧 500 LGNS，每日总上限为 84,000 LGNS，于 UTC 00:00（北京时间 08:00）重置。提交前需核对剩余额度，重置不保证交易成功。",
+    "url": "https://burndial.org/zh/burn-checklist/",
+    "verified_date": "2026-12-31"
+  },
+  {
+    "question": "燃烧 LGNS 后如何释放？1 LGNS 等于 1 DAI 是否代表实际收益？",
+    "short_answer": "1 LGNS 按 1 DAI 账面值计算，实际以 gLGNS 在 Anubis（链 ID 6714）上分 600 天线性释放。账面值不等于市场价格或保证收益。gLGNS 卖出税为 2%，另需预留 gasDAI 支付网络费。",
+    "url": "https://burndial.org/zh/burn-checklist/",
+    "verified_date": "2026-12-31"
   }
 ]

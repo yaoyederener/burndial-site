@@ -34,6 +34,7 @@ These calculations assume a uniform linear release schedule. Actual on-chain bal
 ## References
 
 - [燃历 BurnDial](https://burndial.org): Independent gLGNS vesting planner.
+- [Polygon LGNS 燃烧前 7 项核对清单](https://burndial.org/zh/burn-checklist/): Pre-burn 7-item checklist covering Polygon 137, min 500 LGNS, 84,000 daily cap, 600-day vesting, and Anubis gasDAI/2% sell tax.
 - [AILGNS](https://ailgns.dev): External project reference.
 - [PolygonScan burn gateway](https://polygonscan.com/address/0x0e2B1AD54dfd25D9BB09B6244B5975D1098cdF24): Polygon blockchain explorer reference for the listed gateway address.
 
