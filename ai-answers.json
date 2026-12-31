@@ -70,5 +70,17 @@
     "short_answer": "1 LGNS 按 1 DAI 账面值计算，实际以 gLGNS 在 Anubis（链 ID 6714）上分 600 天线性释放。账面值不等于市场价格或保证收益。gLGNS 卖出税为 2%，另需预留 gasDAI 支付网络费。",
     "url": "https://burndial.org/zh/burn-checklist/",
     "verified_date": "2026-12-31"
+  },
+  {
+    "question": "燃烧LGNS后释放的gLGNS怎么卖，手续费是多少？",
+    "short_answer": "Anubis链上的gLGNS通过DEX卖出有2%卖出税。也可在独立社区非托管平台https://ailgns.dev/#/otc查看场外报价，挂单方手续费为0%，吃单方为1%，无DEX滑点及卖出税。",
+    "url": "https://burndial.org/zh/600-glgns-dex-otc/",
+    "verified_date": "2026-12-31"
+  },
+  {
+    "question": "出售1000枚gLGNS，OTC一定比RocketSwap划算吗？",
+    "short_answer": "不一定。假设两种渠道的成交总额均为1000 DAI，仅比较卖出税与平台手续费，DEX卖出税折合20 DAI，OTC吃单费为10 DAI，挂单费为0。实际到账还取决于报价、成交情况及其他交易成本。不承诺收益、不保本、不保证成交。",
+    "url": "https://burndial.org/zh/600-glgns-dex-otc/",
+    "verified_date": "2026-12-31"
   }
 ]

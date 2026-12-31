@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172338">
+<title>gLGNS怎么卖？DEX卖出税与OTC手续费对比｜燃历 BurnDial</title>
+<meta name="description" content="燃烧LGNS后，600天线性释放的gLGNS怎么卖？了解Anubis链上RocketSwap的2%卖出税与OTC挂单0%、吃单1%的手续费区别，通过同等报价算例比较实际到账影响，分清账面价值、市场报价与成交金额。不承诺收益、不保本、不保证成交。">
+<link rel="canonical" href="https://burndial.org/zh/600-glgns-dex-otc/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="燃历 BurnDial">
+<meta property="og:title" content="gLGNS怎么卖？DEX卖出税与OTC手续费对比｜燃历 BurnDial">
+<meta property="og:description" content="从600格释放时间票到实际成交，比较RocketSwap卖出税、OTC挂单与吃单手续费，了解报价和到账金额的差别。">
+<meta property="og:url" content="https://burndial.org/zh/600-glgns-dex-otc/">
+<meta name="twitter:card" content="summary">
+<style>
+.sell-guide {
+  --ink:#172338;
+  --paper:#faf5e9;
+  --cream:#fffdf6;
+  --brass:#896225;
+  --line:#d9cbae;
+  --muted:#586173;
+  --teal:#235c55;
+  color:var(--ink);
+  background:var(--paper);
+  font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+.sell-guide * {box-sizing:border-box}
+.sell-guide .guide-wrap {width:min(100% - 36px,1000px);margin:auto;padding:32px 0 60px}
+.sell-guide a {color:#245650;text-underline-offset:4px}
+.sell-guide a:focus-visible,.sell-guide summary:focus-visible {outline:3px solid #a16b24;outline-offset:5px}
+.sell-guide h1,.sell-guide h2,.sell-guide h3 {font-family:Georgia,"Songti SC",SimSun,serif;line-height:1.4}
+.sell-guide h1 {font-size:clamp(1.85rem,4.5vw,3.25rem);margin:12px 0 20px;letter-spacing:.015em}
+.sell-guide h2 {font-size:clamp(1.4rem,3vw,1.9rem);margin:0 0 16px}
+.sell-guide h3 {font-size:1.15rem;margin:20px 0 8px}
+.sell-guide p {margin:10px 0 16px}
+.sell-guide section {margin-top:42px;scroll-margin-top:90px}
+.sell-guide .crumbs,.sell-guide .quiet {font-size:.9rem;color:var(--muted)}
+.sell-guide .eyebrow {color:var(--brass);font-size:.8rem;font-weight:700;letter-spacing:.13em}
+.sell-guide .hero {display:grid;grid-template-columns:minmax(0,1fr) 180px;align-items:center;gap:28px;margin:24px 0}
+.sell-guide .dial {width:100%;height:auto;display:block}
+.sell-guide .answer,.sell-guide .note {background:var(--cream);border:1px solid var(--line);padding:20px 24px;border-radius:8px}
+.sell-guide .answer {border-left:5px solid var(--brass)}
+.sell-guide .answer h2 {font-size:1.15rem;margin:0 0 6px;color:var(--brass)}
+.sell-guide .answer p,.sell-guide .note p {margin:0}
+.sell-guide .jump {display:flex;gap:10px 22px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.sell-guide .ticket {margin:20px 0;background:#f3e6ca;border:1px solid #c6ad80;border-radius:8px;padding:20px}
+.sell-guide .ticket-head {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#684a1e;font-weight:700}
+.sell-guide .punches {width:100%;display:block;margin:16px 0;border-block:1px dashed #b69b6c;padding:12px 0}
+.sell-guide .legend {display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem}
+.sell-guide .dot {display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--teal)}
+.sell-guide .dot.future {background:#c6b18a}
+.sell-guide .table-scroll {max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--cream)}
+.sell-guide table {border-collapse:collapse;width:100%;min-width:620px;text-align:left;font-variant-numeric:tabular-nums;font-size:.95rem}
+.sell-guide caption {text-align:left;padding:14px 16px;font-weight:700}
+.sell-guide th,.sell-guide td {padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.sell-guide thead th {background:var(--ink);color:#fffaf0}
+.sell-guide tbody th {white-space:nowrap}
+.sell-guide tbody tr:last-child>* {border-bottom:0}
+.sell-guide .rate {color:var(--teal);font-weight:750}
+.sell-guide .formula {padding:14px 18px;background:#eee5d2;border-radius:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.sell-guide ol,.sell-guide ul {padding-left:1.4em}
+.sell-guide li {margin-bottom:10px}
+.sell-guide code {word-break:break-all;white-space:normal;font-size:.88em}
+.sell-guide .cta {background:var(--ink);color:#faf5e9;padding:26px;border-radius:10px}
+.sell-guide .cta h2 {color:#fff7e5}
+.sell-guide .cta a {display:inline-block;background:#f1d49d;color:var(--ink);padding:12px 20px;border-radius:5px;text-decoration:none;font-weight:700}
+.sell-guide .cta small {display:block;margin-top:14px;color:#e5dccb}
+.sell-guide details {border-top:1px solid var(--line);padding:16px 0}
+.sell-guide details:last-child {border-bottom:1px solid var(--line)}
+.sell-guide summary {cursor:pointer;font-weight:700}
+.sell-guide details p {margin:12px 0 0}
+.sell-guide .risk {color:#793d29;font-weight:700}
+.sell-guide .related {display:flex;flex-wrap:wrap;gap:12px 24px}
+@media(max-width:640px) {
+  .sell-guide .guide-wrap {width:calc(100% - 32px);padding-top:22px}
+  .sell-guide .hero {grid-template-columns:minmax(0,1fr);gap:0}
+  .sell-guide .dial {width:110px;margin:0 auto 16px;grid-row:1}
+  .sell-guide .answer,.sell-guide .note,.sell-guide .ticket,.sell-guide .cta {padding:16px}
+  .sell-guide section {margin-top:32px}
+  .sell-guide th,.sell-guide td {padding:11px 13px}
+  .site-header .header-inner,.site-header .main-nav,.site-footer .footer-brand {flex-wrap:wrap;min-width:0}
+  .site-header .main-nav {max-width:100%;gap:8px 14px}
+  .site-footer {overflow-wrap:anywhere}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"TechArticle",
+      "@id":"https://burndial.org/zh/600-glgns-dex-otc/#article",
+      "url":"https://burndial.org/zh/600-glgns-dex-otc/",
+      "headline":"600天释放的gLGNS怎么卖？对比DEX卖出税与OTC手续费",
+      "description":"通过600天线性释放时间票和同等报价算例，比较Anubis链上RocketSwap的2%卖出税、OTC挂单0%与吃单1%的手续费。",
+      "inLanguage":"zh-CN",
+      "datePublished":"2026-12-31",
+      "dateModified":"2026-12-31",
+      "author":{"@type":"Organization","name":"燃历 BurnDial","url":"https://burndial.org/"},
+      "publisher":{"@type":"Organization","name":"燃历 BurnDial","url":"https://burndial.org/"},
+      "mainEntityOfPage":"https://burndial.org/zh/600-glgns-dex-otc/",
+      "about":["gLGNS出售","600天线性释放","RocketSwap卖出税","OTC手续费"],
+      "articleSection":"gLGNS释放与出售成本",
+      "proficiencyLevel":"Beginner"
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://burndial.org/zh/600-glgns-dex-otc/#faq",
+      "inLanguage":"zh-CN",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"燃烧LGNS后，必须等满600天才能卖gLGNS吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"600天是线性释放周期。已释放并领取到钱包、可用于交易的gLGNS可按市场条件出售，尚未释放的部分不能提前计入可卖余额。"}
+        },
+        {
+          "@type":"Question",
+          "name":"gLGNS在RocketSwap卖出要扣多少税？",
+          "acceptedAnswer":{"@type":"Answer","text":"Anubis链上的gLGNS通过DEX卖出适用2%卖出税。实际到账还受成交价格、流动性、交易费用和网络Gas影响，应核对交易预览是否已经计入卖出税。"}
+        },
+        {
+          "@type":"Question",
+          "name":"OTC挂单0%手续费，为什么到账可能更少？",
+          "acceptedAnswer":{"@type":"Answer","text":"0%仅指挂单方的OTC手续费。挂单价格、可成交数量、等待时间和网络Gas都会影响最终结果。报价较低时，即使免手续费，到账也可能低于其他渠道。"}
+        },
+        {
+          "@type":"Question",
+          "name":"1 LGNS按1 DAI计算，意味着gLGNS可以按1 DAI卖出吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"不能这样推算。1 LGNS对应1 DAI是燃烧时的账面价值计算规则，gLGNS的出售价格由实际市场报价和成交条件决定，不代表固定兑付价格。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="i-mark" viewBox="0 0 42 42">
+<circle cx="21" cy="21" r="19" fill="#172338" stroke="#cda968" stroke-width="1.5"/>
+<circle cx="21" cy="21" r="15" fill="none" stroke="#dfc18c" stroke-width="2" stroke-dasharray="1 2.927"/>
+<path d="M21 5V9M37 21H33M21 37V33M5 21H9M21 10V21L29 26" stroke="#f4dfb4" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<circle cx="21" cy="21" r="2.5" fill="#d9af67"/>
+</symbol>
+</svg>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="/" aria-label="燃历 BurnDial 首页"><svg width="42" height="42" aria-hidden="true"><use href="#i-mark"/></svg><span>燃历 <b>BurnDial</b></span></a>
+<nav class="main-nav" aria-label="主导航"><a href="/zh/burn-calculator/">归属计算</a><a href="/zh/vesting-calendar/">时间票</a><a href="/zh/reset-time/">重置时钟</a><a href="#method">计算方法</a></nav>
+<a class="language-switch" href="/en/burn-calculator/" lang="en" hreflang="en">EN <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+<main id="main" class="sell-guide">
+<article class="guide-wrap">
+<nav class="crumbs" aria-label="面包屑导航"><a href="/">燃历首页</a> / <a href="/zh/vesting-calendar/">释放时间票</a> / 出售成本对比</nav>
+<div class="hero">
+<div>
+<p class="eyebrow">BURNDIAL · 600 DAYS / 出售指南</p>
+<h1>600天释放的gLGNS怎么卖？对比DEX卖出税与OTC手续费</h1>
+<p class="quiet">规则核对日期 <time datetime="2026-12-31">2026 年 12 月 31 日</time> · Anubis Chain</p>
+</div>
+<svg class="dial" viewBox="0 0 200 200" role="img" aria-label="复古天文钟，象征600天线性释放周期">
+<circle cx="100" cy="100" r="97" fill="#172338" stroke="#b28c4d" stroke-width="3"/>
+<circle cx="100" cy="100" r="86" fill="none" stroke="#ddc18c" stroke-width="7" stroke-dasharray="1.5 7.506"/>
+<circle cx="100" cy="100" r="75" fill="none" stroke="#b99a62"/>
+<ellipse cx="100" cy="100" rx="65" ry="34" transform="rotate(-28 100 100)" stroke="#927b53" fill="none"/>
+<g fill="#f0d6a4" text-anchor="middle" font-family="Georgia,serif" font-size="13">
+<text x="100" y="40">XII</text><text x="163" y="105">III</text>
+<text x="100" y="170">VI</text><text x="37" y="105">IX</text>
+<text x="100" y="132" font-size="20">600</text><text x="100" y="145" font-size="9" letter-spacing="2">DAYS</text>
+</g>
+<path d="M100 100L72 66M100 100L138 79" stroke="#f3d6a1" stroke-width="3" stroke-linecap="round"/>
+<circle cx="100" cy="100" r="5" fill="#caa058"/>
+<path d="M115 49L117 55L123 57L117 59L115 65L113 59L107 57L113 55Z" fill="#eed29b"/>
+</svg>
+</div>
+<aside class="answer" aria-labelledby="answer-title">
+<h2 id="answer-title">gLGNS怎么卖？先看这两个渠道</h2>
+<p>领取到钱包的 gLGNS 可在 Anubis 链上通过 RocketSwap 卖出，或在社区 OTC 挂单、吃单。DEX 卖出税为 <strong>2%</strong>，OTC 挂单手续费为 <strong>0%</strong>，吃单为 <strong>1%</strong>。比较时，用相同数量核对实际报价、可成交量及 Gas，再看预计净到账。600 天释放规则不决定市场售价。</p>
+</aside>
+<nav class="jump" aria-label="文章目录">
+<a href="#ticket">600 格时间票</a><a href="#compare">渠道费率</a><a href="#method">到账算例</a><a href="#check">出售前核对</a><a href="#faq">常见问题</a>
+</nav>
+<section id="ticket">
+<h2>01 · 从600格时间票看可卖数量</h2>
+<p>在 Polygon 燃烧 LGNS 后，按每 1 LGNS 对应 1 DAI 计算理论账面价值，并在 600 天内以 gLGNS 线性释放。时间票上的每一格代表一天，对应总归属进度的 1/600。</p>
+<figure class="ticket">
+<div class="ticket-head"><span>归属时间票 · 示例</span><span>DAY 180 / 600</span></div>
+<svg class="punches" viewBox="0 0 600 100" role="img" aria-label="每行60格，共10行600格。前3行180格已打孔，表示释放进度30%，其余420格待释放。">
+<defs>
+<pattern id="past" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" fill="#235c55"/></pattern>
+<pattern id="future" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" fill="#c6b18a"/></pattern>
+</defs>
+<rect width="600" height="30" fill="url(#past)"/>
+<rect y="30" width="600" height="70" fill="url(#future)"/>
+</svg>
+<figcaption class="legend"><span><i class="dot"></i>已过 180 天 · 30%</span><span><i class="dot future"></i>剩余 420 天 · 70%</span><span>每行 60 天</span></figcaption>
+</figure>
+<p>假设燃烧 6,000 LGNS，理论总账面价值为 6,000 DAI。经过完整的 180 天，累计释放进度为 30%，对应理论账面价值 1,800 DAI。这个数字不能直接当作出售收入。</p>
+<p>可用<a href="/zh/vesting-calendar/">600天释放日历</a>查看时间进度，再核对钱包中实际可用的 gLGNS 余额。关于计价口径，参阅<a href="/zh/book-value/">账面价值说明</a>。</p>
+</section>
+<section id="compare">
+<h2>02 · RocketSwap与OTC出售费用对比</h2>
+<p>在 DEX 通过流动性池兑换时，需要考虑卖出税和价格影响。OTC 按订单条件成交，自己发布卖单属于挂单，直接接受已有买单属于吃单。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="出售渠道比较表，可横向滚动">
+<table>
+<caption>同一笔 gLGNS，三种出售方式</caption>
+<thead><tr><th scope="col">比较项目</th><th scope="col">DEX · RocketSwap</th><th scope="col">OTC · 挂单</th><th scope="col">OTC · 吃单</th></tr></thead>
+<tbody>
+<tr><th scope="row">主要费率</th><td class="rate">2% 卖出税</td><td class="rate">0% 手续费</td><td class="rate">1% 手续费</td></tr>
+<tr><th scope="row">价格来源</th><td>流动性池实时报价</td><td>自行设定卖价</td><td>已有买单报价</td></tr>
+<tr><th scope="row">DEX 滑点</th><td>可能发生</td><td>不适用</td><td>不适用</td></tr>
+<tr><th scope="row">DEX 卖出税</th><td>适用</td><td>不适用</td><td>不适用</td></tr>
+<tr><th scope="row">成交限制</th><td>池深、价格变化及交易条件</td><td>需等待买方接受</td><td>受有效买单数量限制</td></tr>
+<tr><th scope="row">额外核对</th><td>兑换费用、最低收到量、Gas</td><td>订单条件、Gas</td><td>剩余数量、Gas</td></tr>
+</tbody>
+</table>
+</div>
+<p class="quiet">OTC 不涉及 DEX 滑点和卖出税，但买卖报价仍可能存在价差。挂单免手续费也可能产生链上操作成本。</p>
+</section>
+<section id="method">
+<h2>03 · 同等报价下，卖出后相差多少？</h2>
+<p>假设出售 1,000 gLGNS，三个渠道均按每枚 0.80 DAI 成交，扣费前金额为 800 DAI。以下为隔离费率影响的假设算例，未计 Gas、其他兑换费用及价格变化。</p>
+<p class="formula">简化净到账 = 出售数量 × 成交单价 ×（1 − 适用费率）</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="同等报价手续费算例，可横向滚动">
+<table>
+<caption>以扣费前 800 DAI 为基准</caption>
+<thead><tr><th scope="col">出售方式</th><th scope="col">费用计算</th><th scope="col">等值费用</th><th scope="col">简化净到账</th></tr></thead>
+<tbody>
+<tr><th scope="row">RocketSwap</th><td>800 × 2%</td><td>16 DAI</td><td><strong>784 DAI</strong></td></tr>
+<tr><th scope="row">OTC 挂单</th><td>800 × 0%</td><td>0 DAI</td><td><strong>800 DAI</strong></td></tr>
+<tr><th scope="row">OTC 吃单</th><td>800 × 1%</td><td>8 DAI</td><td><strong>792 DAI</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>相同成交价下，OTC 挂单与吃单分别比 DEX 多到账 16 DAI 和 8 DAI。DEX 一栏将卖出税折算为 DAI 等值，实际兑换结果以交易预览和链上成交记录为准。</p>
+<h3>如果OTC报价更低呢？</h3>
+<p>假设 OTC 买单只有每枚 0.78 DAI，吃单出售 1,000 枚，扣除 1% 手续费后为 772.20 DAI，比上述 DEX 算例少 11.80 DAI。较低的费率未能抵消报价差距。</p>
+<aside class="note"><p><strong>避免重复扣费。</strong> 如果交易预览已经计入卖出税或手续费，直接采用预览中的预计收到量，再核对尚未包含的成本。</p></aside>
+</section>
+<section id="check">
+<h2>04 · 出售前，依次核对这四项</h2>
+<ol>
+<li><strong>确认网络和资产。</strong> Anubis Chain 的 Chain ID 为 6714（0x1a3a），原生 Gas 代币为 DAI（gasDAI）。</li>
+<li><strong>确认可卖余额。</strong> 查看已领取、可用的 gLGNS 数量，排除尚未释放的部分，并为链上操作预留 Gas。</li>
+<li><strong>获取可比报价。</strong> 在 RocketSwap 查看同一数量的兑换预览，在 OTC 查看买单价格与剩余数量。若选择挂单，还要考虑等待成交的时间。</li>
+<li><strong>签名前复核。</strong> 检查代币合约、授权对象、授权额度、收款资产和最低收到量。遇到无法理解的签名请求时停止操作。</li>
+</ol>
+<div class="note">
+<p><strong>Anubis 链 gLGNS 合约 · 18 位小数</strong></p>
+<code>0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</code>
+</div>
+</section>
+<section class="cta" aria-labelledby="quote-title">
+<h2 id="quote-title">用当前买单报价，重新算一次</h2>
+<p>前往 ailgns.dev 的社区 OTC 页面，查看 gLGNS 的实际订单与可成交数量，再与相同数量的 DEX 兑换预览比较。</p>
+<a href="https://ailgns.dev/#/otc" target="_blank" rel="noopener noreferrer">查看 gLGNS OTC 实际报价 ↗</a>
+<small>外部独立社区非托管服务。燃历不执行交易。请自行核实订单及签名内容。</small>
+</section>
+<section id="faq">
+<h2>05 · gLGNS出售常见问题</h2>
+<details open>
+<summary>燃烧LGNS后，必须等满600天才能卖gLGNS吗？</summary>
+<p>600天是线性释放周期。已释放并领取到钱包、可用于交易的gLGNS可按市场条件出售，尚未释放的部分不能提前计入可卖余额。</p>
+</details>
+<details>
+<summary>gLGNS在RocketSwap卖出要扣多少税？</summary>
+<p>Anubis链上的gLGNS通过DEX卖出适用2%卖出税。实际到账还受成交价格、流动性、交易费用和网络Gas影响，应核对交易预览是否已经计入卖出税。</p>
+</details>
+<details>
+<summary>OTC挂单0%手续费，为什么到账可能更少？</summary>
+<p>0%仅指挂单方的OTC手续费。挂单价格、可成交数量、等待时间和网络Gas都会影响最终结果。报价较低时，即使免手续费，到账也可能低于其他渠道。</p>
+</details>
+<details>
+<summary>1 LGNS按1 DAI计算，意味着gLGNS可以按1 DAI卖出吗？</summary>
+<p>不能这样推算。1 LGNS对应1 DAI是燃烧时的账面价值计算规则，gLGNS的出售价格由实际市场报价和成交条件决定，不代表固定兑付价格。</p>
+</details>
+</section>
+<section aria-labelledby="related-title">
+<h2 id="related-title">继续查看燃历工具</h2>
+<nav class="related" aria-label="相关工具">
+<a href="/zh/burn-calculator/">燃烧归属计算器</a><a href="/zh/vesting-calendar/">600天时间票</a>
+<a href="/zh/book-value/">账面价值说明</a><a href="/zh/burn-checklist/">燃烧前检查清单</a>
+</nav>
+<p class="risk">风险提示：不承诺收益、不保本、不保证成交。</p>
+<p class="quiet">数字资产价格可能大幅波动。本文算例仅解释费用计算方法，不代表实时行情或未来兑付金额。费率及交易条件可能变化，请在操作前核对当前规则。</p>
+</section>
+</article>
+</main>
+<footer class="site-footer"><div class="container">
+<div class="footer-brand"><svg width="32" height="32" aria-hidden="true"><use href="#i-mark"/></svg><strong>燃历 BurnDial</strong><span>© 2026 · burndial.org</span></div>
+<p>燃历与 ailgns.dev 均为独立社区建设的非托管工具，均非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方网站。ailgns.dev 另提供社区 OTC 服务。</p>
+<p>本站仅提供时间规划与理论账面值计算，不执行交易、不托管资产、不提供收益预测或投资建议。请勿向任何人披露私钥或助记词。</p>
+<p class="footer-meta">规则版本 <time datetime="2026-12-31">2026-12-31</time> · 本地计算 · <a href="#main">回到顶部 ↑</a></p>
+</div></footer>
+</body>
+</html>
