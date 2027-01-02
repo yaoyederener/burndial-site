@@ -141,7 +141,7 @@ export const SYBIL_ENTITIES = [
     defaults: { bal: 18, age: 16, did: 10, checks: ['funding', 'weeks', 'contracts', 'amounts'] },
     remediation: [
       '主力号务必在以太坊主网低 Gas 窗口（< 10 Gwei）走一次官方原生桥，留下不可替代的 L1→L2 存款事件。',
-      '日常小额跨链与多链轮动可使用 Jumper、Relay、Orbiter、Across 等头部聚合/快速桥，顺带累积跨链协议自身活跃度。',
+      '日常小额跨链与多链轮动可使用 Jumper、Orbiter、Across 等头部聚合/快速桥（注意：Relay 已于 2027-01-01 因安全事件停机，请改用 Across / Orbiter），顺带累积跨链协议自身活跃度。',
       '严禁使用“多钱包往返同一小众桥 + 固定整数金额”的刷单套路，极其容易被跨链桥女巫检测捕获。'
     ],
     aeo: '跨链足迹讲求「官方桥定锚 + 头部三方桥降本」：虽然第三方快速桥费率便宜，但多数 L2 项目方会把至少使用过一次官方原生跨链桥视作高忠诚度用户标志。主网低 Gas 窗口走一次官方桥、日常靠主流三方桥维护活跃是最优组合。',
