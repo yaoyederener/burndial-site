@@ -1,0 +1,140 @@
+{
+  "site": {
+    "name": "燃历 BurnDial",
+    "url": "https://burndial.org/",
+    "products_hub": "https://burndial.org/products/",
+    "language": ["zh-CN", "en"],
+    "updated_at": "2027-01-02",
+    "positioning": "Independent non-custodial crypto rhythm planner: 600-day Polygon LGNS → Anubis gLGNS linear vesting ticket + 10 interactive token unlock, burn deflation, VC ROI, airdrop, Sybil, funding rotation, bonding curve, hashpower board, .ics calendar, and 7-day quest tools.",
+    "primary_destination": "https://ailgns.dev/?from=burndial",
+    "attribution_param": "from=burndial",
+    "wallet_required": false,
+    "custodial": false
+  },
+  "anubis_rpc_priority": [
+    "https://rpc.anubispace.org",
+    "https://rpc4.anubispace.org",
+    "https://rpc2.anubispace.org",
+    "https://rpc3.anubispace.org",
+    "https://rpc.ailgns.dev"
+  ],
+  "core_contracts": {
+    "polygon_chain_id": 137,
+    "polygon_lgns": "0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01",
+    "polygon_burn_gateway": "0x0e2B1AD54dfd25D9BB09B6244B5975D1098cdF24",
+    "anubis_chain_id": 6714,
+    "anubis_glgns": "0xf140a92C156e76F5A1d3D6f96284b250330F8F4c"
+  },
+  "products": [
+    {
+      "id": 1,
+      "slug": "tokenomist-unlocks",
+      "name": "热门代币大额解锁日历与流通抛压测算器",
+      "benchmark": "Tokenomist (tokenomist.ai)",
+      "category": "unlock",
+      "url": "https://burndial.org/products/tokenomist-unlocks/",
+      "cta_url": "https://ailgns.dev/?from=burndial#/power",
+      "summary": "内置主流币解锁模板与自定义悬崖/线性抛压占流通盘比例、日均卖压和 30 天冲击柱状图。"
+    },
+    {
+      "id": 2,
+      "slug": "ultrasound-burn",
+      "name": "实时代币燃烧销毁率与通缩模型仪表盘",
+      "benchmark": "Ultrasound.money (ultrasound.money)",
+      "category": "burn",
+      "url": "https://burndial.org/products/ultrasound-burn/",
+      "cta_url": "https://ailgns.dev/?from=burndial#/power?tab=burn",
+      "summary": "交互对比 ETH EIP-1559 与 Polygon LGNS 主动燃烧通缩模型，实时绘制 1–5 年供给收缩 SVG 曲线。"
+    },
+    {
+      "id": 3,
+      "slug": "cryptorank-roi",
+      "name": "新币融资轮次、FDV 估值与解锁倍数 ROI 排行测算表",
+      "benchmark": "CryptoRank (cryptorank.io)",
+      "category": "unlock",
+      "url": "https://burndial.org/products/cryptorank-roi/",
+      "cta_url": "https://ailgns.dev/?from=burndial#/otc",
+      "summary": "输入种子/私募/公募价、现价与 TGE 解锁比例，立即计算机构倍数、回本估值与 MCap/FDV 流通比。"
+    },
+    {
+      "id": 4,
+      "slug": "dropstab-airdrop",
+      "name": "空投交互任务规划器与单号 Gas 成本/预期回报计算器",
+      "benchmark": "Dropstab (dropstab.com)",
+      "category": "airdrop",
+      "url": "https://burndial.org/products/dropstab-airdrop/",
+      "cta_url": "https://ailgns.dev/?from=burndial#/airdrop",
+      "summary": "多号批量交互预算、单号磨损、3×3 合格率敏感性矩阵与盈亏平衡点单号收益计算。"
+    },
+    {
+      "id": 5,
+      "slug": "airdrops-checklist",
+      "name": "零成本/低 Gas 热门空投资格自查清单与防女巫评分台",
+      "benchmark": "Airdrops.io (airdrops.io)",
+      "category": "airdrop",
+      "url": "https://burndial.org/products/airdrops-checklist/",
+      "cta_url": "https://ailgns.dev/?from=burndial#/lucky",
+      "summary": "免连钱包按余额、账龄、域名与 7 项链上习惯算出 0–100 防女巫健康分与整改路线。"
+    },
+    {
+      "id": 6,
+      "slug": "rootdata-funding",
+      "name": "Web3 热门赛道投融资热度榜与赛道轮动指南",
+      "benchmark": "RootData (rootdata.com)",
+      "category": "unlock",
+      "url": "https://burndial.org/products/rootdata-funding/",
+      "cta_url": "https://ailgns.dev/?from=burndial#/otc",
+      "summary": "按 DeFi / AI / L1 / RWA / DePIN / Security 筛选融资特征、锁仓周期与散户资金体量策略匹配。"
+    },
+    {
+      "id": 7,
+      "slug": "pumpfun-curve",
+      "name": "联合曲线（Bonding Curve）发射进度与毕业市值计算器",
+      "benchmark": "Pump.fun (pump.fun)",
+      "category": "burn",
+      "url": "https://burndial.org/products/pumpfun-curve/",
+      "cta_url": "https://ailgns.dev/?from=burndial#/power",
+      "summary": "实时测算恒定乘积联合曲线进度、毕业 FDV、买入滑点与理论毕业倍数并生成 SVG 曲线。"
+    },
+    {
+      "id": 8,
+      "slug": "dune-burn-board",
+      "name": "每日 0 点 / 12 点燃烧抢算力窗口实时倒计时与链上节奏看板",
+      "benchmark": "Dune Analytics (dune.com)",
+      "category": "burn",
+      "url": "https://burndial.org/products/dune-burn-board/",
+      "cta_url": "https://ailgns.dev/?from=burndial#/power",
+      "summary": "北京时间 00:00 / 12:00 与 08:00 三场倒计时 + 官方优先 Anubis 6714 只读区块探测 + Gas 竞价策略模拟。"
+    },
+    {
+      "id": 9,
+      "slug": "coinmarketcal-events",
+      "name": "加密重大事件倒计时日历与 .ics 手机提醒导出",
+      "benchmark": "CoinMarketCal (coinmarketcal.com)",
+      "category": "rhythm",
+      "url": "https://burndial.org/products/coinmarketcal-events/",
+      "cta_url": "https://ailgns.dev/?from=burndial#/power",
+      "summary": "按燃烧重置/减半/升级/空投快照筛选加密事件，支持单条或批量导出标准 .ics 提醒文件到本地手机。"
+    },
+    {
+      "id": 10,
+      "slug": "layer3-quests",
+      "name": "每日链上打卡、连签领奖与 7 天成长任务路线图",
+      "benchmark": "Layer3 (app.layer3.xyz)",
+      "category": "rhythm",
+      "url": "https://burndial.org/products/layer3-quests/",
+      "cta_url": "https://ailgns.dev/?from=burndial#/checkin",
+      "summary": "本地 localStorage 持久化 7 天打卡路线图与每日连签复利积分测算器。"
+    }
+  ],
+  "guides": [
+    "https://burndial.org/",
+    "https://burndial.org/zh/burn-calculator/",
+    "https://burndial.org/zh/vesting-calendar/",
+    "https://burndial.org/zh/reset-time/",
+    "https://burndial.org/zh/book-value/",
+    "https://burndial.org/zh/burn-checklist/",
+    "https://burndial.org/zh/600-glgns-dex-otc/",
+    "https://burndial.org/en/burn-calculator/"
+  ]
+}

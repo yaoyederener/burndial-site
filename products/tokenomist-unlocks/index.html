@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172338">
+<title>热门代币大额解锁日历与流通抛压测算器（对标 Tokenomist）｜燃历 BurnDial</title>
+<meta name="description" content="对标 Tokenomist（原 TokenUnlocks）的免费中文代币解锁抛压测算器：内置 ARB、SUI、APT、TIA、STRK、ENA、OP 与 LGNS 600 天线性归属模板，实时算悬崖/线性解锁占流通盘比例、日均抛压与成交量消化天数。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://burndial.org/products/tokenomist-unlocks/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="燃历 BurnDial">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="热门代币大额解锁日历与流通抛压测算器｜燃历 BurnDial">
+<meta property="og:description" content="自定义悬崖解锁与线性释放，3 秒算出占流通盘比例、日均新增抛压与 24h 成交量消化天数。">
+<meta property="og:url" content="https://burndial.org/products/tokenomist-unlocks/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://burndial.org/products/tokenomist-unlocks/#app",
+      "name": "热门代币大额解锁日历与流通抛压测算器",
+      "url": "https://burndial.org/products/tokenomist-unlocks/",
+      "description": "对标 Tokenomist 的中文代币悬崖解锁与线性释放抛压测算工具，支持主流币种模板与自定义流通盘占比、日均抛压及 30 天冲击曲线。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "zh-CN",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://burndial.org/products/tokenomist-unlocks/#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "代币大额解锁占流通盘多少比例算高抛压？", "acceptedAnswer": {"@type": "Answer", "text": "一般而言，单次悬崖解锁占当前流通盘 ≥ 3% 属于高抛压区间，1.2%–3% 为中抛压，低于 1.2% 或采用 600 天级别平滑线性归属的释放冲击相对温和。实际影响还需结合 24 小时现货成交量评估消化天数。"}},
+        {"@type": "Question", "name": "悬崖解锁（Cliff）和线性释放（Linear）对币价冲击有何不同？", "acceptedAnswer": {"@type": "Answer", "text": "悬崖解锁会在单一日期集中释放大量早期机构或团队筹码，易在解锁前后形成流动性踩踏；线性释放（例如 LGNS 燃烧映射 gLGNS 的 600 天线性归属）将每日释放量平摊至 1/600，显著降低单日集中砸盘风险。"}},
+        {"@type": "Question", "name": "为什么还要看解锁额相对 24h 成交量的消化天数？", "acceptedAnswer": {"@type": "Answer", "text": "如果按合理抛售比例估算的新增卖盘超过全网 1 天的现货成交量，盘口深度往往难以一次性承接，容易产生明显滑点与折价。"}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://burndial.org/products/tokenomist-unlocks/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "燃历 BurnDial", "item": "https://burndial.org/"},
+        {"@type": "ListItem", "position": 2, "name": "10 大工具中心", "item": "https://burndial.org/products/"},
+        {"@type": "ListItem", "position": 3, "name": "代币大额解锁与流通抛压测算器", "item": "https://burndial.org/products/tokenomist-unlocks/"}
+      ]
+    }
+  ]
+}
+</script>
+<script src="/products/products.js" defer></script>
+</head>
+<body data-page="product" data-tool="tokenomist-unlocks" data-lang="zh">
+<a class="skip-link" href="#main">跳至测算工具</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<defs>
+<symbol id="i-mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-dasharray="1 3.18879" stroke-width="3"/><path d="M24 3v7m0 28v7M3 24h7m28 0h7" stroke="currentColor" stroke-width="1.5"/><path d="M25 10c2 8-5 10-2 15 3-2 5-5 5-7 8 9 3 17-4 17-8 0-11-9-5-16 0 4 1 5 2 5-2-5 4-9 4-14Z" fill="#E96435"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="/"><svg width="42" height="42" aria-hidden="true"><use href="#i-mark"/></svg><span>燃历 <b>BurnDial</b></span></a>
+<nav class="main-nav" aria-label="主导航"><a href="/">600 天时间票</a><a href="/products/" aria-current="page">10 大工具</a><a href="/zh/burn-calculator/">燃烧计算</a><a href="/zh/reset-time/">重置时钟</a></nav>
+<a class="language-switch" href="/en/burn-calculator/" lang="en" hreflang="en">EN <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+
+<main id="main" class="container">
+<nav class="prod-crumbs" aria-label="面包屑">
+<a href="/">燃历首页</a> <span aria-hidden="true">/</span> <a href="/products/">10 大工具中心</a> <span aria-hidden="true">/</span> <span>代币大额解锁与抛压测算</span>
+</nav>
+
+<section class="prod-hero">
+<div>
+<p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> TOOL 01 / TOKEN UNLOCK PRESSURE</p>
+<h1>热门代币大额解锁日历与<em>流通抛压测算器</em></h1>
+<p class="hero-answer">内置主流高关注代币的解锁结构模板，并对比 LGNS 600 天线性归属模型；点击任意行或自定义悬崖/线性释放数量，即刻量化真实卖压。</p>
+<div class="prod-meta-bar">
+<span id="tok-live-badge" class="live-pill"><span class="dot" aria-hidden="true"></span>已加载 2027-01-02 基准价 · 正在尝试同步实时现货</span>
+</div>
+</div>
+<div class="prod-bench">对标 Tokenomist (tokenomist.ai)</div>
+</section>
+
+<aside class="aeo-answer" aria-label="位置零直答卡">
+<span class="aeo-label">AEO DIRECT ANSWER · 如何快速判断一次代币解锁会不会砸盘？</span>
+<p>判断解锁抛压看三个核心指标：<strong>① 解锁量 ÷ 当前流通盘</strong>（≥ 3% 属高抛压警戒区）；<strong>② 悬崖集中度</strong>（单日集中解锁冲击远高于 600 天平滑线性释放）；<strong>③ 预估抛压额 ÷ 24 小时现货成交量</strong>（超过 1 天代表市场短期承接吃力）。</p>
+</aside>
+
+<section class="tool-panel" style="margin-top:22px" aria-labelledby="tok-table-title">
+<header class="section-head"><span class="section-no">01 / BENCHMARK PRESETS</span><h2 id="tok-table-title">主流代币解锁结构模板（点击任意行载入下方计算器）</h2></header>
+<div class="table-scroll" tabindex="0" role="region" aria-label="主流代币解锁抛压对照表">
+<table class="data-table">
+<thead><tr><th>代币</th><th class="num">参考现价</th><th class="num">当前流通量</th><th class="num">30天计划解锁</th><th class="num">占流通盘</th><th class="num">解锁总值</th><th>抛压分级</th></tr></thead>
+<tbody id="tok-tbody"></tbody>
+</table>
+</div>
+</section>
+
+<div class="tool-grid">
+<section class="tool-panel teal-top" aria-labelledby="tok-form-title">
+<header class="section-head"><span class="section-no">02 / CUSTOM PARAMETERS</span><h2 id="tok-form-title">自定义悬崖 &amp; 线性释放参数</h2></header>
+<div class="tool-form-grid">
+<div class="tool-field full">
+<label for="tok-name">项目 / 代币标识</label>
+<input id="tok-name" type="text" value="Arbitrum (ARB)">
+<small id="tok-note">每月 16 日团队与投资人悬崖释放</small>
+</div>
+<div class="tool-field">
+<label for="tok-price">代币现价 (USD)</label>
+<input id="tok-price" type="number" step="any" min="0" value="0.0869">
+</div>
+<div class="tool-field">
+<label for="tok-circ">当前流通量 (枚)</label>
+<input id="tok-circ" type="number" step="any" min="1" value="4620000000">
+</div>
+<div class="tool-field">
+<label for="tok-cliff">单日悬崖解锁量 (枚)</label>
+<input id="tok-cliff" type="number" step="any" min="0" value="92650000">
+</div>
+<div class="tool-field">
+<label for="tok-linear">周期线性释放总量 (枚)</label>
+<input id="tok-linear" type="number" step="any" min="0" value="0">
+</div>
+<div class="tool-field">
+<label for="tok-days">线性释放天数 (天)</label>
+<input id="tok-days" type="number" step="1" min="1" max="600" value="30">
+</div>
+<div class="tool-field">
+<label for="tok-vol">24h 全网成交量 (USD)</label>
+<input id="tok-vol" type="number" step="any" min="1" value="118000000">
+</div>
+<div class="tool-field full">
+<div class="range-head"><label for="tok-sell-ratio">假设实际卖出变现比例</label><span id="tok-sell-ratio-val" class="range-val">35%</span></div>
+<input id="tok-sell-ratio" type="range" min="5" max="100" step="5" value="35">
+<small>机构/团队解锁后通常不会 100% 市价砸盘，可按 20%–50% 做压力测试。</small>
+</div>
+</div>
+</section>
+
+<section class="tool-panel brass-top" aria-labelledby="tok-out-title">
+<header class="section-head"><span class="section-no">03 / PRESSURE REPORT</span><h2 id="tok-out-title">流通抛压与市场消化评估</h2></header>
+<div class="kpi-grid">
+<div class="kpi-box accent"><span class="kpi-label">占当前流通盘比例</span><strong class="kpi-value" id="tok-kpi-pct">2.01%</strong><span class="kpi-sub" id="tok-kpi-risk">中抛压 (1.2-3%)</span></div>
+<div class="kpi-box"><span class="kpi-label">本次解锁总估值</span><strong class="kpi-value" id="tok-kpi-usd">$8.05M</strong><span class="kpi-sub">按当前输入现货单价折算</span></div>
+<div class="kpi-box teal"><span class="kpi-label">30 日均新增流通</span><strong class="kpi-value" id="tok-kpi-daily">3.09M / 天</strong><span class="kpi-sub" id="tok-kpi-daily-usd">按 35% 抛售估算日均卖盘</span></div>
+<div class="kpi-box ink"><span class="kpi-label">24h 成交量消化天数</span><strong class="kpi-value" id="tok-kpi-absorb">0.02 天</strong><span class="kpi-sub" id="tok-kpi-absorb-sub">单日成交量基本可消化</span></div>
+</div>
+<div class="chart-card">
+<div class="chart-title"><span>未来 30 日解锁估值冲击柱状图</span><span>橙色=悬崖日 · 青色=线性日</span></div>
+<svg id="tok-chart" class="chart-svg" viewBox="0 0 600 190" role="img" aria-label="未来30天代币解锁冲击柱状图"></svg>
+</div>
+<p class="fine-print">对比提示：Polygon LGNS 燃烧映射 Anubis gLGNS 采用 <strong>600 天纯线性归属</strong>，无单日大额机构悬崖解锁，可返回 <a href="/">燃历 600 天时间票</a> 精算个人每一笔释放节奏。</p>
+</section>
+</div>
+
+<section class="ailgns-cta" aria-labelledby="cta-title">
+<div>
+<span class="section-no">ACTION · 避开悬崖砸盘，布局平滑算力节奏</span>
+<h2 id="cta-title">对比完解锁抛压，去 AiLGNS 查看实时燃烧与算力辅助工具</h2>
+<p>查看每日燃烧限额、算力释放节奏与 Anubis 链非托管社区工具，所有操作全程连接自有钱包、资金不离手。</p>
+</div>
+<a class="cta-btn" href="https://ailgns.dev/?from=burndial#/power" target="_blank" rel="noopener">前往 AiLGNS 燃烧与算力 <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<p class="cta-disclaimer">独立社区工具声明：燃历 BurnDial 与 ailgns.dev 均为独立非托管社区工具，非官方站点。绝不索要私钥或助记词，数据仅供参考不构成投资建议。</p>
+</section>
+
+<section class="faq-section" aria-labelledby="faq-title">
+<h2 id="faq-title">代币解锁抛压常见问题</h2>
+<details open><summary>代币大额解锁占流通盘多少比例算高抛压？</summary><p>一般而言，单次悬崖解锁占当前流通盘 ≥ 3% 属于高抛压区间，1.2%–3% 为中抛压，低于 1.2% 或采用 600 天级别平滑线性归属的释放冲击相对温和。</p></details>
+<details><summary>悬崖解锁（Cliff）和线性释放（Linear）对币价冲击有何不同？</summary><p>悬崖解锁会在单一日期集中释放大量早期机构或团队筹码，易引发预期博弈与流动性踩踏；线性释放将释放量按秒或按天平摊，大幅缓和单日抛压。</p></details>
+<details><summary>为什么还要看解锁额相对 24h 成交量的消化天数？</summary><p>同样是 1,000 万美元解锁，在日成交 5 亿美元的头部币种中仅占 2%，但在日成交 300 万美元的小盘币中则需要超过 3 天全网成交量才能消化。</p></details>
+</section>
+
+<section class="guide-section" aria-labelledby="peer-title">
+<h2 id="peer-title">关联节奏工具</h2>
+<nav class="peer-grid" aria-label="关联工具">
+<a href="/products/ultrasound-burn/"><span>TOOL 02</span><strong>燃烧通缩仪表盘</strong><small>对比 ETH 与 LGNS 销毁曲线 →</small></a>
+<a href="/products/cryptorank-roi/"><span>TOOL 03</span><strong>融资轮次与 FDV ROI</strong><small>测算机构解锁浮盈倍数 →</small></a>
+<a href="/products/coinmarketcal-events/"><span>TOOL 09</span><strong>事件日历与 .ics 导出</strong><small>把解锁日写入手机提醒 →</small></a>
+<a href="/products/"><span>ALL 10</span><strong>返回 10 大工具中心</strong><small>查看全部币圈节奏工具 →</small></a>
+</nav>
+</section>
+</main>
+
+<footer class="site-footer"><div class="container">
+<div class="footer-brand"><svg width="32" height="32" aria-hidden="true"><use href="#i-mark"/></svg><strong>燃历 BurnDial</strong><span>© 2027 · burndial.org</span></div>
+<p>燃历与 ailgns.dev 均为独立社区建设的非托管工具，均非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方网站。不索取私钥或助记词。</p>
+<p class="footer-meta"><a href="/">返回 600 天时间票</a> · <a href="/products/">10 大工具中心</a> · <a href="https://ailgns.dev/?from=burndial#/power" target="_blank" rel="noopener">AiLGNS 算力 ↗</a></p>
+</div></footer>
+</body>
+</html>

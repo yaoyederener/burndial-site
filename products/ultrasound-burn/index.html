@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172338">
+<title>实时代币燃烧销毁率与通缩模型仪表盘（对标 Ultrasound.money）｜燃历 BurnDial</title>
+<meta name="description" content="对标 Ultrasound.money 的中文代币燃烧通缩模型仪表盘：交互对比以太坊 ETH EIP-1559 燃烧机制与 Polygon LGNS 每日 84,000 限额燃烧通缩模型，实时生成 1-5 年供给收缩 SVG 曲线。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://burndial.org/products/ultrasound-burn/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="燃历 BurnDial">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="实时代币燃烧销毁率与通缩模型仪表盘｜燃历 BurnDial">
+<meta property="og:description" content="对比 ETH EIP-1559 燃烧与 LGNS 销毁通缩模型，可视化 1-5 年供给收缩轨迹。">
+<meta property="og:url" content="https://burndial.org/products/ultrasound-burn/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://burndial.org/products/ultrasound-burn/#app",
+      "name": "实时代币燃烧销毁率与通缩模型仪表盘",
+      "url": "https://burndial.org/products/ultrasound-burn/",
+      "description": "交互对比 ETH EIP-1559 燃烧率与 Polygon LGNS 燃烧通缩模型的中文仪表盘，实时测算年化净通缩率并绘制供给收缩 SVG 曲线。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "zh-CN",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://burndial.org/products/ultrasound-burn/#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "ETH EIP-1559 什么情况下会进入净通缩？", "acceptedAnswer": {"@type": "Answer", "text": "当以太坊主网平均 Base Fee 足够高（按约 92 万 ETH 年质押增发测算，通常需约 23 Gwei 以上），年度销毁量超过 PoS 质押新增发行量，ETH 供给进入净通缩。"}},
+        {"@type": "Question", "name": "LGNS 的燃烧机制与 ETH 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "ETH 是通过链上交易 Gas 自动销毁 Base Fee；Polygon 链上的 LGNS 则是通过燃烧网关主动销毁（单笔最低 500 LGNS，每日全网限额 84,000 LGNS，UTC 00:00 重置），并按 1 LGNS = 1 DAI 账面价值映射 Anubis gLGNS 分 600 天线性归属。"}},
+        {"@type": "Question", "name": "供给通缩是否保证币价一定上涨？", "acceptedAnswer": {"@type": "Answer", "text": "不保证。通缩仅减少供给端增量或存量，二级市场价格仍取决于真实买盘需求、宏观流动性与市场成交情绪，测算曲线仅用于理解供给机制。"}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://burndial.org/products/ultrasound-burn/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "燃历 BurnDial", "item": "https://burndial.org/"},
+        {"@type": "ListItem", "position": 2, "name": "10 大工具中心", "item": "https://burndial.org/products/"},
+        {"@type": "ListItem", "position": 3, "name": "代币燃烧销毁与通缩仪表盘", "item": "https://burndial.org/products/ultrasound-burn/"}
+      ]
+    }
+  ]
+}
+</script>
+<script src="/products/products.js" defer></script>
+</head>
+<body data-page="product" data-tool="ultrasound-burn" data-lang="zh">
+<a class="skip-link" href="#main">跳至通缩仪表盘</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<defs>
+<symbol id="i-mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-dasharray="1 3.18879" stroke-width="3"/><path d="M24 3v7m0 28v7M3 24h7m28 0h7" stroke="currentColor" stroke-width="1.5"/><path d="M25 10c2 8-5 10-2 15 3-2 5-5 5-7 8 9 3 17-4 17-8 0-11-9-5-16 0 4 1 5 2 5-2-5 4-9 4-14Z" fill="#E96435"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="/"><svg width="42" height="42" aria-hidden="true"><use href="#i-mark"/></svg><span>燃历 <b>BurnDial</b></span></a>
+<nav class="main-nav" aria-label="主导航"><a href="/">600 天时间票</a><a href="/products/" aria-current="page">10 大工具</a><a href="/zh/burn-calculator/">燃烧计算</a><a href="/zh/reset-time/">重置时钟</a></nav>
+<a class="language-switch" href="/en/burn-calculator/" lang="en" hreflang="en">EN <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+
+<main id="main" class="container">
+<nav class="prod-crumbs" aria-label="面包屑">
+<a href="/">燃历首页</a> <span aria-hidden="true">/</span> <a href="/products/">10 大工具中心</a> <span aria-hidden="true">/</span> <span>燃烧销毁与通缩仪表盘</span>
+</nav>
+
+<section class="prod-hero">
+<div>
+<p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> TOOL 02 / BURN &amp; DEFLATION MODEL</p>
+<h1>实时代币燃烧销毁率与<em>通缩模型仪表盘</em></h1>
+<p class="hero-answer">把以太坊 EIP-1559 燃烧机制与 Polygon LGNS 主动燃烧网关放在同一坐标轴下对比，调节 Gas 基准与日燃烧量，实时预览 1–5 年供给收缩曲线。</p>
+<div class="prod-meta-bar">
+<span id="us-live-badge" class="live-pill"><span class="dot" aria-hidden="true"></span>基准现价已就绪 · 正在尝试同步 DefiLlama 实时价格</span>
+</div>
+</div>
+<div class="prod-bench">对标 Ultrasound.money</div>
+</section>
+
+<aside class="aeo-answer" aria-label="位置零直答卡">
+<span class="aeo-label">AEO DIRECT ANSWER · ETH 燃烧与 LGNS 销毁通缩有什么本质区别？</span>
+<p><strong>ETH（EIP-1559）</strong>属于链上拥堵驱动型被动燃烧，仅当主网 Base Fee 持续高于约 23 Gwei 时才会出现净通缩；而 <strong>Polygon LGNS</strong> 属于规则驱动型主动销毁（单笔最低 500 LGNS、每日全网限额 84,000 LGNS，满额年销毁可达 3,066 万枚 LGNS），销毁后按 1 LGNS = 1 DAI 账面口径映射为 Anubis gLGNS 并分 600 天线性归属。</p>
+</aside>
+
+<div class="tool-grid">
+<section class="tool-panel teal-top" aria-labelledby="us-ctrl-title">
+<header class="section-head"><span class="section-no">01 / MODEL CONTROLS</span><h2 id="us-ctrl-title">通缩模型参数调节</h2></header>
+<div class="tool-form-grid">
+<div class="tool-field full">
+<div class="range-head"><label for="us-gwei">ETH 主网平均 Base Fee</label><span id="us-gwei-val" class="range-val">14 Gwei</span></div>
+<input id="us-gwei" type="range" min="1" max="120" step="1" value="14">
+<small>约 23 Gwei 为 ETH 净通胀/净通缩临界线。</small>
+</div>
+<div class="tool-field full">
+<label for="us-eth-issue">ETH 质押年新增发行量 (ETH)</label>
+<input id="us-eth-issue" type="number" min="100000" max="2000000" step="10000" value="920000">
+</div>
+<div class="tool-field full">
+<div class="range-head"><label for="us-lgns-daily">LGNS 模拟每日全网燃烧量</label><span id="us-lgns-daily-val" class="range-val">42,000 LGNS / 天</span></div>
+<input id="us-lgns-daily" type="range" min="500" max="84000" step="500" value="42000">
+<small>规则范围：单笔最低 500 LGNS，全网每日上限 84,000 LGNS。</small>
+</div>
+<div class="tool-field">
+<label for="us-lgns-supply">LGNS 模拟基准流通量 (枚)</label>
+<input id="us-lgns-supply" type="number" min="1000000" step="1000000" value="120000000">
+</div>
+<div class="tool-field">
+<div class="range-head"><label for="us-years">推演周期</label><span id="us-years-val" class="range-val">3 年</span></div>
+<input id="us-years" type="range" min="1" max="5" step="1" value="3">
+</div>
+</div>
+</section>
+
+<section class="tool-panel brass-top" aria-labelledby="us-res-title">
+<header class="section-head"><span class="section-no">02 / SUPPLY TRAJECTORY</span><h2 id="us-res-title">年化净变动率与供给收缩曲线</h2></header>
+<div class="kpi-grid">
+<div class="kpi-box teal"><span class="kpi-label">ETH 预计年销毁量</span><strong class="kpi-value" id="us-eth-burn">551.88K ETH/年</strong><span class="kpi-sub" id="us-eth-status">温和净通胀</span></div>
+<div class="kpi-box"><span class="kpi-label">ETH 年化净变动率</span><strong class="kpi-value" id="us-eth-rate">+0.31% / 年</strong><span class="kpi-sub">基于约 1.204 亿总供给</span></div>
+<div class="kpi-box accent"><span class="kpi-label">LGNS 模拟年销毁量</span><strong class="kpi-value" id="us-lgns-burn">15.33M LGNS/年</strong><span class="kpi-sub" id="us-lgns-cap">日上限利用率 50.0%</span></div>
+<div class="kpi-box ink"><span class="kpi-label">LGNS 供给年化收缩率</span><strong class="kpi-value" id="us-lgns-rate">-12.78% / 年</strong><span class="kpi-sub">仅计燃烧销毁端减少比例</span></div>
+</div>
+
+<div class="chart-card">
+<div class="chart-title"><span>供给指数曲线（起始基准 = 100）</span><span>青线=ETH · 橙线=LGNS</span></div>
+<svg id="us-chart" class="chart-svg" viewBox="0 0 600 220" role="img" aria-label="ETH 与 LGNS 供给收缩对比曲线"></svg>
+</div>
+<p class="fine-print" id="us-spot-ref">参考现价载入中...</p>
+</section>
+</div>
+
+<section class="ailgns-cta" aria-labelledby="cta-title">
+<div>
+<span class="section-no">ACTION · 进入真实燃烧通道</span>
+<h2 id="cta-title">直达 AiLGNS 燃烧专题页，核对当日剩余额度与操作步骤</h2>
+<p>了解完燃烧通缩节奏与 600 天线性归属后，可直接在 AiLGNS 燃烧模块核对 Polygon 137 燃烧网关规则、算力状态与辅助工具。</p>
+</div>
+<a class="cta-btn" href="https://ailgns.dev/?from=burndial#/power?tab=burn" target="_blank" rel="noopener">前往 AiLGNS 燃烧专区 <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<p class="cta-disclaimer">独立社区工具声明：燃历 BurnDial 与 ailgns.dev 均为独立非托管社区工具，非官方站点。绝不索要私钥或助记词，通缩模拟不代表收益承诺。</p>
+</section>
+
+<section class="faq-section" aria-labelledby="faq-title">
+<h2 id="faq-title">燃烧与通缩模型常见问题</h2>
+<details open><summary>ETH EIP-1559 什么情况下会进入净通缩？</summary><p>当以太坊主网平均 Base Fee 超过约 23 Gwei 时，年销毁 ETH 数量将超过 PoS 质押年增发量，进入净通缩状态。</p></details>
+<details><summary>LGNS 的燃烧机制与 ETH 有什么区别？</summary><p>Polygon LGNS 燃烧是用户通过燃烧网关主动执行的销毁行为（最低 500 LGNS、每日全网限额 84,000 LGNS），并按 1 LGNS = 1 DAI 账面价值映射 Anubis gLGNS 分 600 天线性释放。</p></details>
+<details><summary>供给通缩是否保证币价一定上涨？</summary><p>不保证。供给收缩只是供需天平的一端，二级市场价格仍由真实买盘流动性与宏观行情决定。</p></details>
+</section>
+
+<section class="guide-section" aria-labelledby="peer-title">
+<h2 id="peer-title">关联节奏工具</h2>
+<nav class="peer-grid" aria-label="关联工具">
+<a href="/products/tokenomist-unlocks/"><span>TOOL 01</span><strong>大额解锁抛压测算</strong><small>悬崖与线性释放对比 →</small></a>
+<a href="/products/dune-burn-board/"><span>TOOL 08</span><strong>0/12 点抢算力看板</strong><small>双场倒计时与 RPC 探测 →</small></a>
+<a href="/zh/burn-checklist/"><span>GUIDE</span><strong>燃烧前 7 项避坑清单</strong><small>合约、精度与 RPC 逐项核对 →</small></a>
+<a href="/products/"><span>ALL 10</span><strong>返回 10 大工具中心</strong><small>探索全部 10 款交互工具 →</small></a>
+</nav>
+</section>
+</main>
+
+<footer class="site-footer"><div class="container">
+<div class="footer-brand"><svg width="32" height="32" aria-hidden="true"><use href="#i-mark"/></svg><strong>燃历 BurnDial</strong><span>© 2027 · burndial.org</span></div>
+<p>燃历与 ailgns.dev 均为独立社区建设的非托管工具，均非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方网站。不索取私钥或助记词。</p>
+<p class="footer-meta"><a href="/">返回 600 天时间票</a> · <a href="/products/">10 大工具中心</a> · <a href="https://ailgns.dev/?from=burndial#/power?tab=burn" target="_blank" rel="noopener">AiLGNS 燃烧专区 ↗</a></p>
+</div></footer>
+</body>
+</html>

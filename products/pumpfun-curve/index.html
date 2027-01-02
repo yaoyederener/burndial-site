@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172338">
+<title>联合曲线（Bonding Curve）发射进度与毕业市值计算器（对标 Pump.fun）｜燃历 BurnDial</title>
+<meta name="description" content="对标 Pump.fun 的免费中文联合曲线（Bonding Curve）计算器：调整虚拟底池储备、目标募资与买入金额，实时计算曲线进度百分比、毕业隐含市值、早期买入滑点与毕业理论倍数并绘制 SVG 曲线图。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://burndial.org/products/pumpfun-curve/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="燃历 BurnDial">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="联合曲线（Bonding Curve）发射进度与毕业市值计算器｜燃历 BurnDial">
+<meta property="og:description" content="可视化恒定乘积联合曲线：实时算当前价、进度条、毕业市值、滑点冲击与理论倍数。">
+<meta property="og:url" content="https://burndial.org/products/pumpfun-curve/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://burndial.org/products/pumpfun-curve/#app",
+      "name": "联合曲线（Bonding Curve）发射进度与毕业市值计算器",
+      "url": "https://burndial.org/products/pumpfun-curve/",
+      "description": "对标 Pump.fun 的恒定乘积联合曲线交互模拟器，实时输出发射进度、当前与毕业市值、买入代币数、价格冲击滑点及动态 SVG 曲线。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "zh-CN",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://burndial.org/products/pumpfun-curve/#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "Pump.fun 类联合曲线（Bonding Curve）毕业价格是怎么算出来的？", "acceptedAnswer": {"@type": "Answer", "text": "经典恒定乘积联合曲线满足 k = 虚拟底池储备 × 虚拟代币储备。当累计募资达到目标上限（如 85 SOL）时，池内虚拟底池达到最大值、代币余量降至最低，边际价格即为 (vBase + target)² ÷ k，乘以 10 亿总供给即得毕业隐含市值。"}},
+        {"@type": "Question", "name": "为什么早期在联合曲线买大额会出现极高滑点？", "acceptedAnswer": {"@type": "Answer", "text": "因为早期虚拟底池深度较小，单笔大额买单会沿曲线迅速推高成交均价，导致平均成交价显著高于下单前瞬时价格，压缩后续到毕业的理论倍数空间。"}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://burndial.org/products/pumpfun-curve/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "燃历 BurnDial", "item": "https://burndial.org/"},
+        {"@type": "ListItem", "position": 2, "name": "10 大工具中心", "item": "https://burndial.org/products/"},
+        {"@type": "ListItem", "position": 3, "name": "联合曲线发射进度与毕业市值计算器", "item": "https://burndial.org/products/pumpfun-curve/"}
+      ]
+    }
+  ]
+}
+</script>
+<script src="/products/products.js" defer></script>
+</head>
+<body data-page="product" data-tool="pumpfun-curve" data-lang="zh">
+<a class="skip-link" href="#main">跳至联合曲线计算器</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<defs>
+<symbol id="i-mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-dasharray="1 3.18879" stroke-width="3"/><path d="M24 3v7m0 28v7M3 24h7m28 0h7" stroke="currentColor" stroke-width="1.5"/><path d="M25 10c2 8-5 10-2 15 3-2 5-5 5-7 8 9 3 17-4 17-8 0-11-9-5-16 0 4 1 5 2 5-2-5 4-9 4-14Z" fill="#E96435"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="/"><svg width="42" height="42" aria-hidden="true"><use href="#i-mark"/></svg><span>燃历 <b>BurnDial</b></span></a>
+<nav class="main-nav" aria-label="主导航"><a href="/">600 天时间票</a><a href="/products/" aria-current="page">10 大工具</a><a href="/zh/burn-calculator/">燃烧计算</a><a href="/zh/reset-time/">重置时钟</a></nav>
+<a class="language-switch" href="/en/burn-calculator/" lang="en" hreflang="en">EN <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+
+<main id="main" class="container">
+<nav class="prod-crumbs" aria-label="面包屑">
+<a href="/">燃历首页</a> <span aria-hidden="true">/</span> <a href="/products/">10 大工具中心</a> <span aria-hidden="true">/</span> <span>联合曲线发射与毕业市值</span>
+</nav>
+
+<section class="prod-hero">
+<div>
+<p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> TOOL 07 / BONDING CURVE SIMULATOR</p>
+<h1>联合曲线（Bonding Curve）发射进度与<em>毕业市值计算器</em></h1>
+<p class="hero-answer">直观拆解恒定乘积发射曲线：支持经典 SOL 模板与 Anubis DAI 模板切换，实时测算发射进度、毕业市值、大额买入滑点与理论毕业翻倍数。</p>
+<div class="prod-meta-bar">
+<span id="pf-live-badge" class="live-pill"><span class="dot" aria-hidden="true"></span>已加载基准价格 · 正在同步 SOL 现价</span>
+</div>
+</div>
+<div class="prod-bench">对标 Pump.fun (pump.fun)</div>
+</section>
+
+<aside class="aeo-answer" aria-label="位置零直答卡">
+<span class="aeo-label">AEO DIRECT ANSWER · 联合曲线为什么越晚买涨幅空间越小？</span>
+<p>在 <strong>k = x · y</strong> 恒定乘积联合曲线上，价格与已募资额的平方近似正相关。例如经典 30 虚拟储备 + 85 目标募资模型中，起步价到 100% 毕业价的理论极差约 <strong>14.7 倍</strong>；当进度已过 60% 时，继续追高不仅毕业前剩余倍数收窄，还需承担毕业注入 DEX 后的瞬时获利盘抛压。</p>
+</aside>
+
+<div class="chip-bar" role="group" aria-label="曲线模板">
+<button type="button" class="chip-btn is-active" data-pf-preset="sol">经典 SOL 曲线模板 (30虚拟 / 85毕业)</button>
+<button type="button" class="chip-btn" data-pf-preset="anubis">Anubis DAI 稳定币曲线模板 (6K虚拟 / 24K毕业)</button>
+</div>
+
+<div class="tool-grid">
+<section class="tool-panel teal-top" aria-labelledby="pf-in-title">
+<header class="section-head"><span class="section-no">01 / CURVE PARAMETERS</span><h2 id="pf-in-title">联合曲线与买入参数</h2></header>
+<div class="tool-form-grid">
+<div class="tool-field">
+<label for="pf-vbase">虚拟底池初始储备</label>
+<input id="pf-vbase" type="number" step="any" min="0.1" value="30">
+</div>
+<div class="tool-field">
+<label for="pf-target">毕业募资目标总额</label>
+<input id="pf-target" type="number" step="any" min="1" value="85">
+</div>
+<div class="tool-field full">
+<div class="range-head"><label for="pf-raised">当前曲线已募资进度</label><span id="pf-raised-val" class="range-val">38 / 85 SOL (44.7%)</span></div>
+<input id="pf-raised" type="range" min="0" max="85" step="0.5" value="38">
+<div class="meter-bar" aria-hidden="true"><div id="pf-meter-fill" class="meter-fill" style="width:44.7%"></div></div>
+</div>
+<div class="tool-field">
+<label for="pf-buy">本笔计划买入金额</label>
+<input id="pf-buy" type="number" step="any" min="0.01" value="5">
+</div>
+<div class="tool-field">
+<label for="pf-base-usd">底池计价币单价 (USD)</label>
+<input id="pf-base-usd" type="number" step="any" min="0.0001" value="57.3">
+</div>
+<div class="tool-field full">
+<label for="pf-fee">发射台曲线手续费 (%)</label>
+<input id="pf-fee" type="number" step="0.1" min="0" max="10" value="1.0">
+</div>
+</div>
+</section>
+
+<section class="tool-panel brass-top" aria-labelledby="pf-out-title">
+<header class="section-head"><span class="section-no">02 / GRADUATION TELEMETRY</span><h2 id="pf-out-title">毕业市值、买入滑点与曲线图</h2></header>
+<div class="kpi-grid">
+<div class="kpi-box accent"><span class="kpi-label">发射曲线进度</span><strong class="kpi-value" id="pf-kpi-prog">44.7%</strong><span class="kpi-sub">满 100% 触发迁移至 DEX 池</span></div>
+<div class="kpi-box ink"><span class="kpi-label">毕业隐含市值 (FDV)</span><strong class="kpi-value" id="pf-kpi-mcap">$23.5K</strong><span class="kpi-sub" id="pf-kpi-curmcap">当前隐含市值</span></div>
+<div class="kpi-box teal"><span class="kpi-label">预计获得代币</span><strong class="kpi-value" id="pf-kpi-out">32.1M 枚</strong><span class="kpi-sub" id="pf-kpi-avg">均价与毕业倍数</span></div>
+<div class="kpi-box"><span class="kpi-label">本笔早期买入滑点</span><strong class="kpi-value" id="pf-kpi-slip">8.40%</strong><span class="kpi-sub" id="pf-kpi-slip-sub">含手续费与价格冲击</span></div>
+</div>
+
+<div class="chart-card">
+<div class="chart-title"><span>价格-进度联合曲线图</span><span>青点=买入前 · 墨点=买入后</span></div>
+<svg id="pf-chart" class="chart-svg" viewBox="0 0 600 210" role="img" aria-label="联合曲线价格与进度走势图"></svg>
+</div>
+</section>
+</div>
+
+<section class="ailgns-cta" aria-labelledby="cta-title">
+<div>
+<span class="section-no">ACTION · 从短线曲线到长期透明算力</span>
+<h2 id="cta-title">比起高波动内盘博弈，去 AiLGNS 查看透明规则的燃烧算力模型</h2>
+<p>联合曲线内盘波动剧烈；若你想把部分仓位配置到规则完全写死在链上（500 起烧、600 天线性归属）的透明机制，可前往 AiLGNS 算力中心查阅。</p>
+</div>
+<a class="cta-btn" href="https://ailgns.dev/?from=burndial#/power" target="_blank" rel="noopener">前往 AiLGNS 算力中心 <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<p class="cta-disclaimer">独立社区工具声明：燃历 BurnDial 与 ailgns.dev 均为独立非托管社区工具，非官方站点。绝不索要私钥或助记词，数学曲线模拟不代表任何币种收益承诺。</p>
+</section>
+
+<section class="faq-section" aria-labelledby="faq-title">
+<h2 id="faq-title">联合曲线与毕业市值常见问题</h2>
+<details open><summary>Pump.fun 类联合曲线（Bonding Curve）毕业价格是怎么算出来的？</summary><p>按恒定乘积公式 k = vBase × vToken 推演，募资满额时的边际价格 = (vBase + target)² ÷ k，乘以总供给即得毕业隐含市值。</p></details>
+<details><summary>为什么早期在联合曲线买大额会出现极高滑点？</summary><p>曲线前期虚拟池体量小，大额买单会在同一笔交易里沿着曲线大幅抬升成交均价，建议拆单或提前用本工具测算滑点百分比。</p></details>
+</section>
+
+<section class="guide-section" aria-labelledby="peer-title">
+<h2 id="peer-title">关联节奏工具</h2>
+<nav class="peer-grid" aria-label="关联工具">
+<a href="/products/ultrasound-burn/"><span>TOOL 02</span><strong>燃烧通缩仪表盘</strong><small>对比 ETH 与 LGNS 销毁曲线 →</small></a>
+<a href="/products/cryptorank-roi/"><span>TOOL 03</span><strong>融资轮次与 FDV ROI</strong><small>核查新币机构浮盈倍数 →</small></a>
+<a href="/products/dune-burn-board/"><span>TOOL 08</span><strong>0/12 点抢算力看板</strong><small>双场窗口倒计时与 RPC 探测 →</small></a>
+<a href="/products/"><span>ALL 10</span><strong>返回 10 大工具中心</strong><small>查看全部 10 款工具 →</small></a>
+</nav>
+</section>
+</main>
+
+<footer class="site-footer"><div class="container">
+<div class="footer-brand"><svg width="32" height="32" aria-hidden="true"><use href="#i-mark"/></svg><strong>燃历 BurnDial</strong><span>© 2027 · burndial.org</span></div>
+<p>燃历与 ailgns.dev 均为独立社区建设的非托管工具，均非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方网站。不索取私钥或助记词。</p>
+<p class="footer-meta"><a href="/">返回 600 天时间票</a> · <a href="/products/">10 大工具中心</a> · <a href="https://ailgns.dev/?from=burndial#/power" target="_blank" rel="noopener">AiLGNS 算力 ↗</a></p>
+</div></footer>
+</body>
+</html>

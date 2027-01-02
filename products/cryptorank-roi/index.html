@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172338">
+<title>新币融资轮次、FDV 估值与解锁倍数 ROI 排行测算表（对标 CryptoRank）｜燃历 BurnDial</title>
+<meta name="description" content="对标 CryptoRank 的免费新币 VC 轮次估值与 ROI 测算表：输入种子轮、私募轮、公募价、当前现货价与 TGE 解锁比例，一键计算机构浮盈倍数、FDV、流通市值比与回本估值。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://burndial.org/products/cryptorank-roi/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="燃历 BurnDial">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="新币融资轮次、FDV 估值与解锁倍数 ROI 测算表｜燃历 BurnDial">
+<meta property="og:description" content="快速核查新币种子/私募机构成本倍数、MCap/FDV 流通比与低流通接盘风险。">
+<meta property="og:url" content="https://burndial.org/products/cryptorank-roi/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://burndial.org/products/cryptorank-roi/#app",
+      "name": "新币融资轮次、FDV 估值与解锁倍数 ROI 排行测算表",
+      "url": "https://burndial.org/products/cryptorank-roi/",
+      "description": "对标 CryptoRank 的加密项目各轮次融资成本、全稀释估值 FDV、初始流通市值比与机构 ROI 倍数测算工具。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "zh-CN",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://burndial.org/products/cryptorank-roi/#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "什么是高 FDV 低流通代币，为什么散户容易踩坑？", "acceptedAnswer": {"@type": "Answer", "text": "高 FDV 低流通指 TGE 初始流通比例低于 10%–15%，但全稀释估值动辄数十亿美元的新币。早期种子轮与私募轮机构成本往往只有二级现价的几分之一甚至几十分之一，进入解锁期后容易形成持续卖压。"}},
+        {"@type": "Question", "name": "MCap / FDV 比例怎么看更稳妥？", "acceptedAnswer": {"@type": "Answer", "text": "MCap/FDV 越接近 100%，未来未解锁稀释压力越小；若 MCap/FDV 低于 15%，买入前必须结合私募成本倍数与未来 12 个月解锁表综合评估。"}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://burndial.org/products/cryptorank-roi/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "燃历 BurnDial", "item": "https://burndial.org/"},
+        {"@type": "ListItem", "position": 2, "name": "10 大工具中心", "item": "https://burndial.org/products/"},
+        {"@type": "ListItem", "position": 3, "name": "融资轮次与 FDV 估值 ROI 测算", "item": "https://burndial.org/products/cryptorank-roi/"}
+      ]
+    }
+  ]
+}
+</script>
+<script src="/products/products.js" defer></script>
+</head>
+<body data-page="product" data-tool="cryptorank-roi" data-lang="zh">
+<a class="skip-link" href="#main">跳至估值测算表</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<defs>
+<symbol id="i-mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-dasharray="1 3.18879" stroke-width="3"/><path d="M24 3v7m0 28v7M3 24h7m28 0h7" stroke="currentColor" stroke-width="1.5"/><path d="M25 10c2 8-5 10-2 15 3-2 5-5 5-7 8 9 3 17-4 17-8 0-11-9-5-16 0 4 1 5 2 5-2-5 4-9 4-14Z" fill="#E96435"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="/"><svg width="42" height="42" aria-hidden="true"><use href="#i-mark"/></svg><span>燃历 <b>BurnDial</b></span></a>
+<nav class="main-nav" aria-label="主导航"><a href="/">600 天时间票</a><a href="/products/" aria-current="page">10 大工具</a><a href="/zh/burn-calculator/">燃烧计算</a><a href="/zh/reset-time/">重置时钟</a></nav>
+<a class="language-switch" href="/en/burn-calculator/" lang="en" hreflang="en">EN <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+
+<main id="main" class="container">
+<nav class="prod-crumbs" aria-label="面包屑">
+<a href="/">燃历首页</a> <span aria-hidden="true">/</span> <a href="/products/">10 大工具中心</a> <span aria-hidden="true">/</span> <span>新币融资轮次与 FDV 估值测算</span>
+</nav>
+
+<section class="prod-hero">
+<div>
+<p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> TOOL 03 / VC ROUNDS &amp; FDV ROI</p>
+<h1>新币融资轮次、FDV 估值与<em>解锁倍数 ROI 测算表</em></h1>
+<p class="hero-answer">买新币前先查机构底牌：点击主流标杆或填入自定义种子/私募/公募价与 TGE 比例，3 秒算出各轮机构当前浮盈倍数与回本估值。</p>
+<div class="prod-meta-bar">
+<span id="cr-live-badge" class="live-pill"><span class="dot" aria-hidden="true"></span>内置 2027-01-02 基准价 · 正在同步 DefiLlama 实时价</span>
+</div>
+</div>
+<div class="prod-bench">对标 CryptoRank (cryptorank.io)</div>
+</section>
+
+<aside class="aeo-answer" aria-label="位置零直答卡">
+<span class="aeo-label">AEO DIRECT ANSWER · 如何算清 VC 机构倍数与流通盘陷阱？</span>
+<p><strong>机构倍数 = 当前现货价 ÷ 对应轮次成本价</strong>；<strong>FDV = 代币总供给 × 当前现价</strong>；<strong>初始流通市值 = FDV × TGE 解锁比例</strong>。当 TGE 初始流通低于 10% 且种子/私募轮仍处于数倍以上浮盈时，二级接盘需格外警惕后续解锁稀释，大额买卖建议优先核对零滑点场外 OTC 报价。</p>
+</aside>
+
+<section class="tool-panel" style="margin-top:22px" aria-labelledby="cr-bench-title">
+<header class="section-head"><span class="section-no">01 / TGE BENCHMARK TABLE</span><h2 id="cr-bench-title">热门公链与协议融资估值标杆（点击任意行自动带入测算）</h2></header>
+<div class="table-scroll" tabindex="0" role="region" aria-label="热门代币融资轮次与当前倍数表">
+<table class="data-table">
+<thead><tr><th>项目</th><th class="num">种子价</th><th class="num">私募价</th><th class="num">当前现价</th><th class="num">种子倍数</th><th class="num">私募倍数</th><th class="num">当前 FDV</th><th>TGE 流通</th></tr></thead>
+<tbody id="cr-tbody"></tbody>
+</table>
+</div>
+</section>
+
+<div class="tool-grid">
+<section class="tool-panel teal-top" aria-labelledby="cr-input-title">
+<header class="section-head"><span class="section-no">02 / VALUATION INPUTS</span><h2 id="cr-input-title">输入各轮次价格与供给</h2></header>
+<div class="tool-form-grid">
+<div class="tool-field full">
+<label for="cr-supply">代币最大总供给 (枚)</label>
+<input id="cr-supply" type="number" step="any" min="1" value="10000000000">
+</div>
+<div class="tool-field">
+<label for="cr-seed">种子轮单价 (USD)</label>
+<input id="cr-seed" type="number" step="any" min="0.000001" value="0.03">
+</div>
+<div class="tool-field">
+<label for="cr-priv">私募轮单价 (USD)</label>
+<input id="cr-priv" type="number" step="any" min="0.000001" value="0.10">
+</div>
+<div class="tool-field">
+<label for="cr-pub">公募 / IDO 单价 (USD)</label>
+<input id="cr-pub" type="number" step="any" min="0.000001" value="0.10">
+</div>
+<div class="tool-field">
+<label for="cr-cur">当前二级现价 (USD)</label>
+<input id="cr-cur" type="number" step="any" min="0.000001" value="0.5176">
+</div>
+<div class="tool-field full">
+<label for="cr-tge">TGE 初始流通比例 (%)</label>
+<input id="cr-tge" type="number" step="0.1" min="0.5" max="100" value="5.3">
+</div>
+</div>
+</section>
+
+<section class="tool-panel brass-top" aria-labelledby="cr-out-title">
+<header class="section-head"><span class="section-no">03 / ROI &amp; FDV DIAGNOSIS</span><h2 id="cr-out-title">机构浮盈倍数与估值体检</h2></header>
+<div class="kpi-grid cols-3">
+<div class="kpi-box accent"><span class="kpi-label">种子轮当前倍数</span><strong class="kpi-value" id="cr-kpi-seed">17.3x</strong></div>
+<div class="kpi-box teal"><span class="kpi-label">私募轮当前倍数</span><strong class="kpi-value" id="cr-kpi-priv">5.18x</strong></div>
+<div class="kpi-box"><span class="kpi-label">公募轮当前倍数</span><strong class="kpi-value" id="cr-kpi-pub">5.18x</strong></div>
+</div>
+<div class="kpi-grid">
+<div class="kpi-box ink"><span class="kpi-label">全稀释估值 (FDV)</span><strong class="kpi-value" id="cr-kpi-fdv">$5.18B</strong><span class="kpi-sub" id="cr-kpi-mcap">初始流通市值 $274.3M · 5.3%</span></div>
+<div class="kpi-box"><span class="kpi-label">私募成本回本价</span><strong class="kpi-value" id="cr-kpi-breakeven">$0.1000</strong><span class="kpi-sub" id="cr-kpi-be-sub">私募保本 FDV ≈ $1.00B</span></div>
+</div>
+<div class="chart-card">
+<div class="chart-title"><span>各轮次成本 vs 当前现价对比条</span><span>单位：USD</span></div>
+<div id="cr-bars" class="bar-stack"></div>
+</div>
+<p class="formula" id="cr-verdict" style="margin-top:14px">估值评估载入中...</p>
+</section>
+</div>
+
+<section class="ailgns-cta" aria-labelledby="cta-title">
+<div>
+<span class="section-no">ACTION · 拒绝浅池滑点，核对透明场外报价</span>
+<h2 id="cta-title">前往 AiLGNS 社区 OTC 广场，查看 0% 挂单费的真实买卖盘</h2>
+<p>针对 Anubis 生态资产（如 gLGNS / LGNS），通过社区非托管 OTC 挂单可免 2% DEX 卖出税与滑点，先看清真实买单深度再决定成交渠道。</p>
+</div>
+<a class="cta-btn" href="https://ailgns.dev/?from=burndial#/otc" target="_blank" rel="noopener">查看 AiLGNS OTC 报价 <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<p class="cta-disclaimer">独立社区工具声明：燃历 BurnDial 与 ailgns.dev 均为独立非托管社区工具，非官方站点。绝不索要私钥或助记词，历史融资价格按公开资料整理仅供参考。</p>
+</section>
+
+<section class="faq-section" aria-labelledby="faq-title">
+<h2 id="faq-title">融资估值与 FDV 常见问题</h2>
+<details open><summary>什么是高 FDV 低流通代币，为什么散户容易踩坑？</summary><p>当 TGE 初始流通盘仅 5%–12% 而 FDV 已达数十亿美元时，少量筹码就能推高表面市值；一旦 6–12 个月后种子/私募轮悬崖解锁，海量低成本筹码涌入极易压制二级市场价格。</p></details>
+<details><summary>MCap / FDV 比例怎么看更稳妥？</summary><p>MCap/FDV 越高，说明绝大多数代币已经进入流通，后续稀释有限；若低于 15%，务必配合大额解锁日历核对解锁节奏。</p></details>
+</section>
+
+<section class="guide-section" aria-labelledby="peer-title">
+<h2 id="peer-title">关联节奏工具</h2>
+<nav class="peer-grid" aria-label="关联工具">
+<a href="/products/tokenomist-unlocks/"><span>TOOL 01</span><strong>大额解锁抛压测算</strong><small>量化悬崖与线性卖压 →</small></a>
+<a href="/products/rootdata-funding/"><span>TOOL 06</span><strong>投融资赛道热度榜</strong><small>跟踪 6 大赛道资金轮动 →</small></a>
+<a href="/zh/600-glgns-dex-otc/"><span>GUIDE</span><strong>DEX 税 vs OTC 费率</strong><small>同等报价净到手精算 →</small></a>
+<a href="/products/"><span>ALL 10</span><strong>返回 10 大工具中心</strong><small>查看全部 10 款工具 →</small></a>
+</nav>
+</section>
+</main>
+
+<footer class="site-footer"><div class="container">
+<div class="footer-brand"><svg width="32" height="32" aria-hidden="true"><use href="#i-mark"/></svg><strong>燃历 BurnDial</strong><span>© 2027 · burndial.org</span></div>
+<p>燃历与 ailgns.dev 均为独立社区建设的非托管工具，均非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方网站。不索取私钥或助记词。</p>
+<p class="footer-meta"><a href="/">返回 600 天时间票</a> · <a href="/products/">10 大工具中心</a> · <a href="https://ailgns.dev/?from=burndial#/otc" target="_blank" rel="noopener">AiLGNS OTC ↗</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172338">
+<title>空投交互任务规划器与单号 Gas 成本/预期回报计算器（对标 Dropstab）｜燃历 BurnDial</title>
+<meta name="description" content="对标 Dropstab 的免费中文空投预算与回报计算器：一键测算多号批量交互预算、单号 Gas 与滑点磨损、预期合格率敏感性矩阵与盈亏平衡点单号收益，远离被反撸陷阱。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://burndial.org/products/dropstab-airdrop/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="燃历 BurnDial">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="空投交互任务规划器与单号 Gas 成本/预期回报计算器｜燃历 BurnDial">
+<meta property="og:description" content="多号预算、交互磨损、合格率矩阵与盈亏平衡点，交互前先算账不盲撸。">
+<meta property="og:url" content="https://burndial.org/products/dropstab-airdrop/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://burndial.org/products/dropstab-airdrop/#app",
+      "name": "空投交互任务规划器与单号 Gas 成本/预期回报计算器",
+      "url": "https://burndial.org/products/dropstab-airdrop/",
+      "description": "对标 Dropstab 的多号空投任务预算与 ROI 敏感性计算器，测算单号 Gas 磨损、总预算、合格率与盈亏平衡单号收益。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "zh-CN",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://burndial.org/products/dropstab-airdrop/#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "空投交互盈亏平衡点单号收益怎么计算？", "acceptedAnswer": {"@type": "Answer", "text": "盈亏平衡单号收益 =（单号 Gas 费 + 单号跨链/兑换滑点磨损）÷ 预期合格率。例如单号总磨损 10 美元、合格率 50%，则每个合格号至少需领到 20 美元才能保本。"}},
+        {"@type": "Question", "name": "多号撸空投为什么常被反撸？", "acceptedAnswer": {"@type": "Answer", "text": "最常见原因有两点：一是忽视跨链桥与 DEX 滑点累计成本；二是批量同质化交互导致女巫过滤，合格率骤降至 20% 以下。优先精做低 Gas 生态与高防女巫质量精品号更稳妥。"}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://burndial.org/products/dropstab-airdrop/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "燃历 BurnDial", "item": "https://burndial.org/"},
+        {"@type": "ListItem", "position": 2, "name": "10 大工具中心", "item": "https://burndial.org/products/"},
+        {"@type": "ListItem", "position": 3, "name": "空投交互任务与成本回报计算器", "item": "https://burndial.org/products/dropstab-airdrop/"}
+      ]
+    }
+  ]
+}
+</script>
+<script src="/products/products.js" defer></script>
+</head>
+<body data-page="product" data-tool="dropstab-airdrop" data-lang="zh">
+<a class="skip-link" href="#main">跳至空投计算器</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<defs>
+<symbol id="i-mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-dasharray="1 3.18879" stroke-width="3"/><path d="M24 3v7m0 28v7M3 24h7m28 0h7" stroke="currentColor" stroke-width="1.5"/><path d="M25 10c2 8-5 10-2 15 3-2 5-5 5-7 8 9 3 17-4 17-8 0-11-9-5-16 0 4 1 5 2 5-2-5 4-9 4-14Z" fill="#E96435"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="/"><svg width="42" height="42" aria-hidden="true"><use href="#i-mark"/></svg><span>燃历 <b>BurnDial</b></span></a>
+<nav class="main-nav" aria-label="主导航"><a href="/">600 天时间票</a><a href="/products/" aria-current="page">10 大工具</a><a href="/zh/burn-calculator/">燃烧计算</a><a href="/zh/reset-time/">重置时钟</a></nav>
+<a class="language-switch" href="/en/burn-calculator/" lang="en" hreflang="en">EN <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+
+<main id="main" class="container">
+<nav class="prod-crumbs" aria-label="面包屑">
+<a href="/">燃历首页</a> <span aria-hidden="true">/</span> <a href="/products/">10 大工具中心</a> <span aria-hidden="true">/</span> <span>空投成本与回报计算器</span>
+</nav>
+
+<section class="prod-hero">
+<div>
+<p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> TOOL 04 / AIRDROP BUDGET &amp; ROI</p>
+<h1>空投交互任务规划器与<em>单号 Gas / 回报计算器</em></h1>
+<p class="hero-answer">动手交互前先算清总预算与盈亏平衡线：切换不同交互流派模板，调节账号数、单次 Gas 与预期合格率，生成 3×3 收益敏感性矩阵。</p>
+</div>
+<div class="prod-bench">对标 Dropstab (dropstab.com)</div>
+</section>
+
+<aside class="aeo-answer" aria-label="位置零直答卡">
+<span class="aeo-label">AEO DIRECT ANSWER · 多号空投交互如何避免被反撸？</span>
+<p>核心公式：<strong>盈亏平衡单号空投额 = (交互次数 × 单次 Gas + 单号跨链/滑点磨损) ÷ 合格率</strong>。当某项目预期空投额低于盈亏平衡线时，应立即降低单号无效交互次数，转向低 Gas 高透明生态空投并同步做防女巫体检。</p>
+</aside>
+
+<div class="chip-bar" role="group" aria-label="场景预设">
+<button type="button" class="chip-btn is-active" data-ds-preset="anubis">Anubis 生态低 Gas 方案</button>
+<button type="button" class="chip-btn" data-ds-preset="l2">L2 跨链桥常规交互</button>
+<button type="button" class="chip-btn" data-ds-preset="perp">永续 DEX 刷交易量</button>
+<button type="button" class="chip-btn" data-ds-preset="light">域名 + 轻量活跃号</button>
+</div>
+
+<div class="tool-grid">
+<section class="tool-panel teal-top" aria-labelledby="ds-in-title">
+<header class="section-head"><span class="section-no">01 / CAMPAIGN INPUTS</span><h2 id="ds-in-title">多号任务预算参数</h2></header>
+<div class="tool-form-grid">
+<div class="tool-field">
+<label for="ds-accounts">计划投入账号数 (个)</label>
+<input id="ds-accounts" type="number" min="1" max="500" step="1" value="5">
+</div>
+<div class="tool-field">
+<label for="ds-txs">单号交互次数 (笔)</label>
+<input id="ds-txs" type="number" min="1" max="1000" step="1" value="18">
+</div>
+<div class="tool-field">
+<label for="ds-gas">平均单笔 Gas 费 (USD)</label>
+<input id="ds-gas" type="number" min="0" step="0.01" value="0.02">
+</div>
+<div class="tool-field">
+<label for="ds-slip">单号跨链/兑换磨损 (USD)</label>
+<input id="ds-slip" type="number" min="0" step="0.1" value="0.4">
+</div>
+<div class="tool-field full">
+<div class="range-head"><label for="ds-qual">预期防女巫合格率</label><span id="ds-qual-val" class="range-val">85%</span></div>
+<input id="ds-qual" type="range" min="5" max="100" step="5" value="85">
+</div>
+<div class="tool-field full">
+<label for="ds-reward">预期单合格号空投价值 (USD)</label>
+<input id="ds-reward" type="number" min="0" step="1" value="12">
+</div>
+</div>
+</section>
+
+<section class="tool-panel brass-top" aria-labelledby="ds-out-title">
+<header class="section-head"><span class="section-no">02 / PROFITABILITY MATRIX</span><h2 id="ds-out-title">盈亏平衡点与敏感性测算</h2></header>
+<div class="kpi-grid">
+<div class="kpi-box"><span class="kpi-label">单号总投入成本</span><strong class="kpi-value" id="ds-kpi-per">$0.76</strong><span class="kpi-sub">含全部 Gas 与滑点磨损</span></div>
+<div class="kpi-box"><span class="kpi-label">批量总预算</span><strong class="kpi-value" id="ds-kpi-budget">$3.80</strong><span class="kpi-sub">全部账号沉没成本上限</span></div>
+<div class="kpi-box teal"><span class="kpi-label">期望净收益 (Net)</span><strong class="kpi-value" id="ds-kpi-net">+$47.20</strong><span class="kpi-sub" id="ds-kpi-roi">预期 ROI</span></div>
+<div class="kpi-box ink"><span class="kpi-label">盈亏平衡单号收益</span><strong class="kpi-value" id="ds-kpi-be">$0.89</strong><span class="kpi-sub" id="ds-kpi-be-sub">高于盈亏平衡线</span></div>
+</div>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="空投净收益敏感性矩阵">
+<table class="data-table" style="min-width:440px">
+<thead><tr><th>合格率 \ 单号回报</th><th class="num" id="ds-m-h1">保守</th><th class="num" id="ds-m-h2">基准</th><th class="num" id="ds-m-h3">乐观</th></tr></thead>
+<tbody id="ds-matrix"></tbody>
+</table>
+</div>
+</section>
+</div>
+
+<section class="ailgns-cta" aria-labelledby="cta-title">
+<div>
+<span class="section-no">ACTION · 低 Gas 高透明空投实战</span>
+<h2 id="cta-title">前往 AiLGNS 空投专区，查看 Anubis 生态可参与的空投工具</h2>
+<p>算清多号 Gas 与盈亏平衡线后，在 AiLGNS 体验低 gasDAI 成本的链上空投发放与领取服务，全流程链上可查、无托管风险。</p>
+</div>
+<a class="cta-btn" href="https://ailgns.dev/?from=burndial#/airdrop" target="_blank" rel="noopener">前往 AiLGNS 空投专区 <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<p class="cta-disclaimer">独立社区工具声明：燃历 BurnDial 与 ailgns.dev 均为独立非托管社区工具，非官方站点。绝不索要私钥或助记词，空投预期回报不构成收益保证。</p>
+</section>
+
+<section class="faq-section" aria-labelledby="faq-title">
+<h2 id="faq-title">空投预算与反撸常见问题</h2>
+<details open><summary>空投交互盈亏平衡点单号收益怎么计算？</summary><p>盈亏平衡单号收益 = 单号总成本 ÷ 合格率。只要实际单号发币价值低于此阈值，整体批量交互就会出现净亏损。</p></details>
+<details><summary>多号撸空投为什么常被反撸？</summary><p>主要是跨链/滑点隐性磨损叠加女巫批量淘汰。建议用本工具先测算最坏情况下的保守档收益，再搭配工具 05 做好防女巫隔离。</p></details>
+</section>
+
+<section class="guide-section" aria-labelledby="peer-title">
+<h2 id="peer-title">关联节奏工具</h2>
+<nav class="peer-grid" aria-label="关联工具">
+<a href="/products/airdrops-checklist/"><span>TOOL 05</span><strong>防女巫资格评分台</strong><small>给你的钱包做 0–100 体检 →</small></a>
+<a href="/products/layer3-quests/"><span>TOOL 10</span><strong>7 天打卡任务路线</strong><small>连签复利积分测算 →</small></a>
+<a href="/products/coinmarketcal-events/"><span>TOOL 09</span><strong>空投快照日历导出</strong><small>一键生成手机 .ics 提醒 →</small></a>
+<a href="/products/"><span>ALL 10</span><strong>返回 10 大工具中心</strong><small>查看全部 10 款工具 →</small></a>
+</nav>
+</section>
+</main>
+
+<footer class="site-footer"><div class="container">
+<div class="footer-brand"><svg width="32" height="32" aria-hidden="true"><use href="#i-mark"/></svg><strong>燃历 BurnDial</strong><span>© 2027 · burndial.org</span></div>
+<p>燃历与 ailgns.dev 均为独立社区建设的非托管工具，均非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方网站。不索取私钥或助记词。</p>
+<p class="footer-meta"><a href="/">返回 600 天时间票</a> · <a href="/products/">10 大工具中心</a> · <a href="https://ailgns.dev/?from=burndial#/airdrop" target="_blank" rel="noopener">AiLGNS 空投 ↗</a></p>
+</div></footer>
+</body>
+</html>
