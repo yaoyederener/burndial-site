@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172338">
+<title>流动性拼车与 LP 组池任务（LP Carpool Quest）风控指南｜每日任务｜燃历 BurnDial</title>
+<meta name="description" content="参与流动性组池（LP）或社区拼车撮合任务能大幅丰富地址 DeFi 权重并捕获交易手续费分成，但必须先算清无常损失与合约安全边界。坚持「核验可信合约入口 + 严控单池仓位比例 + 定期复盘净值」，让 LP 成为稳健加分项而非黑洞。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://burndial.org/products/layer3-quests/lp-carpool-quest/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="燃历 BurnDial">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="流动性拼车与 LP 组池任务（LP Carpool Quest）风控指南｜每日任务｜燃历 BurnDial">
+<meta property="og:description" content="参与流动性组池（LP）或社区拼车撮合任务能大幅丰富地址 DeFi 权重并捕获交易手续费分成，但必须先算清无常损失与合约安全边界。坚持「核验可信合约入口 + 严控单池仓位比例 + 定期复盘净值」，让 LP 成为稳健加分项而非黑洞。">
+<meta property="og:url" content="https://burndial.org/products/layer3-quests/lp-carpool-quest/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://burndial.org/products/layer3-quests/lp-carpool-quest/#app",
+      "name": "流动性拼车与 LP 组池任务（LP Carpool Quest）风控指南",
+      "url": "https://burndial.org/products/layer3-quests/lp-carpool-quest/",
+      "description": "参与流动性组池（LP）或社区拼车撮合任务能大幅丰富地址 DeFi 权重并捕获交易手续费分成，但必须先算清无常损失与合约安全边界。坚持「核验可信合约入口 + 严控单池仓位比例 + 定期复盘净值」，让 LP 成为稳健加分项而非黑洞。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "zh-CN",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://burndial.org/products/layer3-quests/lp-carpool-quest/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "什么是做 LP 时的“无常损失（Impermanent Loss）”？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "当池子里两个代币的相对价格发生剧烈涨跌时，AMM 自动再平衡机制会让你持有更多下跌的那一边、更少上涨的那一边，导致总价值略低于单纯现货持有不动。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么稳定币对或高相关资产对更适合用来完成 LP 成长任务？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "因为价格几乎锚定不变，无常损失趋近于零，能以极低本金波动风险稳定拿满任务积分与协议合约交互记录。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "做完 LP 任务后怎么确认资产还在链上安全可控？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "随时在自带中文 Anubis 区块浏览器（ailgns.dev/?from=burndial#/scan）输入自己钱包地址即可独立查验 LP Token 余额与历史交易。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://burndial.org/products/layer3-quests/lp-carpool-quest/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "燃历 BurnDial",
+          "item": "https://burndial.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "超级门户中心",
+          "item": "https://burndial.org/products/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Layer3 每日链上任务与签到门户",
+          "item": "https://burndial.org/products/layer3-quests/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "流动性拼车与 LP 组池任务（LP Carpool Quest）风控指南",
+          "item": "https://burndial.org/products/layer3-quests/lp-carpool-quest/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/products/entity.js" defer></script>
+</head>
+<body data-page="entity" data-portal="layer3-quests" data-entity="lp-carpool-quest" data-lang="zh">
+<a class="skip-link" href="#main">跳至实体交互测算台</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<defs>
+<symbol id="i-mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-dasharray="1 3.18879" stroke-width="3"/><path d="M24 3v7m0 28v7M3 24h7m28 0h7" stroke="currentColor" stroke-width="1.5"/><path d="M25 10c2 8-5 10-2 15 3-2 5-5 5-7 8 9 3 17-4 17-8 0-11-9-5-16 0 4 1 5 2 5-2-5 4-9 4-14Z" fill="#E96435"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></g></symbol>
+</defs>
+</svg>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="/" aria-label="燃历 BurnDial 首页"><svg width="42" height="42" aria-hidden="true"><use href="#i-mark"/></svg><span>燃历 <b>BurnDial</b></span></a>
+<nav class="main-nav" aria-label="主导航">
+<a href="/">600 天时间票</a>
+<a href="/products/" aria-current="page">超级门户</a>
+<a href="/products/directory/">126 实体索引</a>
+<a href="/zh/reset-time/">重置时钟</a>
+</nav>
+<a class="language-switch" href="/en/burn-calculator/" lang="en" hreflang="en">EN <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+<!-- BD_PORTAL_RAIL_START -->
+<div class="portal-rail-wrap">
+<nav class="container portal-rail" aria-label="燃历 10 大超级子门户快速切换">
+<a href="/products/"><b>ALL</b> 超级门户</a>
+<a href="/products/directory/"><b>126</b> 全站索引</a>
+<a href="/products/tokenomist-unlocks/"><b>01</b> 解锁日历 (24)</a>
+<a href="/products/ultrasound-burn/"><b>02</b> 燃烧通缩 (16)</a>
+<a href="/products/cryptorank-roi/"><b>03</b> 融资 ROI (12)</a>
+<a href="/products/dropstab-airdrop/"><b>04</b> 空投交互 (14)</a>
+<a href="/products/airdrops-checklist/"><b>05</b> 防女巫台 (10)</a>
+<a href="/products/rootdata-funding/"><b>06</b> 赛道图谱 (10)</a>
+<a href="/products/pumpfun-curve/"><b>07</b> 联合曲线 (10)</a>
+<a href="/products/dune-burn-board/"><b>08</b> 抢算力榜 (10)</a>
+<a href="/products/coinmarketcal-events/"><b>09</b> 事件日历 (10)</a>
+<a href="/products/layer3-quests/" aria-current="page"><b>10</b> 每日任务 (10)</a>
+</nav>
+</div>
+<!-- BD_PORTAL_RAIL_END -->
+
+<main id="main" class="container">
+<nav class="prod-crumbs" aria-label="面包屑">
+<a href="/">燃历首页</a> <span aria-hidden="true">/</span>
+<a href="/products/">超级门户中心</a> <span aria-hidden="true">/</span>
+<a href="/products/layer3-quests/">每日任务门户</a> <span aria-hidden="true">/</span>
+<span>LP QUEST</span>
+</nav>
+
+<section class="prod-hero">
+<div>
+<p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> PORTAL 10 · LP QUEST ARCHIVE &amp; CALCULATOR</p>
+<h1>流动性拼车与 LP 组池任务（LP Carpool Quest）风控指南</h1>
+<p class="hero-answer">参与流动性组池（LP）或社区拼车撮合任务能大幅丰富地址 DeFi 权重并捕获交易手续费分成，但必须先算清无常损失与合约安全边界。坚持「核验可信合约入口 + 严控单池仓位比例 + 定期复盘净值」，让 LP 成为稳健加分项而非黑洞。</p>
+<div class="prod-meta-bar"><span class="live-pill is-live"><span class="dot" aria-hidden="true"></span>已预填 LP QUEST 专属基准参数 · 本地可交互</span><span class="privacy-note" style="margin:0"><svg width="16" height="16" aria-hidden="true"><use href="#i-lock"/></svg> 免连钱包 · 数据仅留本机</span></div>
+</div>
+<div class="prod-bench">对标 Layer3 (app.layer3.xyz)</div>
+</section>
+
+<aside class="aeo-answer" aria-label="AEO 位置零直答卡">
+<span class="aeo-label">AEO DIRECT ANSWER · LP QUEST 核心速览结论</span>
+<p>参与流动性组池（LP）或社区拼车撮合任务能大幅丰富地址 DeFi 权重并捕获交易手续费分成，但必须先算清无常损失与合约安全边界。坚持「核验可信合约入口 + 严控单池仓位比例 + 定期复盘净值」，让 LP 成为稳健加分项而非黑洞。</p>
+</aside>
+
+
+<div class="tool-grid">
+<section class="tool-panel teal-top" aria-labelledby="en-in-title">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+<div><span class="section-no">01 / LOCAL PERSISTENT CHECKLIST</span><h2 id="en-in-title">LP QUEST 分步任务清单（本机保存）</h2></div>
+<button type="button" class="button secondary" id="en-reset">重置勾选</button>
+</div>
+<div class="kpi-grid" style="margin-top:14px">
+<div class="kpi-box teal"><span class="kpi-label">完成进度</span><strong class="kpi-value" id="en-done">0 / 5 步</strong></div>
+<div class="kpi-box accent"><span class="kpi-label">累计成长 XP</span><strong class="kpi-value" id="en-xp">0 XP</strong></div>
+</div>
+<div class="meter-bar" aria-hidden="true"><div id="en-prog-fill" class="meter-fill" style="width:0%"></div></div>
+<div class="check-grid">
+<label class="check-item"><input type="checkbox" data-en-quest="lp1" data-xp="120"><span><strong>Step 1 · 读懂无常损失（IL）与双币配比机制</strong><small>+120 XP · 确认组 LP 需要双边等值资产及退出时可能发生的资产比例变化</small></span></label>
+<label class="check-item"><input type="checkbox" data-en-quest="lp2" data-xp="140"><span><strong>Step 2 · 核验池子合约地址与是否官方/社区可信撮合入口</strong><small>+140 XP · Anubis 生态 LP 撮合请认准站内专属核验通道，切忌转入私聊陌生个人地址</small></span></label>
+<label class="check-item"><input type="checkbox" data-en-quest="lp3" data-xp="160"><span><strong>Step 3 · 用可承受波动的中小比例资金试水并留足原生 Gas</strong><small>+160 XP · 切忌把全部流动性孤注一掷压进高波动单边土狗池</small></span></label>
+<label class="check-item"><input type="checkbox" data-en-quest="lp4" data-xp="180"><span><strong>Step 4 · 定期在区块浏览器复核 LP 凭证状态与手续费累计</strong><small>+180 XP · 按周对比手续费收入与币价波动净值，做到账目清晰</small></span></label>
+<label class="check-item"><input type="checkbox" data-en-quest="lp5" data-xp="200"><span><strong>Step 5 · 配合每日签到与 600 天时间票统筹全局资产节奏</strong><small>+200 XP · 平衡流动资金与中长期归属资产的期限结构</small></span></label>
+</div>
+</section>
+<section class="tool-panel brass-top" aria-labelledby="en-out-title">
+<header class="section-head"><span class="section-no">02 / STREAK COMPOUNDING</span><h2 id="en-out-title">连续打卡与任务复利积分测算</h2></header>
+<div class="tool-form-grid">
+<div class="tool-field"><label for="en-base-pts">每日基础积分</label><input id="en-base-pts" type="number" min="1" step="10" value="160"></div>
+<div class="tool-field"><label for="en-ptval">预估单积分估值 (USD)</label><input id="en-ptval" type="number" min="0" step="0.001" value="0.02"></div>
+<div class="tool-field full">
+<div class="range-head"><label for="en-days">持续打卡天数</label><span id="en-days-val" class="range-val">30 天</span></div>
+<input id="en-days" type="range" min="7" max="180" step="1" value="30">
+</div>
+<div class="tool-field full">
+<div class="range-head"><label for="en-boost">每满 7 天连签加成</label><span id="en-boost-val" class="range-val">+15% / 周</span></div>
+<input id="en-boost" type="range" min="0" max="50" step="5" value="15">
+</div>
+<div class="tool-field full"><label for="en-dgas">单日 Gas 成本 (USD / gasDAI)</label><input id="en-dgas" type="number" min="0" step="0.005" value="0.02"></div>
+</div>
+<div class="kpi-grid">
+<div class="kpi-box ink"><span class="kpi-label">周期累计总积分</span><strong class="kpi-value" id="en-kpi-pts">—</strong><span class="kpi-sub" id="en-kpi-bonus">复利加成</span></div>
+<div class="kpi-box teal"><span class="kpi-label">扣 Gas 理论净估值</span><strong class="kpi-value" id="en-kpi-net">—</strong><span class="kpi-sub" id="en-kpi-gas">累计 Gas</span></div>
+</div>
+<div class="chart-card">
+<div class="chart-title"><span>前 30 天积分阶梯增长柱状图</span><span>青=基础 · 橙=连签复利</span></div>
+<svg id="en-chart" class="chart-svg" viewBox="0 0 600 175" role="img" aria-label="LP QUEST 连签复利柱状图"></svg>
+</div>
+</section>
+</div>
+
+<section class="entity-specs-grid" aria-label="核心参数档案与实战指南">
+<article class="tool-panel">
+<span class="section-no">03 / STRUCTURED TELEMETRY</span>
+<h2>核心参数与规则档案</h2>
+<dl class="spec-list">
+<div><dt>成长任务标识</dt><dd>LP QUEST · 共 5 个执行步骤</dd></div>
+<div><dt>基础日积分 / 周期</dt><dd>160 积分/天 · 默认模拟 30 天</dd></div>
+<div><dt>连签复利阶梯加成</dt><dd>每满 7 天 +15%（最高 6 周封顶）</dd></div>
+<div><dt>单日 Gas 磨损参考</dt><dd>$0.0200 / 天（Anubis gasDAI 极低成本）</dd></div>
+<div><dt>进度持久化方式</dt><dd>浏览器 localStorage 自动保存，刷新不丢失、零上传</dd></div>
+<div><dt>推荐链上打卡入口</dt><dd>https://ailgns.dev/?from=burndial#/checkin</dd></div>
+</dl>
+</article>
+<article class="tool-panel">
+<span class="section-no">04 / ACTIONABLE PLAYBOOK</span>
+<h2>连签任务高效执行与防坑提醒</h2>
+<ol class="playbook-list">
+<li>把每日签到时间写入手机 .ics 固定闹钟，避免因遗忘一天导致高倍率连签归零重算。</li>
+<li>同步维护钱包基础健康度（原生 gasDAI ≥ $5、绑定 .ailgns 域名、每月清理过期授权），一举多得。</li>
+<li>积分估值仅作盈亏平衡推演参考，切忌向任何第三方披露私钥或签署来源不明的无限授权。</li>
+</ol>
+</article>
+</section>
+
+<section class="ailgns-cta" aria-labelledby="cta-title">
+<div>
+<span class="section-no">NEXT STEP · 算清节奏后去主站实战</span>
+<h2 id="cta-title">打卡规划就绪，立即前往 AiLGNS 每日签到留存链上时间戳</h2>
+<p>通过本地打卡清单和连签复利测算规划成长节奏，前往 AiLGNS 每日打卡页以极低 gasDAI 成本积累连续签到奖励。</p>
+</div>
+<a class="cta-btn" href="https://ailgns.dev/?from=burndial#/checkin" target="_blank" rel="noopener">前往 AiLGNS 每日链上打卡 <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<p class="cta-disclaimer">独立社区工具声明：燃历 BurnDial（burndial.org）与 AiLGNS（ailgns.dev）均为独立社区建设的非托管工具，均非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方网站。绝不索要私钥或助记词，页面测算仅作信息规划参考，不构成投资建议。</p>
+</section>
+
+<section class="faq-section" aria-labelledby="faq-title">
+<h2 id="faq-title">LP QUEST 常见问题解答</h2>
+<details open><summary>什么是做 LP 时的“无常损失（Impermanent Loss）”？</summary><p>当池子里两个代币的相对价格发生剧烈涨跌时，AMM 自动再平衡机制会让你持有更多下跌的那一边、更少上涨的那一边，导致总价值略低于单纯现货持有不动。</p></details>
+<details><summary>为什么稳定币对或高相关资产对更适合用来完成 LP 成长任务？</summary><p>因为价格几乎锚定不变，无常损失趋近于零，能以极低本金波动风险稳定拿满任务积分与协议合约交互记录。</p></details>
+<details><summary>做完 LP 任务后怎么确认资产还在链上安全可控？</summary><p>随时在自带中文 Anubis 区块浏览器（ailgns.dev/?from=burndial#/scan）输入自己钱包地址即可独立查验 LP Token 余额与历史交易。</p></details>
+</section>
+
+<section class="guide-section" aria-labelledby="sib-title">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px">
+<h2 id="sib-title">同门户更多实体档案（Layer3 每日链上任务与签到门户）</h2>
+<a class="context-link" href="/products/layer3-quests/">查看全部 10 个档案 →</a>
+</div>
+<nav class="sibling-grid" aria-label="同门户关联实体">
+<a href="/products/layer3-quests/security-revoke-quest/"><span>REVOKE</span><strong>每月链上授权体检与高危无限授权清理任务（Security Quest）</strong></a>
+<a href="/products/layer3-quests/governance-vote-quest/"><span>GOV VOTE</span><strong>零 Gas DAO 治理投票任务与链上公民活跃路线</strong></a>
+<a href="/products/layer3-quests/testnet-faucet-quest/"><span>FAUCET</span><strong>热门公链测试网领水与零成本体验任务路线（Testnet Quest）</strong></a>
+<a href="/products/layer3-quests/social-referral-quest/"><span>REFERRAL</span><strong>合规社区邀请与推广归因（?from= 矩阵）长期成长路线</strong></a>
+<a href="/products/layer3-quests/genesis-bonus-daily/"><span>GENESIS XP</span><strong>创世身份每日加成打卡（Genesis Bonus）30–180 天复利模型</strong></a>
+<a href="/products/layer3-quests/7day-checkin-streak/"><span>7D STREAK</span><strong>7 天连续链上打卡路线图与连签复利收益测算</strong></a>
+<a href="/products/layer3-quests/daily-swap-quest/"><span>DAILY SWAP</span><strong>每日小额真实兑换（Daily Swap）防反撸路线与磨损控制</strong></a>
+<a href="/products/layer3-quests/bridge-first-tx/"><span>BRIDGE 1ST</span><strong>首次跨链桥接（Bridge First TX）任务流程与安全清单</strong></a>
+</nav>
+</section>
+
+<section class="global-search-shell" data-global-search aria-label="全站 126 实体直达检索">
+<div class="global-search-head">
+<label for="bd-gs-entity">🔎 全局搜索 126 个代币解锁 / 燃烧通缩 / 空投 / 防女巫 / 抢算力实体页</label>
+<span class="global-search-meta">10 大子门户 · 146 页即时直达 · 回车跳转</span>
+</div>
+<div class="global-search-input-wrap">
+<input id="bd-gs-entity" type="search" data-global-search-input autocomplete="off" placeholder="输入代币或专题关键词（如 ARB、SUI、ETH、LGNS、HYPE、MetaMask、女巫、11:59、FOMC、打卡）">
+<a class="button secondary" href="/products/directory/">浏览全部 126 页 →</a>
+</div>
+<div class="global-search-hot">
+<span>热门直达：</span>
+<a href="/products/tokenomist-unlocks/arb/">ARB 解锁</a>
+<a href="/products/tokenomist-unlocks/lgns-600d/">LGNS 600天</a>
+<a href="/products/ultrasound-burn/eth-eip1559/">ETH 燃烧</a>
+<a href="/products/ultrasound-burn/lgns-500-burn/">LGNS 500起烧</a>
+<a href="/products/cryptorank-roi/hyperliquid-no-vc/">HYPE 零VC</a>
+<a href="/products/dropstab-airdrop/metamask-airdrop/">MetaMask 空投</a>
+<a href="/products/airdrops-checklist/sybil-clustering/">女巫聚类</a>
+<a href="/products/dune-burn-board/anubis-1159-burn-window/">11:59 窗口</a>
+<a href="/products/coinmarketcal-events/daily-utc0-reset/">UTC 00:00</a>
+<a href="/products/layer3-quests/7day-checkin-streak/">7天连签</a>
+</div>
+<div class="gs-results" data-global-search-results hidden></div>
+</section>
+
+<section class="guide-section" aria-labelledby="peer-title">
+<h2 id="peer-title">跨门户节奏联动</h2>
+<nav class="peer-grid" aria-label="跨门户推荐">
+<a href="/products/tokenomist-unlocks/"><span>PORTAL 01 · 24 页</span><strong>解锁日历门户</strong><small>Tokenomist (tokenomist.ai) →</small></a>
+<a href="/products/ultrasound-burn/"><span>PORTAL 02 · 16 页</span><strong>燃烧通缩门户</strong><small>Ultrasound.money →</small></a>
+<a href="/products/cryptorank-roi/"><span>PORTAL 03 · 12 页</span><strong>融资 ROI门户</strong><small>CryptoRank (cryptorank.io) →</small></a>
+<a href="/"><span>TIME TICKET</span><strong>600 天打孔归属时间票</strong><small>多笔 LGNS 燃烧本地日历 →</small></a>
+</nav>
+</section>
+</main>
+
+<script id="entity-config" type="application/json">
+{
+  "slug": "lp-carpool-quest",
+  "ticker": "LP QUEST",
+  "name": "流动性拼车与 LP 组池任务（LP Carpool Quest）风控指南",
+  "basePts": 160,
+  "days": 30,
+  "boost": 15,
+  "ptVal": 0.02,
+  "dailyGas": 0.02,
+  "steps": [
+    [
+      "lp1",
+      120,
+      "Step 1 · 读懂无常损失（IL）与双币配比机制",
+      "确认组 LP 需要双边等值资产及退出时可能发生的资产比例变化"
+    ],
+    [
+      "lp2",
+      140,
+      "Step 2 · 核验池子合约地址与是否官方/社区可信撮合入口",
+      "Anubis 生态 LP 撮合请认准站内专属核验通道，切忌转入私聊陌生个人地址"
+    ],
+    [
+      "lp3",
+      160,
+      "Step 3 · 用可承受波动的中小比例资金试水并留足原生 Gas",
+      "切忌把全部流动性孤注一掷压进高波动单边土狗池"
+    ],
+    [
+      "lp4",
+      180,
+      "Step 4 · 定期在区块浏览器复核 LP 凭证状态与手续费累计",
+      "按周对比手续费收入与币价波动净值，做到账目清晰"
+    ],
+    [
+      "lp5",
+      200,
+      "Step 5 · 配合每日签到与 600 天时间票统筹全局资产节奏",
+      "平衡流动资金与中长期归属资产的期限结构"
+    ]
+  ],
+  "interactiveType": "quest",
+  "portalId": "layer3-quests"
+}
+</script>
+
+<footer class="site-footer"><div class="container">
+<div class="footer-brand"><svg width="32" height="32" aria-hidden="true"><use href="#i-mark"/></svg><strong>燃历 BurnDial</strong><span>© 2027 · burndial.org</span></div>
+<p>燃历与 ailgns.dev 均为独立社区建设的非托管工具，均非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方网站。ailgns.dev 另提供社区 OTC 服务。</p>
+<p>本站仅提供时间规划、代币经济学模型测算与只读链上状态参考，不执行交易、不托管资产、不提供收益承诺。请勿向任何人披露私钥或助记词。</p>
+<p class="footer-meta"><a href="/">600 天时间票</a> · <a href="/products/">超级门户</a> · <a href="/products/layer3-quests/">每日任务</a> · <a href="https://ailgns.dev/?from=burndial#/checkin" target="_blank" rel="noopener">前往 AiLGNS 每日链上打卡 ↗</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172338">
+<title>链上空块（Empty Block）成因与高峰抢跑应对策略｜抢算力榜｜燃历 BurnDial</title>
+<meta name="description" content="空块（Empty Block）是 EVM 类公链在极短出块间隔与高并发流量下常见的共识现象：验证者为抢时间先出空块锁定出块权，导致整批待打包交易顺延至下一区块。遇到空块时最忌慌乱连点重发，保持单一 Nonce 静候下一块或同 Nonce 加价替换即可避免双花/自卡。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://burndial.org/products/dune-burn-board/empty-block-dynamics/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="燃历 BurnDial">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="链上空块（Empty Block）成因与高峰抢跑应对策略｜抢算力榜｜燃历 BurnDial">
+<meta property="og:description" content="空块（Empty Block）是 EVM 类公链在极短出块间隔与高并发流量下常见的共识现象：验证者为抢时间先出空块锁定出块权，导致整批待打包交易顺延至下一区块。遇到空块时最忌慌乱连点重发，保持单一 Nonce 静候下一块或同 Nonce 加价替换即可避免双花/自卡。">
+<meta property="og:url" content="https://burndial.org/products/dune-burn-board/empty-block-dynamics/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://burndial.org/products/dune-burn-board/empty-block-dynamics/#app",
+      "name": "链上空块（Empty Block）成因与高峰抢跑应对策略",
+      "url": "https://burndial.org/products/dune-burn-board/empty-block-dynamics/",
+      "description": "空块（Empty Block）是 EVM 类公链在极短出块间隔与高并发流量下常见的共识现象：验证者为抢时间先出空块锁定出块权，导致整批待打包交易顺延至下一区块。遇到空块时最忌慌乱连点重发，保持单一 Nonce 静候下一块或同 Nonce 加价替换即可避免双花/自卡。",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "zh-CN",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "dateModified": "2027-01-02"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://burndial.org/products/dune-burn-board/empty-block-dynamics/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "浏览器上看到一个 0 交易的空块，是不是说明链宕机了？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是！空块恰恰说明共识出块仍在正常推进，只是该验证者在该槽位来不及装填 Mempool 交易，下一两个区块就会恢复正常高吞吐打包。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "窗口期撞上空块，我已经发出的交易会丢失吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会丢失。只要交易成功广播进入官方 RPC 内存池且 Gas 足够，顺延 1 个区块后仍会被正常打包。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么遇空块时狂点提交按钮会酿成大祸？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "钱包可能会分配 `Nonce+1`、`Nonce+2` 连续发出多笔交易，一旦额度在第一笔就耗尽，后面几笔全都会白扣 Revert Gas 费！"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://burndial.org/products/dune-burn-board/empty-block-dynamics/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "燃历 BurnDial",
+          "item": "https://burndial.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "超级门户中心",
+          "item": "https://burndial.org/products/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Dune 链上节奏与抢算力门户",
+          "item": "https://burndial.org/products/dune-burn-board/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "链上空块（Empty Block）成因与高峰抢跑应对策略",
+          "item": "https://burndial.org/products/dune-burn-board/empty-block-dynamics/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/products/entity.js" defer></script>
+</head>
+<body data-page="entity" data-portal="dune-burn-board" data-entity="empty-block-dynamics" data-lang="zh">
+<a class="skip-link" href="#main">跳至实体交互测算台</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+<defs>
+<symbol id="i-mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-dasharray="1 3.18879" stroke-width="3"/><path d="M24 3v7m0 28v7M3 24h7m28 0h7" stroke="currentColor" stroke-width="1.5"/><path d="M25 10c2 8-5 10-2 15 3-2 5-5 5-7 8 9 3 17-4 17-8 0-11-9-5-16 0 4 1 5 2 5-2-5 4-9 4-14Z" fill="#E96435"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></g></symbol>
+</defs>
+</svg>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="/" aria-label="燃历 BurnDial 首页"><svg width="42" height="42" aria-hidden="true"><use href="#i-mark"/></svg><span>燃历 <b>BurnDial</b></span></a>
+<nav class="main-nav" aria-label="主导航">
+<a href="/">600 天时间票</a>
+<a href="/products/" aria-current="page">超级门户</a>
+<a href="/products/directory/">126 实体索引</a>
+<a href="/zh/reset-time/">重置时钟</a>
+</nav>
+<a class="language-switch" href="/en/burn-calculator/" lang="en" hreflang="en">EN <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+<!-- BD_PORTAL_RAIL_START -->
+<div class="portal-rail-wrap">
+<nav class="container portal-rail" aria-label="燃历 10 大超级子门户快速切换">
+<a href="/products/"><b>ALL</b> 超级门户</a>
+<a href="/products/directory/"><b>126</b> 全站索引</a>
+<a href="/products/tokenomist-unlocks/"><b>01</b> 解锁日历 (24)</a>
+<a href="/products/ultrasound-burn/"><b>02</b> 燃烧通缩 (16)</a>
+<a href="/products/cryptorank-roi/"><b>03</b> 融资 ROI (12)</a>
+<a href="/products/dropstab-airdrop/"><b>04</b> 空投交互 (14)</a>
+<a href="/products/airdrops-checklist/"><b>05</b> 防女巫台 (10)</a>
+<a href="/products/rootdata-funding/"><b>06</b> 赛道图谱 (10)</a>
+<a href="/products/pumpfun-curve/"><b>07</b> 联合曲线 (10)</a>
+<a href="/products/dune-burn-board/" aria-current="page"><b>08</b> 抢算力榜 (10)</a>
+<a href="/products/coinmarketcal-events/"><b>09</b> 事件日历 (10)</a>
+<a href="/products/layer3-quests/"><b>10</b> 每日任务 (10)</a>
+</nav>
+</div>
+<!-- BD_PORTAL_RAIL_END -->
+
+<main id="main" class="container">
+<nav class="prod-crumbs" aria-label="面包屑">
+<a href="/">燃历首页</a> <span aria-hidden="true">/</span>
+<a href="/products/">超级门户中心</a> <span aria-hidden="true">/</span>
+<a href="/products/dune-burn-board/">抢算力榜门户</a> <span aria-hidden="true">/</span>
+<span>EMPTY BLK</span>
+</nav>
+
+<section class="prod-hero">
+<div>
+<p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> PORTAL 08 · EMPTY BLK ARCHIVE &amp; CALCULATOR</p>
+<h1>链上空块（Empty Block）成因与高峰抢跑应对策略</h1>
+<p class="hero-answer">空块（Empty Block）是 EVM 类公链在极短出块间隔与高并发流量下常见的共识现象：验证者为抢时间先出空块锁定出块权，导致整批待打包交易顺延至下一区块。遇到空块时最忌慌乱连点重发，保持单一 Nonce 静候下一块或同 Nonce 加价替换即可避免双花/自卡。</p>
+<div class="prod-meta-bar"><span id="en-rpc-badge" class="live-pill"><span class="dot" aria-hidden="true"></span>正在按官方优先顺序只读探测 Anubis 6714...</span><span class="privacy-note" style="margin:0"><svg width="16" height="16" aria-hidden="true"><use href="#i-lock"/></svg> 官方 RPC 首选 · 只读无签名</span></div>
+</div>
+<div class="prod-bench">对标 Dune Analytics</div>
+</section>
+
+<aside class="aeo-answer" aria-label="AEO 位置零直答卡">
+<span class="aeo-label">AEO DIRECT ANSWER · EMPTY BLK 核心速览结论</span>
+<p>空块（Empty Block）是 EVM 类公链在极短出块间隔与高并发流量下常见的共识现象：验证者为抢时间先出空块锁定出块权，导致整批待打包交易顺延至下一区块。遇到空块时最忌慌乱连点重发，保持单一 Nonce 静候下一块或同 Nonce 加价替换即可避免双花/自卡。</p>
+</aside>
+
+
+<section class="clock-strip" aria-label="专属窗口实时倒计时与官方 RPC 探测">
+<div class="clock-card">
+<span class="clock-tag">EMPTY BLK · NEXT WINDOW</span>
+<strong class="clock-digits" id="en-window-clock">--:--:--</strong>
+<p>高峰窗口防空块延迟策略看板</p>
+</div>
+<div class="clock-card">
+<span class="clock-tag">ANUBIS 6714 LIVE BLOCK (只读)</span>
+<strong class="clock-digits" id="en-block-num">#23,248,357</strong>
+<p>严格官方优先：rpc.anubispace.org → rpc4 → rpc2 → rpc3 → 末位兜底</p>
+</div>
+<div class="clock-card">
+<span class="clock-tag">LIVE CHAIN GAS PRICE</span>
+<strong class="clock-digits" id="en-gas-live">1.00 Gwei</strong>
+<p>原生 Gas：DAI (gasDAI) · 绝不索要私钥</p>
+</div>
+</section>
+<div class="tool-grid">
+<section class="tool-panel teal-top" aria-labelledby="en-in-title">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px">
+<div><span class="section-no">01 / OFFICIAL-FIRST RPC PROBE</span><h2 id="en-in-title">Anubis 官方节点顺序探测</h2></div>
+<button type="button" class="button secondary" id="en-probe-btn">重新探测 RPC</button>
+</div>
+<div id="en-rpc-list" class="rpc-list" aria-live="polite"></div>
+<div class="chart-card" style="margin-top:16px">
+<div class="chart-title"><span>24h 链上活跃与拥堵分布（北京时间）</span><span>橙柱=00:00 / 08:00 / 12:00 窗口</span></div>
+<svg id="en-heatmap" class="chart-svg" viewBox="0 0 600 148" role="img" aria-label="EMPTY BLK 24小时热力图"></svg>
+</div>
+</section>
+<section class="tool-panel brass-top" aria-labelledby="en-out-title">
+<header class="section-head"><span class="section-no">02 / GAS AUCTION SIMULATOR</span><h2 id="en-out-title">EMPTY BLK Gas 出价与费用红线测算</h2></header>
+<div class="tool-form-grid">
+<div class="tool-field"><label for="en-base">基准 Gas Price (Gwei)</label><input id="en-base" type="number" step="0.1" min="0.1" value="3"></div>
+<div class="tool-field"><label for="en-limit">交易 Gas Limit</label><input id="en-limit" type="number" step="1000" min="21000" max="1000000" value="180000"></div>
+<div class="tool-field full">
+<div class="range-head"><label for="en-mult">主动竞价加价倍率</label><span id="en-mult-val" class="range-val">1.8x</span></div>
+<input id="en-mult" type="range" min="1" max="10" step="0.1" value="1.8">
+</div>
+<div class="tool-field full"><label for="en-crowd">窗口拥堵档位</label>
+<select id="en-crowd">
+<option value="low">平缓时段 (1.0x)</option>
+<option value="mid">热门窗口 (1.4x)</option>
+<option value="high" selected>极端抢跑 (2.2x)</option>
+</select></div>
+</div>
+<div class="kpi-grid">
+<div class="kpi-box accent"><span class="kpi-label">建议竞价 Gas Price</span><strong class="kpi-value" id="en-kpi-bid">—</strong></div>
+<div class="kpi-box ink"><span class="kpi-label">单笔最大网络费</span><strong class="kpi-value" id="en-kpi-fee">—</strong></div>
+</div>
+<p class="formula" id="en-kpi-tip">策略提示加载中...</p>
+</section>
+</div>
+
+<section class="entity-specs-grid" aria-label="核心参数档案与实战指南">
+<article class="tool-panel">
+<span class="section-no">03 / STRUCTURED TELEMETRY</span>
+<h2>核心参数与规则档案</h2>
+<dl class="spec-list">
+<div><dt>链上节奏专题</dt><dd>EMPTY BLK · 高峰窗口防空块延迟策略看板</dd></div>
+<div><dt>目标链网络参数</dt><dd>Anubis Chain 6714 (gasDAI) / Polygon 137 (POL)</dd></div>
+<div><dt>Anubis 官方 RPC 顺序</dt><dd>1. rpc.anubispace.org → 2. rpc4 → 3. rpc2 → 4. rpc3 → 5. rpc.ailgns.dev(兜底)</dd></div>
+<div><dt>默认模拟 Gas 参数</dt><dd>3 Gwei · 1.8x · Gas Limit 180,000</dd></div>
+<div><dt>核心合约参考</dt><dd>Polygon LGNS 网关 0x0e2B...dF24 · Anubis gLGNS 0xf140...8F4c</dd></div>
+<div><dt>安全底线</dt><dd>零钱包强制连接 · 仅只读公开 JSON-RPC · 绝不索要私钥</dd></div>
+</dl>
+</article>
+<article class="tool-panel">
+<span class="section-no">04 / ACTIONABLE PLAYBOOK</span>
+<h2>高峰窗口防卡单与实操纪律</h2>
+<ol class="playbook-list">
+<li>理解空块（0 笔交易区块）成因：当出块者刚收到上一块头、尚未完成全量状态验证与 Mempool 打包截单时，为保住出块奖励会直接广播空块。</li>
+<li>遇到窗口首秒恰逢空块时切勿慌张重发新 Nonce，你的交易仍在 Mempool 中，下一个非空块就会按 Gas 优先级打包。</li>
+<li>若确需提速，仅对同一 Nonce 提高 ≥ 15% Gas Price 进行覆盖替换。</li>
+</ol>
+</article>
+</section>
+
+<section class="ailgns-cta" aria-labelledby="cta-title">
+<div>
+<span class="section-no">NEXT STEP · 算清节奏后去主站实战</span>
+<h2 id="cta-title">核对好官方 RPC 与出价策略，准点进入 AiLGNS 算力中心执行</h2>
+<p>盯紧 00:00 / 11:59 / 12:00 与每小时债券领取窗口，优先配置官方 Anubis RPC（rpc.anubispace.org），零卡单抢占链上先机。</p>
+</div>
+<a class="cta-btn" href="https://ailgns.dev/?from=burndial#/power" target="_blank" rel="noopener">前往 AiLGNS 抢算力工作台 <svg width="17" height="17" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<p class="cta-disclaimer">独立社区工具声明：燃历 BurnDial（burndial.org）与 AiLGNS（ailgns.dev）均为独立社区建设的非托管工具，均非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方网站。绝不索要私钥或助记词，页面测算仅作信息规划参考，不构成投资建议。</p>
+</section>
+
+<section class="faq-section" aria-labelledby="faq-title">
+<h2 id="faq-title">EMPTY BLK 常见问题解答</h2>
+<details open><summary>浏览器上看到一个 0 交易的空块，是不是说明链宕机了？</summary><p>不是！空块恰恰说明共识出块仍在正常推进，只是该验证者在该槽位来不及装填 Mempool 交易，下一两个区块就会恢复正常高吞吐打包。</p></details>
+<details><summary>窗口期撞上空块，我已经发出的交易会丢失吗？</summary><p>不会丢失。只要交易成功广播进入官方 RPC 内存池且 Gas 足够，顺延 1 个区块后仍会被正常打包。</p></details>
+<details><summary>为什么遇空块时狂点提交按钮会酿成大祸？</summary><p>钱包可能会分配 `Nonce+1`、`Nonce+2` 连续发出多笔交易，一旦额度在第一笔就耗尽，后面几笔全都会白扣 Revert Gas 费！</p></details>
+</section>
+
+<section class="guide-section" aria-labelledby="sib-title">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px">
+<h2 id="sib-title">同门户更多实体档案（Dune 链上节奏与抢算力门户）</h2>
+<a class="context-link" href="/products/dune-burn-board/">查看全部 10 个档案 →</a>
+</div>
+<nav class="sibling-grid" aria-label="同门户关联实体">
+<a href="/products/dune-burn-board/nonce-pre-sign-mechanics/"><span>NONCE</span><strong>EVM Nonce 队列机制与预签发单防卡死纪律</strong></a>
+<a href="/products/dune-burn-board/cancel-ticket-protection/"><span>CANCEL TX</span><strong>链上取消票保护（同 Nonce 自转覆盖撤单机制）</strong></a>
+<a href="/products/dune-burn-board/hourly-bond-claim-window/"><span>HOURLY</span><strong>每小时债券 / 归属领取窗口与最优批量复投节拍</strong></a>
+<a href="/products/dune-burn-board/polygon-glgns-burn/"><span>POLY 137</span><strong>Polygon 137 燃烧网关（gLGNS 映射）实时重置与核查看板</strong></a>
+<a href="/products/dune-burn-board/onchain-tps-spikes/"><span>TPS SPIKE</span><strong>链上 TPS 洪峰拥堵与官方多 RPC 容灾切换策略</strong></a>
+<a href="/products/dune-burn-board/anubis-1159-burn-window/"><span>11:59 BJ</span><strong>Anubis 每日 11:59 预热与 12:00 午间场燃烧算力窗口</strong></a>
+<a href="/products/dune-burn-board/anubis-0000-power-window/"><span>00:00 BJ</span><strong>Anubis 每日 00:00 零点场抢算力窗口倒计时与节奏</strong></a>
+<a href="/products/dune-burn-board/gas-auction-22200-gwei/"><span>22200 GWEI</span><strong>极端 Gas 拍卖（22,200 Gwei 级抢跑）费用精算与成本红线</strong></a>
+</nav>
+</section>
+
+<section class="global-search-shell" data-global-search aria-label="全站 126 实体直达检索">
+<div class="global-search-head">
+<label for="bd-gs-entity">🔎 全局搜索 126 个代币解锁 / 燃烧通缩 / 空投 / 防女巫 / 抢算力实体页</label>
+<span class="global-search-meta">10 大子门户 · 146 页即时直达 · 回车跳转</span>
+</div>
+<div class="global-search-input-wrap">
+<input id="bd-gs-entity" type="search" data-global-search-input autocomplete="off" placeholder="输入代币或专题关键词（如 ARB、SUI、ETH、LGNS、HYPE、MetaMask、女巫、11:59、FOMC、打卡）">
+<a class="button secondary" href="/products/directory/">浏览全部 126 页 →</a>
+</div>
+<div class="global-search-hot">
+<span>热门直达：</span>
+<a href="/products/tokenomist-unlocks/arb/">ARB 解锁</a>
+<a href="/products/tokenomist-unlocks/lgns-600d/">LGNS 600天</a>
+<a href="/products/ultrasound-burn/eth-eip1559/">ETH 燃烧</a>
+<a href="/products/ultrasound-burn/lgns-500-burn/">LGNS 500起烧</a>
+<a href="/products/cryptorank-roi/hyperliquid-no-vc/">HYPE 零VC</a>
+<a href="/products/dropstab-airdrop/metamask-airdrop/">MetaMask 空投</a>
+<a href="/products/airdrops-checklist/sybil-clustering/">女巫聚类</a>
+<a href="/products/dune-burn-board/anubis-1159-burn-window/">11:59 窗口</a>
+<a href="/products/coinmarketcal-events/daily-utc0-reset/">UTC 00:00</a>
+<a href="/products/layer3-quests/7day-checkin-streak/">7天连签</a>
+</div>
+<div class="gs-results" data-global-search-results hidden></div>
+</section>
+
+<section class="guide-section" aria-labelledby="peer-title">
+<h2 id="peer-title">跨门户节奏联动</h2>
+<nav class="peer-grid" aria-label="跨门户推荐">
+<a href="/products/coinmarketcal-events/"><span>PORTAL 09 · 10 页</span><strong>事件日历门户</strong><small>CoinMarketCal →</small></a>
+<a href="/products/layer3-quests/"><span>PORTAL 10 · 10 页</span><strong>每日任务门户</strong><small>Layer3 (app.layer3.xyz) →</small></a>
+<a href="/products/tokenomist-unlocks/"><span>PORTAL 01 · 24 页</span><strong>解锁日历门户</strong><small>Tokenomist (tokenomist.ai) →</small></a>
+<a href="/"><span>TIME TICKET</span><strong>600 天打孔归属时间票</strong><small>多笔 LGNS 燃烧本地日历 →</small></a>
+</nav>
+</section>
+</main>
+
+<script id="entity-config" type="application/json">
+{
+  "slug": "empty-block-dynamics",
+  "ticker": "EMPTY BLK",
+  "name": "链上空块（Empty Block）成因与高峰抢跑应对策略",
+  "windowHour": 0,
+  "windowMinute": 0,
+  "windowLabel": "高峰窗口防空块延迟策略看板",
+  "baseGwei": 3,
+  "mult": 1.8,
+  "gasLimit": 180000,
+  "crowd": "high",
+  "weights": [
+    95,
+    48,
+    22,
+    18,
+    16,
+    20,
+    32,
+    66,
+    90,
+    52,
+    48,
+    72,
+    95,
+    58,
+    44,
+    40,
+    46,
+    52,
+    60,
+    64,
+    70,
+    74,
+    78,
+    86
+  ],
+  "playbook": [
+    "理解空块（0 笔交易区块）成因：当出块者刚收到上一块头、尚未完成全量状态验证与 Mempool 打包截单时，为保住出块奖励会直接广播空块。",
+    "遇到窗口首秒恰逢空块时切勿慌张重发新 Nonce，你的交易仍在 Mempool 中，下一个非空块就会按 Gas 优先级打包。",
+    "若确需提速，仅对同一 Nonce 提高 ≥ 15% Gas Price 进行覆盖替换。"
+  ],
+  "interactiveType": "dune",
+  "portalId": "dune-burn-board"
+}
+</script>
+
+<footer class="site-footer"><div class="container">
+<div class="footer-brand"><svg width="32" height="32" aria-hidden="true"><use href="#i-mark"/></svg><strong>燃历 BurnDial</strong><span>© 2027 · burndial.org</span></div>
+<p>燃历与 ailgns.dev 均为独立社区建设的非托管工具，均非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方网站。ailgns.dev 另提供社区 OTC 服务。</p>
+<p>本站仅提供时间规划、代币经济学模型测算与只读链上状态参考，不执行交易、不托管资产、不提供收益承诺。请勿向任何人披露私钥或助记词。</p>
+<p class="footer-meta"><a href="/">600 天时间票</a> · <a href="/products/">超级门户</a> · <a href="/products/dune-burn-board/">抢算力榜</a> · <a href="https://ailgns.dev/?from=burndial#/power" target="_blank" rel="noopener">前往 AiLGNS 抢算力工作台 ↗</a></p>
+</div></footer>
+</body>
+</html>

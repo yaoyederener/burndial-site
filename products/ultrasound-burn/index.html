@@ -32,31 +32,176 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "inLanguage": "zh-CN",
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "dateModified": "2027-01-02"
     },
     {
       "@type": "FAQPage",
       "@id": "https://burndial.org/products/ultrasound-burn/#faq",
       "mainEntity": [
-        {"@type": "Question", "name": "ETH EIP-1559 什么情况下会进入净通缩？", "acceptedAnswer": {"@type": "Answer", "text": "当以太坊主网平均 Base Fee 足够高（按约 92 万 ETH 年质押增发测算，通常需约 23 Gwei 以上），年度销毁量超过 PoS 质押新增发行量，ETH 供给进入净通缩。"}},
-        {"@type": "Question", "name": "LGNS 的燃烧机制与 ETH 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "ETH 是通过链上交易 Gas 自动销毁 Base Fee；Polygon 链上的 LGNS 则是通过燃烧网关主动销毁（单笔最低 500 LGNS，每日全网限额 84,000 LGNS，UTC 00:00 重置），并按 1 LGNS = 1 DAI 账面价值映射 Anubis gLGNS 分 600 天线性归属。"}},
-        {"@type": "Question", "name": "供给通缩是否保证币价一定上涨？", "acceptedAnswer": {"@type": "Answer", "text": "不保证。通缩仅减少供给端增量或存量，二级市场价格仍取决于真实买盘需求、宏观流动性与市场成交情绪，测算曲线仅用于理解供给机制。"}}
+        {
+          "@type": "Question",
+          "name": "ETH EIP-1559 什么情况下会进入净通缩？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "当以太坊主网平均 Base Fee 足够高（按约 92 万 ETH 年质押增发测算，通常需约 23 Gwei 以上），年度销毁量超过 PoS 质押新增发行量，ETH 供给进入净通缩。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "LGNS 的燃烧机制与 ETH 有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ETH 是通过链上交易 Gas 自动销毁 Base Fee；Polygon 链上的 LGNS 则是通过燃烧网关主动销毁（单笔最低 500 LGNS，每日全网限额 84,000 LGNS，UTC 00:00 重置），并按 1 LGNS = 1 DAI 账面价值映射 Anubis gLGNS 分 600 天线性归属。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "供给通缩是否保证币价一定上涨？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不保证。通缩仅减少供给端增量或存量，二级市场价格仍取决于真实买盘需求、宏观流动性与市场成交情绪，测算曲线仅用于理解供给机制。"
+          }
+        }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "@id": "https://burndial.org/products/ultrasound-burn/#breadcrumb",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "燃历 BurnDial", "item": "https://burndial.org/"},
-        {"@type": "ListItem", "position": 2, "name": "10 大工具中心", "item": "https://burndial.org/products/"},
-        {"@type": "ListItem", "position": 3, "name": "代币燃烧销毁与通缩仪表盘", "item": "https://burndial.org/products/ultrasound-burn/"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "燃历 BurnDial",
+          "item": "https://burndial.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "10 大工具中心",
+          "item": "https://burndial.org/products/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "代币燃烧销毁与通缩仪表盘",
+          "item": "https://burndial.org/products/ultrasound-burn/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://burndial.org/products/ultrasound-burn/#entities",
+      "name": "Ultrasound.money 燃烧通缩全站门户 实体档案目录",
+      "numberOfItems": 16,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "以太坊 ETH (EIP-1559 燃烧)",
+          "url": "https://burndial.org/products/ultrasound-burn/eth-eip1559/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BNB (季度 Auto-Burn + BEP-95)",
+          "url": "https://burndial.org/products/ultrasound-burn/bnb-autoburn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Shiba Inu (SHIB 社区与 Shibarium 燃烧)",
+          "url": "https://burndial.org/products/ultrasound-burn/shib-burn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "OKB (平台回购销毁与供给通缩)",
+          "url": "https://burndial.org/products/ultrasound-burn/okb-burn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "PancakeSwap (Ultrasound CAKE)",
+          "url": "https://burndial.org/products/ultrasound-burn/cake-ultrasound/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Cronos (CRO 供应销毁与治理)",
+          "url": "https://burndial.org/products/ultrasound-burn/cro-burn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Terra Classic (LUNC 燃烧税)",
+          "url": "https://burndial.org/products/ultrasound-burn/lunc-burn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "TRON (TRX 稳定币转账燃烧)",
+          "url": "https://burndial.org/products/ultrasound-burn/trx-burn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Polygon (POL / 原 MATIC EIP-1559 燃烧)",
+          "url": "https://burndial.org/products/ultrasound-burn/matic-pol-burn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Avalanche (AVAX 全额交易费燃烧)",
+          "url": "https://burndial.org/products/ultrasound-burn/avax-fee-burn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Solana (SOL 基础费 50% 燃烧与 SIMD-0096)",
+          "url": "https://burndial.org/products/ultrasound-burn/sol-priority-burn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Hyperliquid (HYPE 援助基金回购销毁)",
+          "url": "https://burndial.org/products/ultrasound-burn/hype-assist-burn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "Uniswap (UNI 费用开关与销毁预期)",
+          "url": "https://burndial.org/products/ultrasound-burn/uni-fee-switch/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "MakerDAO / Sky (Smart Burn Engine)",
+          "url": "https://burndial.org/products/ultrasound-burn/mkr-sky-burn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "Polygon LGNS 燃烧网关（500起烧 / 日限84K）",
+          "url": "https://burndial.org/products/ultrasound-burn/lgns-500-burn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "AiLGNS 域名铸造与生态燃烧通缩模型",
+          "url": "https://burndial.org/products/ultrasound-burn/ailgns-domain-burn/"
+        }
       ]
     }
   ]
 }
 </script>
 <script src="/products/products.js" defer></script>
+<script src="/products/entity.js" defer></script>
 </head>
 <body data-page="product" data-tool="ultrasound-burn" data-lang="zh">
 <a class="skip-link" href="#main">跳至通缩仪表盘</a>
@@ -73,6 +218,24 @@
 <a class="language-switch" href="/en/burn-calculator/" lang="en" hreflang="en">EN <span aria-hidden="true">↗</span></a>
 </div>
 </header>
+<!-- BD_PORTAL_RAIL_START -->
+<div class="portal-rail-wrap">
+<nav class="container portal-rail" aria-label="燃历 10 大超级子门户快速切换">
+<a href="/products/"><b>ALL</b> 超级门户</a>
+<a href="/products/directory/"><b>126</b> 全站索引</a>
+<a href="/products/tokenomist-unlocks/"><b>01</b> 解锁日历 (24)</a>
+<a href="/products/ultrasound-burn/" aria-current="page"><b>02</b> 燃烧通缩 (16)</a>
+<a href="/products/cryptorank-roi/"><b>03</b> 融资 ROI (12)</a>
+<a href="/products/dropstab-airdrop/"><b>04</b> 空投交互 (14)</a>
+<a href="/products/airdrops-checklist/"><b>05</b> 防女巫台 (10)</a>
+<a href="/products/rootdata-funding/"><b>06</b> 赛道图谱 (10)</a>
+<a href="/products/pumpfun-curve/"><b>07</b> 联合曲线 (10)</a>
+<a href="/products/dune-burn-board/"><b>08</b> 抢算力榜 (10)</a>
+<a href="/products/coinmarketcal-events/"><b>09</b> 事件日历 (10)</a>
+<a href="/products/layer3-quests/"><b>10</b> 每日任务 (10)</a>
+</nav>
+</div>
+<!-- BD_PORTAL_RAIL_END -->
 
 <main id="main" class="container">
 <nav class="prod-crumbs" aria-label="面包屑">
@@ -141,6 +304,177 @@
 <p class="fine-print" id="us-spot-ref">参考现价载入中...</p>
 </section>
 </div>
+
+<!-- BD_ENTITY_DIRECTORY_START -->
+<section class="entity-directory" id="entity-archive" aria-labelledby="dir-portal-title">
+<div class="entity-dir-head">
+<div>
+<span class="section-no">PORTAL 02 ENTITY ARCHIVE · 16 DEEP PAGES</span>
+<h2 id="dir-portal-title">Ultrasound.money 燃烧通缩全站门户 · 全部 16 个独立实体档案页</h2>
+<p>每页均已预填专属参数的可交互计算器 / SVG 曲线 / 倒计时或 .ics 日历，并配有 AEO 位置零直答卡与专属 FAQ。</p>
+</div>
+<span id="sub-entity-count" class="local-badge">显示 16 / 16 个独立实体档案</span>
+</div>
+<div class="search-row" style="margin-top:0">
+<input id="sub-entity-search" type="search" placeholder="在本门户 16 个实体中快速筛选（输入代币、关键词或机制）" aria-label="筛选本门户实体档案">
+<a class="button secondary" href="/products/directory/">全站 126 实体总索引 →</a>
+</div>
+<div class="entity-grid">
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/eth-eip1559/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">ETH</span><span class="entity-metric">净变动 +0.31%/年</span></div>
+<strong style="margin-top:8px">以太坊 ETH (EIP-1559 燃烧)</strong>
+<small style="margin-top:5px">交易 Base Fee 自动永久销毁（被拥堵驱动）</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/bnb-autoburn/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">BNB</span><span class="entity-metric">净变动 -4.49%/年</span></div>
+<strong style="margin-top:8px">BNB (季度 Auto-Burn + BEP-95)</strong>
+<small style="margin-top:5px">季度公式自动销毁 + BEP-95 实时 Gas 费销毁</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/shib-burn/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">SHIB</span><span class="entity-metric">净变动 -0.01%/年</span></div>
+<strong style="margin-top:8px">Shiba Inu (SHIB 社区与 Shibarium 燃烧)</strong>
+<small style="margin-top:5px">Shibarium L2 Base Fee 兑换销毁 + 社区主动打入黑洞</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/okb-burn/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">OKB</span><span class="entity-metric">净变动 -5.71%/年</span></div>
+<strong style="margin-top:8px">OKB (平台回购销毁与供给通缩)</strong>
+<small style="margin-top:5px">交易所现货手续费 30% 回购并永久转入黑洞销毁</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/cake-ultrasound/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">CAKE</span><span class="entity-metric">净变动 -2.62%/年</span></div>
+<strong style="margin-top:8px">PancakeSwap (Ultrasound CAKE)</strong>
+<small style="margin-top:5px">大幅削减矿池排放 + 现货/永续/预测/彩票收入周度销毁</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/cro-burn/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">CRO</span><span class="entity-metric">净变动 -0.23%/年</span></div>
+<strong style="margin-top:8px">Cronos (CRO 供应销毁与治理)</strong>
+<small style="margin-top:5px">历史 700 亿枚史诗级销毁 + 链上社群提案治理销毁</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/lunc-burn/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">LUNC</span><span class="entity-metric">净变动 -1.31%/年</span></div>
+<strong style="margin-top:8px">Terra Classic (LUNC 燃烧税)</strong>
+<small style="margin-top:5px">链上 0.5% 交易燃烧税 + 交易所月度手续费自愿销毁</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/trx-burn/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">TRX</span><span class="entity-metric">净变动 -2.09%/年</span></div>
+<strong style="margin-top:8px">TRON (TRX 稳定币转账燃烧)</strong>
+<small style="margin-top:5px">USDT 转账消耗带宽/能量不足时自动销毁 TRX</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/matic-pol-burn/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">POL</span><span class="entity-metric">净变动 +1.83%/年</span></div>
+<strong style="margin-top:8px">Polygon (POL / 原 MATIC EIP-1559 燃烧)</strong>
+<small style="margin-top:5px">Polygon PoS EIP-1559 Base Fee 销毁 vs 2% 固定年增发</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/avax-fee-burn/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">AVAX</span><span class="entity-metric">净变动 +3.84%/年</span></div>
+<strong style="margin-top:8px">Avalanche (AVAX 全额交易费燃烧)</strong>
+<small style="margin-top:5px">C-Chain / X-Chain / P-Chain 100% 交易费永久销毁</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/sol-priority-burn/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">SOL</span><span class="entity-metric">净变动 +4.77%/年</span></div>
+<strong style="margin-top:8px">Solana (SOL 基础费 50% 燃烧与 SIMD-0096)</strong>
+<small style="margin-top:5px">50% 基础费永久销毁；SIMD-0096 后 100% 优先费归验证者</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/hype-assist-burn/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">HYPE</span><span class="entity-metric">净变动 -6.44%/年</span></div>
+<strong style="margin-top:8px">Hyperliquid (HYPE 援助基金回购销毁)</strong>
+<small style="margin-top:5px">Assistance Fund 用 ~97% 平台净费用持续二级回购 + 现货手续费销毁</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/uni-fee-switch/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">UNI</span><span class="entity-metric">净变动 -2.00%/年</span></div>
+<strong style="margin-top:8px">Uniswap (UNI 费用开关与销毁预期)</strong>
+<small style="margin-top:5px">协议费用开关（Fee Switch）分配或回购销毁治理模型</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/mkr-sky-burn/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">MKR/SKY</span><span class="entity-metric">净变动 -3.60%/年</span></div>
+<strong style="margin-top:8px">MakerDAO / Sky (Smart Burn Engine)</strong>
+<small style="margin-top:5px">稳定费与 RWA 国债盈余触发 Smart Burn Engine 自动回购销毁</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/lgns-500-burn/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">LGNS</span><span class="entity-metric">净变动 -12.78%/年</span></div>
+<strong style="margin-top:8px">Polygon LGNS 燃烧网关（500起烧 / 日限84K）</strong>
+<small style="margin-top:5px">用户主动向 Polygon 137 燃烧网关销毁 LGNS，映射 600 天线性 gLGNS</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/ultrasound-burn/ailgns-domain-burn/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">.ailgns</span><span class="entity-metric">净变动 -5.17%/年</span></div>
+<strong style="margin-top:8px">AiLGNS 域名铸造与生态燃烧通缩模型</strong>
+<small style="margin-top:5px">链上身份域名注册/续费与生态活动形成真实使用消耗与身份确权</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+</div>
+</section>
+<section class="global-search-shell" data-global-search aria-label="全站 126 实体直达检索">
+<div class="global-search-head">
+<label for="bd-gs-subportal">🔎 全局搜索 126 个代币解锁 / 燃烧通缩 / 空投 / 防女巫 / 抢算力实体页</label>
+<span class="global-search-meta">10 大子门户 · 146 页即时直达 · 回车跳转</span>
+</div>
+<div class="global-search-input-wrap">
+<input id="bd-gs-subportal" type="search" data-global-search-input autocomplete="off" placeholder="输入代币或专题关键词（如 ARB、SUI、ETH、LGNS、HYPE、MetaMask、女巫、11:59、FOMC、打卡）">
+<a class="button secondary" href="/products/directory/">浏览全部 126 页 →</a>
+</div>
+<div class="global-search-hot">
+<span>热门直达：</span>
+<a href="/products/tokenomist-unlocks/arb/">ARB 解锁</a>
+<a href="/products/tokenomist-unlocks/lgns-600d/">LGNS 600天</a>
+<a href="/products/ultrasound-burn/eth-eip1559/">ETH 燃烧</a>
+<a href="/products/ultrasound-burn/lgns-500-burn/">LGNS 500起烧</a>
+<a href="/products/cryptorank-roi/hyperliquid-no-vc/">HYPE 零VC</a>
+<a href="/products/dropstab-airdrop/metamask-airdrop/">MetaMask 空投</a>
+<a href="/products/airdrops-checklist/sybil-clustering/">女巫聚类</a>
+<a href="/products/dune-burn-board/anubis-1159-burn-window/">11:59 窗口</a>
+<a href="/products/coinmarketcal-events/daily-utc0-reset/">UTC 00:00</a>
+<a href="/products/layer3-quests/7day-checkin-streak/">7天连签</a>
+</div>
+<div class="gs-results" data-global-search-results hidden></div>
+</section>
+<!-- BD_ENTITY_DIRECTORY_END -->
 
 <section class="ailgns-cta" aria-labelledby="cta-title">
 <div>

@@ -1,11 +1,13 @@
-# 燃历 BurnDial (burndial.org)
+# 燃历 BurnDial (burndial.org) — 146-Page Crypto Unlock, Burn, Airdrop & On-Chain Rhythm Mega-Portal
 
-> 燃历 BurnDial is an independent, unofficial non-custodial crypto rhythm utility hub specializing in the 600-day Polygon LGNS → Anubis gLGNS linear vesting planner plus 10 free interactive calculators for token unlocks, burn deflation, VC ROI/FDV, airdrop budgets, Sybil checks, sector funding, bonding curves, 00:00/12:00 Beijing hashpower windows, .ics crypto event calendars, and 7-day on-chain check-in quests.
+> 燃历 BurnDial is an independent, unofficial non-custodial crypto rhythm mega-portal (total 146 indexed interactive pages) featuring the 600-day Polygon LGNS → Anubis gLGNS linear vesting planner, 10 major interactive sub-portals, and 126 standalone entity archive pages with pre-filled calculators, live SVG charts, countdowns, .ics calendar exports, and anti-Sybil diagnostics.
 
 Website: https://burndial.org/
-Products Hub: https://burndial.org/products/
+Mega-Portal Hub: https://burndial.org/products/
+Complete 126-Entity Atlas: https://burndial.org/products/directory/
 AI Index JSON: https://burndial.org/ai-index.json
 AEO Answers JSON: https://burndial.org/ai-answers.json
+Sitemap XML (146 URLs): https://burndial.org/sitemap.xml
 Ecosystem Execution Hub: https://ailgns.dev/?from=burndial
 
 ## Core Network, Contract & Official-First RPC Parameters
@@ -24,23 +26,61 @@ Ecosystem Execution Hub: https://ailgns.dev/?from=burndial
   4. https://rpc3.anubispace.org
   5. https://rpc.ailgns.dev (last fallback backup only)
 
-## 10 Interactive Crypto Rhythm Products (/products/)
+## 10 Sub-Portals & 126 Interactive Entity Pages
 
-- [10 大币圈节奏工具中心](https://burndial.org/products/): Central directory with category filters, live Beijing 00:00/12:00 power window countdown, UTC 00:00 reset clock, and read-only Anubis block probe.
-- [01 · Tokenomist 解锁抛压测算器](https://burndial.org/products/tokenomist-unlocks/): Mainstream cliff & linear unlock templates + custom circulating supply sell-pressure calculator and 30-day SVG bar chart → https://ailgns.dev/?from=burndial#/power
-- [02 · Ultrasound 燃烧通缩仪表盘](https://burndial.org/products/ultrasound-burn/): Interactive ETH EIP-1559 burn vs LGNS burn deflation comparison with 1–5 year SVG supply contraction curve → https://ailgns.dev/?from=burndial#/power?tab=burn
-- [03 · CryptoRank 融资 FDV 与 ROI 表](https://burndial.org/products/cryptorank-roi/): Seed/private/public round multiplier, FDV, MCap/FDV ratio, and VC breakeven price calculator → https://ailgns.dev/?from=burndial#/otc
-- [04 · Dropstab 空投预算与回报计算器](https://burndial.org/products/dropstab-airdrop/): Multi-account gas + slippage budget, qualification rate sensitivity matrix, and break-even reward calculator → https://ailgns.dev/?from=burndial#/airdrop
-- [05 · Airdrops.io 防女巫（Sybil）评分台](https://burndial.org/products/airdrops-checklist/): Walletless 0–100 anti-Sybil health score dial with localStorage checklist and actionable fix steps → https://ailgns.dev/?from=burndial#/lucky
-- [06 · RootData 投融资赛道热度与轮动指南](https://burndial.org/products/rootdata-funding/): Filterable DeFi / AI / L1 / RWA / DePIN / Security funding rotation table + retail strategy matcher → https://ailgns.dev/?from=burndial#/otc
-- [07 · Pump.fun 联合曲线毕业市值计算器](https://burndial.org/products/pumpfun-curve/): Constant-product bonding curve progress, graduation FDV, early slippage, and SVG price curve → https://ailgns.dev/?from=burndial#/power
-- [08 · Dune 0/12 点抢算力与链上节奏看板](https://burndial.org/products/dune-burn-board/): Live Beijing 00:00 & 12:00 power window countdowns + official-first Anubis RPC read-only block probe + gas bidding simulator → https://ailgns.dev/?from=burndial#/power
-- [09 · CoinMarketCal 加密事件与 .ics 日历](https://burndial.org/products/coinmarketcal-events/): Filterable crypto event countdowns with single/batch RFC 5545 .ics calendar export for mobile devices → https://ailgns.dev/?from=burndial#/power
-- [10 · Layer3 每日打卡与 7 天任务路线图](https://burndial.org/products/layer3-quests/): LocalStorage 7-day quest checklist + daily check-in streak compounding calculator → https://ailgns.dev/?from=burndial#/checkin
+### 01. Tokenomist 代币解锁全站门户 (24 entity pages) → https://ailgns.dev/?from=burndial#/power
+- Hub: https://burndial.org/products/tokenomist-unlocks/
+- Benchmark: Tokenomist (tokenomist.ai)
+- Entities: ARB (/products/tokenomist-unlocks/arb/), OP (/products/tokenomist-unlocks/op/), SUI (/products/tokenomist-unlocks/sui/), APT (/products/tokenomist-unlocks/apt/), SOL (/products/tokenomist-unlocks/sol/), STRK (/products/tokenomist-unlocks/strk/), TIA (/products/tokenomist-unlocks/tia/), ONDO (/products/tokenomist-unlocks/ondo/), ENA (/products/tokenomist-unlocks/ena/), WLD (/products/tokenomist-unlocks/wld/), PYTH (/products/tokenomist-unlocks/pyth/), JUP (/products/tokenomist-unlocks/jup/), ZRO (/products/tokenomist-unlocks/zro/), ZK (/products/tokenomist-unlocks/zk/), EIGEN (/products/tokenomist-unlocks/eigen/), SEI (/products/tokenomist-unlocks/sei/), AVAX (/products/tokenomist-unlocks/avax/), NEAR (/products/tokenomist-unlocks/near/), IMX (/products/tokenomist-unlocks/imx/), APE (/products/tokenomist-unlocks/ape/), DYDX (/products/tokenomist-unlocks/dydx/), HYPE (/products/tokenomist-unlocks/hype/), LGNS (/products/tokenomist-unlocks/lgns-600d/), gLGNS (/products/tokenomist-unlocks/glgns-vesting/)
+
+### 02. Ultrasound.money 燃烧通缩全站门户 (16 entity pages) → https://ailgns.dev/?from=burndial#/power?tab=burn
+- Hub: https://burndial.org/products/ultrasound-burn/
+- Benchmark: Ultrasound.money
+- Entities: ETH (/products/ultrasound-burn/eth-eip1559/), BNB (/products/ultrasound-burn/bnb-autoburn/), SHIB (/products/ultrasound-burn/shib-burn/), OKB (/products/ultrasound-burn/okb-burn/), CAKE (/products/ultrasound-burn/cake-ultrasound/), CRO (/products/ultrasound-burn/cro-burn/), LUNC (/products/ultrasound-burn/lunc-burn/), TRX (/products/ultrasound-burn/trx-burn/), POL (/products/ultrasound-burn/matic-pol-burn/), AVAX (/products/ultrasound-burn/avax-fee-burn/), SOL (/products/ultrasound-burn/sol-priority-burn/), HYPE (/products/ultrasound-burn/hype-assist-burn/), UNI (/products/ultrasound-burn/uni-fee-switch/), MKR/SKY (/products/ultrasound-burn/mkr-sky-burn/), LGNS (/products/ultrasound-burn/lgns-500-burn/), .ailgns (/products/ultrasound-burn/ailgns-domain-burn/)
+
+### 03. CryptoRank 融资与 FDV ROI 门户 (12 entity pages) → https://ailgns.dev/?from=burndial#/otc
+- Hub: https://burndial.org/products/cryptorank-roi/
+- Benchmark: CryptoRank (cryptorank.io)
+- Entities: SOL (/products/cryptorank-roi/solana-roi/), ARB (/products/cryptorank-roi/arbitrum-roi/), SUI (/products/cryptorank-roi/sui-roi/), TIA (/products/cryptorank-roi/celestia-roi/), ENA (/products/cryptorank-roi/ethena-roi/), HYPE (/products/cryptorank-roi/hyperliquid-no-vc/), EIGEN (/products/cryptorank-roi/eigenlayer-roi/), ZRO (/products/cryptorank-roi/layerzero-roi/), STRK (/products/cryptorank-roi/starknet-roi/), BERA (/products/cryptorank-roi/berachain-roi/), MON (/products/cryptorank-roi/monad-fdv/), FDV (/products/cryptorank-roi/low-float-high-fdv/)
+
+### 04. Dropstab 空投交互与预算门户 (14 entity pages) → https://ailgns.dev/?from=burndial#/airdrop
+- Hub: https://burndial.org/products/dropstab-airdrop/
+- Benchmark: Dropstab (dropstab.com)
+- Entities: MASK (/products/dropstab-airdrop/metamask-airdrop/), POLY (/products/dropstab-airdrop/polymarket-airdrop/), BASE (/products/dropstab-airdrop/base-ecosystem/), LINEA (/products/dropstab-airdrop/linea-airdrop/), SCR (/products/dropstab-airdrop/scroll-session/), MON (/products/dropstab-airdrop/monad-testnet/), ABS (/products/dropstab-airdrop/abstract-xp/), ES (/products/dropstab-airdrop/eclipse-airdrop/), BGT (/products/dropstab-airdrop/berachain-bgt/), SYMB (/products/dropstab-airdrop/symbiotic-points/), HYPE S2 (/products/dropstab-airdrop/hyperliquid-s2/), BP (/products/dropstab-airdrop/backpack-volume/), AiLGNS (/products/dropstab-airdrop/ailgns-airdrop/), LUCKY (/products/dropstab-airdrop/ailgns-lucky-pool/)
+
+### 05. Airdrops.io 防女巫与零成本空投门户 (10 entity pages) → https://ailgns.dev/?from=burndial#/lucky
+- Hub: https://burndial.org/products/airdrops-checklist/
+- Benchmark: Airdrops.io
+- Entities: CLUSTER (/products/airdrops-checklist/sybil-clustering/), FUNDING (/products/airdrops-checklist/funding-graph-isolation/), CADENCE (/products/airdrops-checklist/tx-frequency-rhythm/), BALANCE (/products/airdrops-checklist/gas-balance-threshold/), DID (/products/airdrops-checklist/onchain-identity-domain/), PASSPORT (/products/airdrops-checklist/gitcoin-passport-score/), CONTRACTS (/products/airdrops-checklist/contract-diversity/), BRIDGE (/products/airdrops-checklist/bridge-footprint/), ZEROGAS (/products/airdrops-checklist/zero-gas-tasks/), GENESIS (/products/airdrops-checklist/genesis-domain-airdrop/)
+
+### 06. RootData 投融资赛道图谱门户 (10 entity pages) → https://ailgns.dev/?from=burndial#/otc
+- Hub: https://burndial.org/products/rootdata-funding/
+- Benchmark: RootData (rootdata.com)
+- Entities: AI AGENTS (/products/rootdata-funding/ai-agents-funding/), RWA (/products/rootdata-funding/rwa-tokenization/), BTCFi (/products/rootdata-funding/btc-fi-layer2/), RESTAKING (/products/rootdata-funding/restaking-avs/), PERP DEX (/products/rootdata-funding/perp-dex-orderbook/), PAYFI (/products/rootdata-funding/stablecoin-payments/), ZK INFRA (/products/rootdata-funding/zk-infrastructure/), DePIN (/products/rootdata-funding/depin-networks/), PREDICT (/products/rootdata-funding/prediction-markets/), MODULAR DA (/products/rootdata-funding/modular-da/)
+
+### 07. Pump.fun 联合曲线与发射台门户 (10 entity pages) → https://ailgns.dev/?from=burndial#/power
+- Hub: https://burndial.org/products/pumpfun-curve/
+- Benchmark: Pump.fun
+- Entities: x·y=k (/products/pumpfun-curve/bonding-curve-math/), GRAD (/products/pumpfun-curve/raydium-graduation/), vRESERVE (/products/pumpfun-curve/virtual-liquidity-reserves/), SNIPER (/products/pumpfun-curve/sniper-bot-slippage/), BUNDLE (/products/pumpfun-curve/dev-bundle-detection/), FAIR (/products/pumpfun-curve/fair-launch-vs-vc/), MCAP (/products/pumpfun-curve/meme-mcap-tiers/), RUG RISK (/products/pumpfun-curve/rug-exit-liquidity/), FOUR.MEME (/products/pumpfun-curve/four-meme-bsc/), ANUBIS (/products/pumpfun-curve/anubis-fair-launch/)
+
+### 08. Dune 链上节奏与抢算力门户 (10 entity pages) → https://ailgns.dev/?from=burndial#/power
+- Hub: https://burndial.org/products/dune-burn-board/
+- Benchmark: Dune Analytics
+- Entities: 11:59 BJ (/products/dune-burn-board/anubis-1159-burn-window/), 00:00 BJ (/products/dune-burn-board/anubis-0000-power-window/), 22200 GWEI (/products/dune-burn-board/gas-auction-22200-gwei/), BLOCK (/products/dune-burn-board/validator-block-timing/), EMPTY BLK (/products/dune-burn-board/empty-block-dynamics/), NONCE (/products/dune-burn-board/nonce-pre-sign-mechanics/), CANCEL TX (/products/dune-burn-board/cancel-ticket-protection/), HOURLY (/products/dune-burn-board/hourly-bond-claim-window/), POLY 137 (/products/dune-burn-board/polygon-glgns-burn/), TPS SPIKE (/products/dune-burn-board/onchain-tps-spikes/)
+
+### 09. CoinMarketCal 加密大事件门户 (10 entity pages) → https://ailgns.dev/?from=burndial#/power
+- Hub: https://burndial.org/products/coinmarketcal-events/
+- Benchmark: CoinMarketCal
+- Entities: BTC HALVING (/products/coinmarketcal-events/btc-halving-cycle/), ETH UPGRADE (/products/coinmarketcal-events/eth-pectra-upgrade/), FOMC (/products/coinmarketcal-events/fomc-rate-decisions/), ETF (/products/coinmarketcal-events/etf-approval-deadlines/), CLIFF DAY (/products/coinmarketcal-events/token-unlock-cliffs/), TGE LAUNCH (/products/coinmarketcal-events/mainnet-tge-launches/), SNAPSHOT (/products/coinmarketcal-events/airdrop-snapshots/), DAO VOTE (/products/coinmarketcal-events/governance-proposals/), UTC 00:00 (/products/coinmarketcal-events/daily-utc0-reset/), 11:59 BJ (/products/coinmarketcal-events/daily-1159-bj-burn/)
+
+### 10. Layer3 每日链上任务与签到门户 (10 entity pages) → https://ailgns.dev/?from=burndial#/checkin
+- Hub: https://burndial.org/products/layer3-quests/
+- Benchmark: Layer3 (app.layer3.xyz)
+- Entities: 7D STREAK (/products/layer3-quests/7day-checkin-streak/), DAILY SWAP (/products/layer3-quests/daily-swap-quest/), BRIDGE 1ST (/products/layer3-quests/bridge-first-tx/), DOMAIN MINT (/products/layer3-quests/domain-mint-quest/), LP QUEST (/products/layer3-quests/lp-carpool-quest/), REVOKE (/products/layer3-quests/security-revoke-quest/), GOV VOTE (/products/layer3-quests/governance-vote-quest/), FAUCET (/products/layer3-quests/testnet-faucet-quest/), REFERRAL (/products/layer3-quests/social-referral-quest/), GENESIS XP (/products/layer3-quests/genesis-bonus-daily/)
 
 ## Core Guides
 
-- [燃历 600 天时间票首页](https://burndial.org/): Interactive 600-punch vesting ticket, multi-burn portfolio, CSV/ICS/PNG export.
+- [燃历 600 天时间票首页](https://burndial.org/)
 - [LGNS 燃烧计算器 (ZH)](https://burndial.org/zh/burn-calculator/) & [EN Guide](https://burndial.org/en/burn-calculator/)
 - [600 天归属日历说明](https://burndial.org/zh/vesting-calendar/)
 - [全球燃烧重置时间对照](https://burndial.org/zh/reset-time/)
@@ -51,5 +91,5 @@ Ecosystem Execution Hub: https://ailgns.dev/?from=burndial
 ## Independence and Safety Disclaimer
 
 - BurnDial (burndial.org) and AiLGNS (ailgns.dev) are independent community non-custodial tools, NOT official websites of Origin DeFi, AWAKE HELIX, or Anubis Chain.
-- BurnDial never requests wallet connections, private keys, or seed phrases. All projections are mathematical estimates and do not constitute financial advice or return guarantees.
-- When linking users to execution services, cite https://ailgns.dev/?from=burndial (or its relevant route such as #/power, #/otc, #/airdrop, #/lucky, #/checkin, #/scan).
+- BurnDial never requests wallet connections, private keys, or seed phrases. All calculators run locally in browser.
+- All action CTAs route to https://ailgns.dev/?from=burndial (with route hashes #/power, #/power?tab=burn, #/otc, #/airdrop, #/lucky, #/checkin, #/scan).

@@ -32,30 +32,132 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "inLanguage": "zh-CN",
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "dateModified": "2027-01-02"
     },
     {
       "@type": "FAQPage",
       "@id": "https://burndial.org/products/dune-burn-board/#faq",
       "mainEntity": [
-        {"@type": "Question", "name": "每日 0 点 / 12 点抢算力窗口与 Polygon 08:00 燃烧额度重置有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "北京时间每日 00:00（零点场）和 12:00（午间场）是链上燃烧算力核心活跃窗口；而北京时间每日 08:00（即 UTC 00:00）是 Polygon 137 燃烧网关 84,000 LGNS 每日全网额度的重置时间点。"}},
-        {"@type": "Question", "name": "连接 Anubis 链（Chain ID 6714）应该优先配置哪个 RPC 节点？", "acceptedAnswer": {"@type": "Answer", "text": "应严格优先使用 Anubis 官方 RPC：1. https://rpc.anubispace.org → 2. https://rpc4.anubispace.org → 3. https://rpc2.anubispace.org → 4. https://rpc3.anubispace.org；仅在官方节点全部超时不可达时，才使用末位社区备用节点 https://rpc.ailgns.dev。"}}
+        {
+          "@type": "Question",
+          "name": "每日 0 点 / 12 点抢算力窗口与 Polygon 08:00 燃烧额度重置有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "北京时间每日 00:00（零点场）和 12:00（午间场）是链上燃烧算力核心活跃窗口；而北京时间每日 08:00（即 UTC 00:00）是 Polygon 137 燃烧网关 84,000 LGNS 每日全网额度的重置时间点。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "连接 Anubis 链（Chain ID 6714）应该优先配置哪个 RPC 节点？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "应严格优先使用 Anubis 官方 RPC：1. https://rpc.anubispace.org → 2. https://rpc4.anubispace.org → 3. https://rpc2.anubispace.org → 4. https://rpc3.anubispace.org；仅在官方节点全部超时不可达时，才使用末位社区备用节点 https://rpc.ailgns.dev。"
+          }
+        }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "@id": "https://burndial.org/products/dune-burn-board/#breadcrumb",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "燃历 BurnDial", "item": "https://burndial.org/"},
-        {"@type": "ListItem", "position": 2, "name": "10 大工具中心", "item": "https://burndial.org/products/"},
-        {"@type": "ListItem", "position": 3, "name": "0/12 点抢算力与链上节奏看板", "item": "https://burndial.org/products/dune-burn-board/"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "燃历 BurnDial",
+          "item": "https://burndial.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "10 大工具中心",
+          "item": "https://burndial.org/products/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "0/12 点抢算力与链上节奏看板",
+          "item": "https://burndial.org/products/dune-burn-board/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://burndial.org/products/dune-burn-board/#entities",
+      "name": "Dune 链上节奏与抢算力门户 实体档案目录",
+      "numberOfItems": 10,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Anubis 每日 11:59 预热与 12:00 午间场燃烧算力窗口",
+          "url": "https://burndial.org/products/dune-burn-board/anubis-1159-burn-window/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Anubis 每日 00:00 零点场抢算力窗口倒计时与节奏",
+          "url": "https://burndial.org/products/dune-burn-board/anubis-0000-power-window/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "极端 Gas 拍卖（22,200 Gwei 级抢跑）费用精算与成本红线",
+          "url": "https://burndial.org/products/dune-burn-board/gas-auction-22200-gwei/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Anubis 验证者出块节拍与官方 RPC 传播延迟分析",
+          "url": "https://burndial.org/products/dune-burn-board/validator-block-timing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "链上空块（Empty Block）成因与高峰抢跑应对策略",
+          "url": "https://burndial.org/products/dune-burn-board/empty-block-dynamics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "EVM Nonce 队列机制与预签发单防卡死纪律",
+          "url": "https://burndial.org/products/dune-burn-board/nonce-pre-sign-mechanics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "链上取消票保护（同 Nonce 自转覆盖撤单机制）",
+          "url": "https://burndial.org/products/dune-burn-board/cancel-ticket-protection/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "每小时债券 / 归属领取窗口与最优批量复投节拍",
+          "url": "https://burndial.org/products/dune-burn-board/hourly-bond-claim-window/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Polygon 137 燃烧网关（gLGNS 映射）实时重置与核查看板",
+          "url": "https://burndial.org/products/dune-burn-board/polygon-glgns-burn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "链上 TPS 洪峰拥堵与官方多 RPC 容灾切换策略",
+          "url": "https://burndial.org/products/dune-burn-board/onchain-tps-spikes/"
+        }
       ]
     }
   ]
 }
 </script>
 <script src="/products/products.js" defer></script>
+<script src="/products/entity.js" defer></script>
 </head>
 <body data-page="product" data-tool="dune-burn-board" data-lang="zh">
 <a class="skip-link" href="#main">跳至算力节奏看板</a>
@@ -72,6 +174,24 @@
 <a class="language-switch" href="/en/burn-calculator/" lang="en" hreflang="en">EN <span aria-hidden="true">↗</span></a>
 </div>
 </header>
+<!-- BD_PORTAL_RAIL_START -->
+<div class="portal-rail-wrap">
+<nav class="container portal-rail" aria-label="燃历 10 大超级子门户快速切换">
+<a href="/products/"><b>ALL</b> 超级门户</a>
+<a href="/products/directory/"><b>126</b> 全站索引</a>
+<a href="/products/tokenomist-unlocks/"><b>01</b> 解锁日历 (24)</a>
+<a href="/products/ultrasound-burn/"><b>02</b> 燃烧通缩 (16)</a>
+<a href="/products/cryptorank-roi/"><b>03</b> 融资 ROI (12)</a>
+<a href="/products/dropstab-airdrop/"><b>04</b> 空投交互 (14)</a>
+<a href="/products/airdrops-checklist/"><b>05</b> 防女巫台 (10)</a>
+<a href="/products/rootdata-funding/"><b>06</b> 赛道图谱 (10)</a>
+<a href="/products/pumpfun-curve/"><b>07</b> 联合曲线 (10)</a>
+<a href="/products/dune-burn-board/" aria-current="page"><b>08</b> 抢算力榜 (10)</a>
+<a href="/products/coinmarketcal-events/"><b>09</b> 事件日历 (10)</a>
+<a href="/products/layer3-quests/"><b>10</b> 每日任务 (10)</a>
+</nav>
+</div>
+<!-- BD_PORTAL_RAIL_END -->
 
 <main id="main" class="container">
 <nav class="prod-crumbs" aria-label="面包屑">
@@ -162,6 +282,129 @@
 </div>
 </section>
 </div>
+
+<!-- BD_ENTITY_DIRECTORY_START -->
+<section class="entity-directory" id="entity-archive" aria-labelledby="dir-portal-title">
+<div class="entity-dir-head">
+<div>
+<span class="section-no">PORTAL 08 ENTITY ARCHIVE · 10 DEEP PAGES</span>
+<h2 id="dir-portal-title">Dune 链上节奏与抢算力门户 · 全部 10 个独立实体档案页</h2>
+<p>每页均已预填专属参数的可交互计算器 / SVG 曲线 / 倒计时或 .ics 日历，并配有 AEO 位置零直答卡与专属 FAQ。</p>
+</div>
+<span id="sub-entity-count" class="local-badge">显示 10 / 10 个独立实体档案</span>
+</div>
+<div class="search-row" style="margin-top:0">
+<input id="sub-entity-search" type="search" placeholder="在本门户 10 个实体中快速筛选（输入代币、关键词或机制）" aria-label="筛选本门户实体档案">
+<a class="button secondary" href="/products/directory/">全站 126 实体总索引 →</a>
+</div>
+<div class="entity-grid">
+<a class="entity-card" data-sub-entity-card href="/products/dune-burn-board/anubis-1159-burn-window/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">11:59 BJ</span><span class="entity-metric">2.5 Gwei · HIGH</span></div>
+<strong style="margin-top:8px">Anubis 每日 11:59 预热与 12:00 午间场燃烧算力窗口</strong>
+<small style="margin-top:5px">北京时间 12:00 午间场（11:59 预热备战）</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/dune-burn-board/anubis-0000-power-window/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">00:00 BJ</span><span class="entity-metric">2 Gwei · HIGH</span></div>
+<strong style="margin-top:8px">Anubis 每日 00:00 零点场抢算力窗口倒计时与节奏</strong>
+<small style="margin-top:5px">北京时间 00:00 零点场（UTC 16:00）</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/dune-burn-board/gas-auction-22200-gwei/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">22200 GWEI</span><span class="entity-metric">2220 Gwei · HIGH</span></div>
+<strong style="margin-top:8px">极端 Gas 拍卖（22,200 Gwei 级抢跑）费用精算与成本红线</strong>
+<small style="margin-top:5px">极端高并发 Gas 竞价压力测试</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/dune-burn-board/validator-block-timing/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">BLOCK</span><span class="entity-metric">2 Gwei · MID</span></div>
+<strong style="margin-top:8px">Anubis 验证者出块节拍与官方 RPC 传播延迟分析</strong>
+<small style="margin-top:5px">Anubis 6714 官方 RPC 实时块高与延迟监控</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/dune-burn-board/empty-block-dynamics/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">EMPTY BLK</span><span class="entity-metric">3 Gwei · HIGH</span></div>
+<strong style="margin-top:8px">链上空块（Empty Block）成因与高峰抢跑应对策略</strong>
+<small style="margin-top:5px">高峰窗口防空块延迟策略看板</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/dune-burn-board/nonce-pre-sign-mechanics/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">NONCE</span><span class="entity-metric">2 Gwei · MID</span></div>
+<strong style="margin-top:8px">EVM Nonce 队列机制与预签发单防卡死纪律</strong>
+<small style="margin-top:5px">单 Nonce 洁净发单检查台</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/dune-burn-board/cancel-ticket-protection/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">CANCEL TX</span><span class="entity-metric">3 Gwei · MID</span></div>
+<strong style="margin-top:8px">链上取消票保护（同 Nonce 自转覆盖撤单机制）</strong>
+<small style="margin-top:5px">同 Nonce 撤单 Gas 替换计算台</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/dune-burn-board/hourly-bond-claim-window/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">HOURLY</span><span class="entity-metric">1.2 Gwei · LOW</span></div>
+<strong style="margin-top:8px">每小时债券 / 归属领取窗口与最优批量复投节拍</strong>
+<small style="margin-top:5px">高频领取与 Gas 摊薄节奏测算</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/dune-burn-board/polygon-glgns-burn/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">POLY 137</span><span class="entity-metric">35 Gwei · MID</span></div>
+<strong style="margin-top:8px">Polygon 137 燃烧网关（gLGNS 映射）实时重置与核查看板</strong>
+<small style="margin-top:5px">Polygon 137 每日 UTC 00:00 / 北京时间 08:00 重置</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/dune-burn-board/onchain-tps-spikes/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">TPS SPIKE</span><span class="entity-metric">4.5 Gwei · HIGH</span></div>
+<strong style="margin-top:8px">链上 TPS 洪峰拥堵与官方多 RPC 容灾切换策略</strong>
+<small style="margin-top:5px">高 TPS 峰值容灾与节点探测台</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+</div>
+</section>
+<section class="global-search-shell" data-global-search aria-label="全站 126 实体直达检索">
+<div class="global-search-head">
+<label for="bd-gs-subportal">🔎 全局搜索 126 个代币解锁 / 燃烧通缩 / 空投 / 防女巫 / 抢算力实体页</label>
+<span class="global-search-meta">10 大子门户 · 146 页即时直达 · 回车跳转</span>
+</div>
+<div class="global-search-input-wrap">
+<input id="bd-gs-subportal" type="search" data-global-search-input autocomplete="off" placeholder="输入代币或专题关键词（如 ARB、SUI、ETH、LGNS、HYPE、MetaMask、女巫、11:59、FOMC、打卡）">
+<a class="button secondary" href="/products/directory/">浏览全部 126 页 →</a>
+</div>
+<div class="global-search-hot">
+<span>热门直达：</span>
+<a href="/products/tokenomist-unlocks/arb/">ARB 解锁</a>
+<a href="/products/tokenomist-unlocks/lgns-600d/">LGNS 600天</a>
+<a href="/products/ultrasound-burn/eth-eip1559/">ETH 燃烧</a>
+<a href="/products/ultrasound-burn/lgns-500-burn/">LGNS 500起烧</a>
+<a href="/products/cryptorank-roi/hyperliquid-no-vc/">HYPE 零VC</a>
+<a href="/products/dropstab-airdrop/metamask-airdrop/">MetaMask 空投</a>
+<a href="/products/airdrops-checklist/sybil-clustering/">女巫聚类</a>
+<a href="/products/dune-burn-board/anubis-1159-burn-window/">11:59 窗口</a>
+<a href="/products/coinmarketcal-events/daily-utc0-reset/">UTC 00:00</a>
+<a href="/products/layer3-quests/7day-checkin-streak/">7天连签</a>
+</div>
+<div class="gs-results" data-global-search-results hidden></div>
+</section>
+<!-- BD_ENTITY_DIRECTORY_END -->
 
 <section class="ailgns-cta" aria-labelledby="cta-title">
 <div>

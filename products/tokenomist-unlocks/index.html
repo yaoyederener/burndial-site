@@ -32,31 +32,224 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "inLanguage": "zh-CN",
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
       "dateModified": "2027-01-02"
     },
     {
       "@type": "FAQPage",
       "@id": "https://burndial.org/products/tokenomist-unlocks/#faq",
       "mainEntity": [
-        {"@type": "Question", "name": "代币大额解锁占流通盘多少比例算高抛压？", "acceptedAnswer": {"@type": "Answer", "text": "一般而言，单次悬崖解锁占当前流通盘 ≥ 3% 属于高抛压区间，1.2%–3% 为中抛压，低于 1.2% 或采用 600 天级别平滑线性归属的释放冲击相对温和。实际影响还需结合 24 小时现货成交量评估消化天数。"}},
-        {"@type": "Question", "name": "悬崖解锁（Cliff）和线性释放（Linear）对币价冲击有何不同？", "acceptedAnswer": {"@type": "Answer", "text": "悬崖解锁会在单一日期集中释放大量早期机构或团队筹码，易在解锁前后形成流动性踩踏；线性释放（例如 LGNS 燃烧映射 gLGNS 的 600 天线性归属）将每日释放量平摊至 1/600，显著降低单日集中砸盘风险。"}},
-        {"@type": "Question", "name": "为什么还要看解锁额相对 24h 成交量的消化天数？", "acceptedAnswer": {"@type": "Answer", "text": "如果按合理抛售比例估算的新增卖盘超过全网 1 天的现货成交量，盘口深度往往难以一次性承接，容易产生明显滑点与折价。"}}
+        {
+          "@type": "Question",
+          "name": "代币大额解锁占流通盘多少比例算高抛压？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "一般而言，单次悬崖解锁占当前流通盘 ≥ 3% 属于高抛压区间，1.2%–3% 为中抛压，低于 1.2% 或采用 600 天级别平滑线性归属的释放冲击相对温和。实际影响还需结合 24 小时现货成交量评估消化天数。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "悬崖解锁（Cliff）和线性释放（Linear）对币价冲击有何不同？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "悬崖解锁会在单一日期集中释放大量早期机构或团队筹码，易在解锁前后形成流动性踩踏；线性释放（例如 LGNS 燃烧映射 gLGNS 的 600 天线性归属）将每日释放量平摊至 1/600，显著降低单日集中砸盘风险。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么还要看解锁额相对 24h 成交量的消化天数？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "如果按合理抛售比例估算的新增卖盘超过全网 1 天的现货成交量，盘口深度往往难以一次性承接，容易产生明显滑点与折价。"
+          }
+        }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "@id": "https://burndial.org/products/tokenomist-unlocks/#breadcrumb",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "燃历 BurnDial", "item": "https://burndial.org/"},
-        {"@type": "ListItem", "position": 2, "name": "10 大工具中心", "item": "https://burndial.org/products/"},
-        {"@type": "ListItem", "position": 3, "name": "代币大额解锁与流通抛压测算器", "item": "https://burndial.org/products/tokenomist-unlocks/"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "燃历 BurnDial",
+          "item": "https://burndial.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "10 大工具中心",
+          "item": "https://burndial.org/products/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "代币大额解锁与流通抛压测算器",
+          "item": "https://burndial.org/products/tokenomist-unlocks/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://burndial.org/products/tokenomist-unlocks/#entities",
+      "name": "Tokenomist 代币解锁全站门户 实体档案目录",
+      "numberOfItems": 24,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Arbitrum (ARB)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/arb/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Optimism (OP)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/op/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sui (SUI)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/sui/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Aptos (APT)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/apt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Solana (SOL)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/sol/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Starknet (STRK)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/strk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Celestia (TIA)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/tia/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Ondo Finance (ONDO)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/ondo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Ethena (ENA)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/ena/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Worldcoin (WLD)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/wld/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Pyth Network (PYTH)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/pyth/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "Jupiter (JUP)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/jup/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "LayerZero (ZRO)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/zro/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "ZKsync (ZK)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/zk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "EigenLayer (EIGEN)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/eigen/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "Sei Network (SEI)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/sei/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "Avalanche (AVAX)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/avax/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "NEAR Protocol (NEAR)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/near/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "Immutable (IMX)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/imx/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "ApeCoin (APE)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/ape/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "dYdX (DYDX)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/dydx/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "Hyperliquid (HYPE)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/hype/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "LGNS 600天线性归属模型",
+          "url": "https://burndial.org/products/tokenomist-unlocks/lgns-600d/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "name": "Anubis gLGNS 归属与卖出抛压",
+          "url": "https://burndial.org/products/tokenomist-unlocks/glgns-vesting/"
+        }
       ]
     }
   ]
 }
 </script>
 <script src="/products/products.js" defer></script>
+<script src="/products/entity.js" defer></script>
 </head>
 <body data-page="product" data-tool="tokenomist-unlocks" data-lang="zh">
 <a class="skip-link" href="#main">跳至测算工具</a>
@@ -73,6 +266,24 @@
 <a class="language-switch" href="/en/burn-calculator/" lang="en" hreflang="en">EN <span aria-hidden="true">↗</span></a>
 </div>
 </header>
+<!-- BD_PORTAL_RAIL_START -->
+<div class="portal-rail-wrap">
+<nav class="container portal-rail" aria-label="燃历 10 大超级子门户快速切换">
+<a href="/products/"><b>ALL</b> 超级门户</a>
+<a href="/products/directory/"><b>126</b> 全站索引</a>
+<a href="/products/tokenomist-unlocks/" aria-current="page"><b>01</b> 解锁日历 (24)</a>
+<a href="/products/ultrasound-burn/"><b>02</b> 燃烧通缩 (16)</a>
+<a href="/products/cryptorank-roi/"><b>03</b> 融资 ROI (12)</a>
+<a href="/products/dropstab-airdrop/"><b>04</b> 空投交互 (14)</a>
+<a href="/products/airdrops-checklist/"><b>05</b> 防女巫台 (10)</a>
+<a href="/products/rootdata-funding/"><b>06</b> 赛道图谱 (10)</a>
+<a href="/products/pumpfun-curve/"><b>07</b> 联合曲线 (10)</a>
+<a href="/products/dune-burn-board/"><b>08</b> 抢算力榜 (10)</a>
+<a href="/products/coinmarketcal-events/"><b>09</b> 事件日历 (10)</a>
+<a href="/products/layer3-quests/"><b>10</b> 每日任务 (10)</a>
+</nav>
+</div>
+<!-- BD_PORTAL_RAIL_END -->
 
 <main id="main" class="container">
 <nav class="prod-crumbs" aria-label="面包屑">
@@ -162,6 +373,241 @@
 <p class="fine-print">对比提示：Polygon LGNS 燃烧映射 Anubis gLGNS 采用 <strong>600 天纯线性归属</strong>，无单日大额机构悬崖解锁，可返回 <a href="/">燃历 600 天时间票</a> 精算个人每一笔释放节奏。</p>
 </section>
 </div>
+
+<!-- BD_ENTITY_DIRECTORY_START -->
+<section class="entity-directory" id="entity-archive" aria-labelledby="dir-portal-title">
+<div class="entity-dir-head">
+<div>
+<span class="section-no">PORTAL 01 ENTITY ARCHIVE · 24 DEEP PAGES</span>
+<h2 id="dir-portal-title">Tokenomist 代币解锁全站门户 · 全部 24 个独立实体档案页</h2>
+<p>每页均已预填专属参数的可交互计算器 / SVG 曲线 / 倒计时或 .ics 日历，并配有 AEO 位置零直答卡与专属 FAQ。</p>
+</div>
+<span id="sub-entity-count" class="local-badge">显示 24 / 24 个独立实体档案</span>
+</div>
+<div class="search-row" style="margin-top:0">
+<input id="sub-entity-search" type="search" placeholder="在本门户 24 个实体中快速筛选（输入代币、关键词或机制）" aria-label="筛选本门户实体档案">
+<a class="button secondary" href="/products/directory/">全站 126 实体总索引 →</a>
+</div>
+<div class="entity-grid">
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/arb/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">ARB</span><span class="entity-metric">30天 2.01% 流通</span></div>
+<strong style="margin-top:8px">Arbitrum (ARB)</strong>
+<small style="margin-top:5px">流通 4.62B / 总量 10.00B · 每月 16 日 UTC 13:00 固定悬崖释放</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/op/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">OP</span><span class="entity-metric">30天 1.89% 流通</span></div>
+<strong style="margin-top:8px">Optimism (OP)</strong>
+<small style="margin-top:5px">流通 1.66B / 总量 4.29B · 每月末（30/31 日）核心贡献者与投资人固定解锁</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/sui/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">SUI</span><span class="entity-metric">30天 2.34% 流通</span></div>
+<strong style="margin-top:8px">Sui (SUI)</strong>
+<small style="margin-top:5px">流通 3.25B / 总量 10.00B · 每月 1 日 UTC 00:00 悬崖解锁 + 质押奖励线性释放</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/apt/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">APT</span><span class="entity-metric">30天 1.87% 流通</span></div>
+<strong style="margin-top:8px">Aptos (APT)</strong>
+<small style="margin-top:5px">流通 605.00M / 总量 1.14B · 每月 12 日核心贡献者、基金会与投资人固定悬崖解锁</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/sol/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">SOL</span><span class="entity-metric">30天 0.42% 流通</span></div>
+<strong style="margin-top:8px">Solana (SOL)</strong>
+<small style="margin-top:5px">流通 510.00M / 总量 595.00M · 每个 Epoch (~2天) 质押通胀线性释放 + 历史破产清算线性解锁</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/strk/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">STRK</span><span class="entity-metric">30天 4.38% 流通</span></div>
+<strong style="margin-top:8px">Starknet (STRK)</strong>
+<small style="margin-top:5px">流通 2.90B / 总量 10.00B · 每月 15 日早期贡献者与投资人固定悬崖解锁</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/tia/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">TIA</span><span class="entity-metric">30天 5.05% 流通</span></div>
+<strong style="margin-top:8px">Celestia (TIA)</strong>
+<small style="margin-top:5px">流通 590.00M / 总量 1.11B · 大悬崖已过，现为高频逐日线性释放（约 99.3 万枚/天）</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/ondo/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">ONDO</span><span class="entity-metric">30天 6.14% 流通</span></div>
+<strong style="margin-top:8px">Ondo Finance (ONDO)</strong>
+<small style="margin-top:5px">流通 3.16B / 总量 10.00B · 每年 1 月 18 日触发超大规模年度悬崖解锁</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/ena/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">ENA</span><span class="entity-metric">30天 3.92% 流通</span></div>
+<strong style="margin-top:8px">Ethena (ENA)</strong>
+<small style="margin-top:5px">流通 5.40B / 总量 15.00B · 每月 2 日核心贡献者与投资人悬崖 + 每周生态线性激励</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/wld/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">WLD</span><span class="entity-metric">30天 8.22% 流通</span></div>
+<strong style="margin-top:8px">Worldcoin (WLD)</strong>
+<small style="margin-top:5px">流通 1.35B / 总量 10.00B · 每日持续线性解锁（团队 + 投资人 + 虹膜用户 Grants，约 370 万枚/天）</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/pyth/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">PYTH</span><span class="entity-metric">30天 5.88% 流通</span></div>
+<strong style="margin-top:8px">Pyth Network (PYTH)</strong>
+<small style="margin-top:5px">流通 3.62B / 总量 10.00B · 年度阶段大悬崖（5 月 20 日周期性大额阶梯释放）</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/jup/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">JUP</span><span class="entity-metric">30天 1.98% 流通</span></div>
+<strong style="margin-top:8px">Jupiter (JUP)</strong>
+<small style="margin-top:5px">流通 2.70B / 总量 7.00B · 每月团队线性归属 + 每年 1 月 Jupuary 社区空投</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/zro/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">ZRO</span><span class="entity-metric">30天 10.49% 流通</span></div>
+<strong style="margin-top:8px">LayerZero (ZRO)</strong>
+<small style="margin-top:5px">流通 245.00M / 总量 1.00B · 每月 20 日战略伙伴与核心贡献者悬崖释放</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/zk/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">ZK</span><span class="entity-metric">30天 2.40% 流通</span></div>
+<strong style="margin-top:8px">ZKsync (ZK)</strong>
+<small style="margin-top:5px">流通 7.20B / 总量 21.00B · 每月 17 日团队与投资人固定悬崖释放</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/eigen/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">EIGEN</span><span class="entity-metric">30天 3.63% 流通</span></div>
+<strong style="margin-top:8px">EigenLayer (EIGEN)</strong>
+<small style="margin-top:5px">流通 345.00M / 总量 1.67B · 每月 1 日早期贡献者与投资人解锁 + 每周质押激励释放</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/sei/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">SEI</span><span class="entity-metric">30天 1.15% 流通</span></div>
+<strong style="margin-top:8px">Sei Network (SEI)</strong>
+<small style="margin-top:5px">流通 4.85B / 总量 10.00B · 每月 15 日私募投资人、团队与生态储备固定解锁</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/avax/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">AVAX</span><span class="entity-metric">30天 0.40% 流通</span></div>
+<strong style="margin-top:8px">Avalanche (AVAX)</strong>
+<small style="margin-top:5px">流通 414.00M / 总量 720.00M · 每季度基金会与生态拨款小幅释放 + 质押奖励（团队大解锁已结束）</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/near/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">NEAR</span><span class="entity-metric">30天 0.43% 流通</span></div>
+<strong style="margin-top:8px">NEAR Protocol (NEAR)</strong>
+<small style="margin-top:5px">流通 1.19B / 总量 1.24B · 早期 VC 解锁 100% 完毕 · 仅剩年化 ~5% 质押线性通胀（70% Gas 费销毁）</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/imx/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">IMX</span><span class="entity-metric">30天 1.37% 流通</span></div>
+<strong style="margin-top:8px">Immutable (IMX)</strong>
+<small style="margin-top:5px">流通 1.79B / 总量 2.00B · 每 28 天固定周期释放生态与项目开发份额（约 2,452 万枚/周期）</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/ape/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">APE</span><span class="entity-metric">30天 2.05% 流通</span></div>
+<strong style="margin-top:8px">ApeCoin (APE)</strong>
+<small style="margin-top:5px">流通 760.00M / 总量 1.00B · 每月 17 日 Yuga Labs、创始人与启动贡献者固定释放</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/dydx/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">DYDX</span><span class="entity-metric">30天 1.12% 流通</span></div>
+<strong style="margin-top:8px">dYdX (DYDX)</strong>
+<small style="margin-top:5px">流通 745.00M / 总量 1.00B · 每月 1 日投资人、创始人与顾问固定解锁（已从高点锐减）</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/hype/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">HYPE</span><span class="entity-metric">30天 2.97% 流通</span></div>
+<strong style="margin-top:8px">Hyperliquid (HYPE)</strong>
+<small style="margin-top:5px">流通 334.00M / 总量 1.00B · 零 VC 份额！核心贡献者锁仓 1 年后按 24 个月线性归属 + Assistance Fund 持续回购</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/lgns-600d/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">LGNS</span><span class="entity-metric">30天 2.10% 流通</span></div>
+<strong style="margin-top:8px">LGNS 600天线性归属模型</strong>
+<small style="margin-top:5px">流通 120.00M / 总量 120.00M · 零单日悬崖！按单笔 500 起烧、全网日限 84,000 LGNS，分 600 天逐秒线性归属</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+<a class="entity-card" data-sub-entity-card href="/products/tokenomist-unlocks/glgns-vesting/">
+<div>
+<div class="entity-card-top"><span class="entity-ticker">gLGNS</span><span class="entity-metric">30天 1.20% 流通</span></div>
+<strong style="margin-top:8px">Anubis gLGNS 归属与卖出抛压</strong>
+<small style="margin-top:5px">流通 35.00M / 总量 100.00M · Anubis 6714 逐秒线性归属 · 合约 0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</small>
+</div>
+<div class="entity-card-foot"><span>进入深度测算与档案</span><span>打开 →</span></div>
+</a>
+</div>
+</section>
+<section class="global-search-shell" data-global-search aria-label="全站 126 实体直达检索">
+<div class="global-search-head">
+<label for="bd-gs-subportal">🔎 全局搜索 126 个代币解锁 / 燃烧通缩 / 空投 / 防女巫 / 抢算力实体页</label>
+<span class="global-search-meta">10 大子门户 · 146 页即时直达 · 回车跳转</span>
+</div>
+<div class="global-search-input-wrap">
+<input id="bd-gs-subportal" type="search" data-global-search-input autocomplete="off" placeholder="输入代币或专题关键词（如 ARB、SUI、ETH、LGNS、HYPE、MetaMask、女巫、11:59、FOMC、打卡）">
+<a class="button secondary" href="/products/directory/">浏览全部 126 页 →</a>
+</div>
+<div class="global-search-hot">
+<span>热门直达：</span>
+<a href="/products/tokenomist-unlocks/arb/">ARB 解锁</a>
+<a href="/products/tokenomist-unlocks/lgns-600d/">LGNS 600天</a>
+<a href="/products/ultrasound-burn/eth-eip1559/">ETH 燃烧</a>
+<a href="/products/ultrasound-burn/lgns-500-burn/">LGNS 500起烧</a>
+<a href="/products/cryptorank-roi/hyperliquid-no-vc/">HYPE 零VC</a>
+<a href="/products/dropstab-airdrop/metamask-airdrop/">MetaMask 空投</a>
+<a href="/products/airdrops-checklist/sybil-clustering/">女巫聚类</a>
+<a href="/products/dune-burn-board/anubis-1159-burn-window/">11:59 窗口</a>
+<a href="/products/coinmarketcal-events/daily-utc0-reset/">UTC 00:00</a>
+<a href="/products/layer3-quests/7day-checkin-streak/">7天连签</a>
+</div>
+<div class="gs-results" data-global-search-results hidden></div>
+</section>
+<!-- BD_ENTITY_DIRECTORY_END -->
 
 <section class="ailgns-cta" aria-labelledby="cta-title">
 <div>

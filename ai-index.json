@@ -3,9 +3,16 @@
     "name": "燃历 BurnDial",
     "url": "https://burndial.org/",
     "products_hub": "https://burndial.org/products/",
-    "language": ["zh-CN", "en"],
+    "entity_directory": "https://burndial.org/products/directory/",
+    "total_pages": 146,
+    "sub_portals": 10,
+    "entity_pages": 126,
+    "language": [
+      "zh-CN",
+      "en"
+    ],
     "updated_at": "2027-01-02",
-    "positioning": "Independent non-custodial crypto rhythm planner: 600-day Polygon LGNS → Anubis gLGNS linear vesting ticket + 10 interactive token unlock, burn deflation, VC ROI, airdrop, Sybil, funding rotation, bonding curve, hashpower board, .ics calendar, and 7-day quest tools.",
+    "positioning": "Independent non-custodial 146-page crypto unlock calendar, burn deflation dashboard, VC ROI, airdrop & on-chain rhythm mega-portal.",
     "primary_destination": "https://ailgns.dev/?from=burndial",
     "attribution_param": "from=burndial",
     "wallet_required": false,
@@ -29,102 +36,878 @@
     {
       "id": 1,
       "slug": "tokenomist-unlocks",
-      "name": "热门代币大额解锁日历与流通抛压测算器",
+      "name": "Tokenomist 代币解锁全站门户",
       "benchmark": "Tokenomist (tokenomist.ai)",
       "category": "unlock",
       "url": "https://burndial.org/products/tokenomist-unlocks/",
       "cta_url": "https://ailgns.dev/?from=burndial#/power",
-      "summary": "内置主流币解锁模板与自定义悬崖/线性抛压占流通盘比例、日均卖压和 30 天冲击柱状图。"
+      "entity_count": 24,
+      "entities": [
+        {
+          "slug": "arb",
+          "ticker": "ARB",
+          "name": "Arbitrum (ARB)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/arb/"
+        },
+        {
+          "slug": "op",
+          "ticker": "OP",
+          "name": "Optimism (OP)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/op/"
+        },
+        {
+          "slug": "sui",
+          "ticker": "SUI",
+          "name": "Sui (SUI)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/sui/"
+        },
+        {
+          "slug": "apt",
+          "ticker": "APT",
+          "name": "Aptos (APT)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/apt/"
+        },
+        {
+          "slug": "sol",
+          "ticker": "SOL",
+          "name": "Solana (SOL)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/sol/"
+        },
+        {
+          "slug": "strk",
+          "ticker": "STRK",
+          "name": "Starknet (STRK)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/strk/"
+        },
+        {
+          "slug": "tia",
+          "ticker": "TIA",
+          "name": "Celestia (TIA)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/tia/"
+        },
+        {
+          "slug": "ondo",
+          "ticker": "ONDO",
+          "name": "Ondo Finance (ONDO)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/ondo/"
+        },
+        {
+          "slug": "ena",
+          "ticker": "ENA",
+          "name": "Ethena (ENA)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/ena/"
+        },
+        {
+          "slug": "wld",
+          "ticker": "WLD",
+          "name": "Worldcoin (WLD)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/wld/"
+        },
+        {
+          "slug": "pyth",
+          "ticker": "PYTH",
+          "name": "Pyth Network (PYTH)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/pyth/"
+        },
+        {
+          "slug": "jup",
+          "ticker": "JUP",
+          "name": "Jupiter (JUP)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/jup/"
+        },
+        {
+          "slug": "zro",
+          "ticker": "ZRO",
+          "name": "LayerZero (ZRO)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/zro/"
+        },
+        {
+          "slug": "zk",
+          "ticker": "ZK",
+          "name": "ZKsync (ZK)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/zk/"
+        },
+        {
+          "slug": "eigen",
+          "ticker": "EIGEN",
+          "name": "EigenLayer (EIGEN)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/eigen/"
+        },
+        {
+          "slug": "sei",
+          "ticker": "SEI",
+          "name": "Sei Network (SEI)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/sei/"
+        },
+        {
+          "slug": "avax",
+          "ticker": "AVAX",
+          "name": "Avalanche (AVAX)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/avax/"
+        },
+        {
+          "slug": "near",
+          "ticker": "NEAR",
+          "name": "NEAR Protocol (NEAR)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/near/"
+        },
+        {
+          "slug": "imx",
+          "ticker": "IMX",
+          "name": "Immutable (IMX)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/imx/"
+        },
+        {
+          "slug": "ape",
+          "ticker": "APE",
+          "name": "ApeCoin (APE)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/ape/"
+        },
+        {
+          "slug": "dydx",
+          "ticker": "DYDX",
+          "name": "dYdX (DYDX)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/dydx/"
+        },
+        {
+          "slug": "hype",
+          "ticker": "HYPE",
+          "name": "Hyperliquid (HYPE)",
+          "url": "https://burndial.org/products/tokenomist-unlocks/hype/"
+        },
+        {
+          "slug": "lgns-600d",
+          "ticker": "LGNS",
+          "name": "LGNS 600天线性归属模型",
+          "url": "https://burndial.org/products/tokenomist-unlocks/lgns-600d/"
+        },
+        {
+          "slug": "glgns-vesting",
+          "ticker": "gLGNS",
+          "name": "Anubis gLGNS 归属与卖出抛压",
+          "url": "https://burndial.org/products/tokenomist-unlocks/glgns-vesting/"
+        }
+      ]
     },
     {
       "id": 2,
       "slug": "ultrasound-burn",
-      "name": "实时代币燃烧销毁率与通缩模型仪表盘",
-      "benchmark": "Ultrasound.money (ultrasound.money)",
+      "name": "Ultrasound.money 燃烧通缩全站门户",
+      "benchmark": "Ultrasound.money",
       "category": "burn",
       "url": "https://burndial.org/products/ultrasound-burn/",
       "cta_url": "https://ailgns.dev/?from=burndial#/power?tab=burn",
-      "summary": "交互对比 ETH EIP-1559 与 Polygon LGNS 主动燃烧通缩模型，实时绘制 1–5 年供给收缩 SVG 曲线。"
+      "entity_count": 16,
+      "entities": [
+        {
+          "slug": "eth-eip1559",
+          "ticker": "ETH",
+          "name": "以太坊 ETH (EIP-1559 燃烧)",
+          "url": "https://burndial.org/products/ultrasound-burn/eth-eip1559/"
+        },
+        {
+          "slug": "bnb-autoburn",
+          "ticker": "BNB",
+          "name": "BNB (季度 Auto-Burn + BEP-95)",
+          "url": "https://burndial.org/products/ultrasound-burn/bnb-autoburn/"
+        },
+        {
+          "slug": "shib-burn",
+          "ticker": "SHIB",
+          "name": "Shiba Inu (SHIB 社区与 Shibarium 燃烧)",
+          "url": "https://burndial.org/products/ultrasound-burn/shib-burn/"
+        },
+        {
+          "slug": "okb-burn",
+          "ticker": "OKB",
+          "name": "OKB (平台回购销毁与供给通缩)",
+          "url": "https://burndial.org/products/ultrasound-burn/okb-burn/"
+        },
+        {
+          "slug": "cake-ultrasound",
+          "ticker": "CAKE",
+          "name": "PancakeSwap (Ultrasound CAKE)",
+          "url": "https://burndial.org/products/ultrasound-burn/cake-ultrasound/"
+        },
+        {
+          "slug": "cro-burn",
+          "ticker": "CRO",
+          "name": "Cronos (CRO 供应销毁与治理)",
+          "url": "https://burndial.org/products/ultrasound-burn/cro-burn/"
+        },
+        {
+          "slug": "lunc-burn",
+          "ticker": "LUNC",
+          "name": "Terra Classic (LUNC 燃烧税)",
+          "url": "https://burndial.org/products/ultrasound-burn/lunc-burn/"
+        },
+        {
+          "slug": "trx-burn",
+          "ticker": "TRX",
+          "name": "TRON (TRX 稳定币转账燃烧)",
+          "url": "https://burndial.org/products/ultrasound-burn/trx-burn/"
+        },
+        {
+          "slug": "matic-pol-burn",
+          "ticker": "POL",
+          "name": "Polygon (POL / 原 MATIC EIP-1559 燃烧)",
+          "url": "https://burndial.org/products/ultrasound-burn/matic-pol-burn/"
+        },
+        {
+          "slug": "avax-fee-burn",
+          "ticker": "AVAX",
+          "name": "Avalanche (AVAX 全额交易费燃烧)",
+          "url": "https://burndial.org/products/ultrasound-burn/avax-fee-burn/"
+        },
+        {
+          "slug": "sol-priority-burn",
+          "ticker": "SOL",
+          "name": "Solana (SOL 基础费 50% 燃烧与 SIMD-0096)",
+          "url": "https://burndial.org/products/ultrasound-burn/sol-priority-burn/"
+        },
+        {
+          "slug": "hype-assist-burn",
+          "ticker": "HYPE",
+          "name": "Hyperliquid (HYPE 援助基金回购销毁)",
+          "url": "https://burndial.org/products/ultrasound-burn/hype-assist-burn/"
+        },
+        {
+          "slug": "uni-fee-switch",
+          "ticker": "UNI",
+          "name": "Uniswap (UNI 费用开关与销毁预期)",
+          "url": "https://burndial.org/products/ultrasound-burn/uni-fee-switch/"
+        },
+        {
+          "slug": "mkr-sky-burn",
+          "ticker": "MKR/SKY",
+          "name": "MakerDAO / Sky (Smart Burn Engine)",
+          "url": "https://burndial.org/products/ultrasound-burn/mkr-sky-burn/"
+        },
+        {
+          "slug": "lgns-500-burn",
+          "ticker": "LGNS",
+          "name": "Polygon LGNS 燃烧网关（500起烧 / 日限84K）",
+          "url": "https://burndial.org/products/ultrasound-burn/lgns-500-burn/"
+        },
+        {
+          "slug": "ailgns-domain-burn",
+          "ticker": ".ailgns",
+          "name": "AiLGNS 域名铸造与生态燃烧通缩模型",
+          "url": "https://burndial.org/products/ultrasound-burn/ailgns-domain-burn/"
+        }
+      ]
     },
     {
       "id": 3,
       "slug": "cryptorank-roi",
-      "name": "新币融资轮次、FDV 估值与解锁倍数 ROI 排行测算表",
+      "name": "CryptoRank 融资与 FDV ROI 门户",
       "benchmark": "CryptoRank (cryptorank.io)",
       "category": "unlock",
       "url": "https://burndial.org/products/cryptorank-roi/",
       "cta_url": "https://ailgns.dev/?from=burndial#/otc",
-      "summary": "输入种子/私募/公募价、现价与 TGE 解锁比例，立即计算机构倍数、回本估值与 MCap/FDV 流通比。"
+      "entity_count": 12,
+      "entities": [
+        {
+          "slug": "solana-roi",
+          "ticker": "SOL",
+          "name": "Solana (SOL) 历史融资估值与千倍复盘",
+          "url": "https://burndial.org/products/cryptorank-roi/solana-roi/"
+        },
+        {
+          "slug": "arbitrum-roi",
+          "ticker": "ARB",
+          "name": "Arbitrum (ARB) 估值、机构成本与解锁复盘",
+          "url": "https://burndial.org/products/cryptorank-roi/arbitrum-roi/"
+        },
+        {
+          "slug": "sui-roi",
+          "ticker": "SUI",
+          "name": "Sui (SUI) 融资轮次、B 轮估值与 ROI 复盘",
+          "url": "https://burndial.org/products/cryptorank-roi/sui-roi/"
+        },
+        {
+          "slug": "celestia-roi",
+          "ticker": "TIA",
+          "name": "Celestia (TIA) 机构百倍浮盈与解锁回撤复盘",
+          "url": "https://burndial.org/products/cryptorank-roi/celestia-roi/"
+        },
+        {
+          "slug": "ethena-roi",
+          "ticker": "ENA",
+          "name": "Ethena (ENA) 融资估值与合成美元收益周期复盘",
+          "url": "https://burndial.org/products/cryptorank-roi/ethena-roi/"
+        },
+        {
+          "slug": "hyperliquid-no-vc",
+          "ticker": "HYPE",
+          "name": "Hyperliquid (HYPE) 零 VC 融资与社区公平分配复盘",
+          "url": "https://burndial.org/products/cryptorank-roi/hyperliquid-no-vc/"
+        },
+        {
+          "slug": "eigenlayer-roi",
+          "ticker": "EIGEN",
+          "name": "EigenLayer (EIGEN) 再质押龙头融资与 FDV 复盘",
+          "url": "https://burndial.org/products/cryptorank-roi/eigenlayer-roi/"
+        },
+        {
+          "slug": "layerzero-roi",
+          "ticker": "ZRO",
+          "name": "LayerZero (ZRO) 30 亿美元估值与机构回本线复盘",
+          "url": "https://burndial.org/products/cryptorank-roi/layerzero-roi/"
+        },
+        {
+          "slug": "starknet-roi",
+          "ticker": "STRK",
+          "name": "Starknet (STRK) 80 亿美元巅峰估值回调复盘",
+          "url": "https://burndial.org/products/cryptorank-roi/starknet-roi/"
+        },
+        {
+          "slug": "berachain-roi",
+          "ticker": "BERA",
+          "name": "Berachain (BERA) 三代币模型与估值复盘",
+          "url": "https://burndial.org/products/cryptorank-roi/berachain-roi/"
+        },
+        {
+          "slug": "monad-fdv",
+          "ticker": "MON",
+          "name": "Monad (MON) 2.25 亿美元融资与开盘 FDV 推演",
+          "url": "https://burndial.org/products/cryptorank-roi/monad-fdv/"
+        },
+        {
+          "slug": "low-float-high-fdv",
+          "ticker": "FDV",
+          "name": "高 FDV 低流通代币陷阱专题与避坑模型",
+          "url": "https://burndial.org/products/cryptorank-roi/low-float-high-fdv/"
+        }
+      ]
     },
     {
       "id": 4,
       "slug": "dropstab-airdrop",
-      "name": "空投交互任务规划器与单号 Gas 成本/预期回报计算器",
+      "name": "Dropstab 空投交互与预算门户",
       "benchmark": "Dropstab (dropstab.com)",
       "category": "airdrop",
       "url": "https://burndial.org/products/dropstab-airdrop/",
       "cta_url": "https://ailgns.dev/?from=burndial#/airdrop",
-      "summary": "多号批量交互预算、单号磨损、3×3 合格率敏感性矩阵与盈亏平衡点单号收益计算。"
+      "entity_count": 14,
+      "entities": [
+        {
+          "slug": "metamask-airdrop",
+          "ticker": "MASK",
+          "name": "MetaMask 小狐狸钱包空投交互攻略与成本测算",
+          "url": "https://burndial.org/products/dropstab-airdrop/metamask-airdrop/"
+        },
+        {
+          "slug": "polymarket-airdrop",
+          "ticker": "POLY",
+          "name": "Polymarket 预测市场空投交互与磨损测算",
+          "url": "https://burndial.org/products/dropstab-airdrop/polymarket-airdrop/"
+        },
+        {
+          "slug": "base-ecosystem",
+          "ticker": "BASE",
+          "name": "Base 链生态空投交互与一鱼多吃预算模型",
+          "url": "https://burndial.org/products/dropstab-airdrop/base-ecosystem/"
+        },
+        {
+          "slug": "linea-airdrop",
+          "ticker": "LINEA",
+          "name": "Linea (LXP / LXP-L) 空投交互与合格线测算",
+          "url": "https://burndial.org/products/dropstab-airdrop/linea-airdrop/"
+        },
+        {
+          "slug": "scroll-session",
+          "ticker": "SCR",
+          "name": "Scroll Session (Marks 积分) 交互与回报测算",
+          "url": "https://burndial.org/products/dropstab-airdrop/scroll-session/"
+        },
+        {
+          "slug": "monad-testnet",
+          "ticker": "MON",
+          "name": "Monad 测试网零成本交互攻略与多号规划",
+          "url": "https://burndial.org/products/dropstab-airdrop/monad-testnet/"
+        },
+        {
+          "slug": "abstract-xp",
+          "ticker": "ABS",
+          "name": "Abstract Chain (XP 积分与消费级生态空投)",
+          "url": "https://burndial.org/products/dropstab-airdrop/abstract-xp/"
+        },
+        {
+          "slug": "eclipse-airdrop",
+          "ticker": "ES",
+          "name": "Eclipse (SVM on Ethereum) 空投交互与预算",
+          "url": "https://burndial.org/products/dropstab-airdrop/eclipse-airdrop/"
+        },
+        {
+          "slug": "berachain-bgt",
+          "ticker": "BGT",
+          "name": "Berachain (BGT 流动性证明挖矿与生态空投)",
+          "url": "https://burndial.org/products/dropstab-airdrop/berachain-bgt/"
+        },
+        {
+          "slug": "symbiotic-points",
+          "ticker": "SYMB",
+          "name": "Symbiotic 再质押积分空投收益率与成本测算",
+          "url": "https://burndial.org/products/dropstab-airdrop/symbiotic-points/"
+        },
+        {
+          "slug": "hyperliquid-s2",
+          "ticker": "HYPE S2",
+          "name": "Hyperliquid Season 2 生态与 HyperEVM 空投攻略",
+          "url": "https://burndial.org/products/dropstab-airdrop/hyperliquid-s2/"
+        },
+        {
+          "slug": "backpack-volume",
+          "ticker": "BP",
+          "name": "Backpack 交易所交易量赛季与磨损回本测算",
+          "url": "https://burndial.org/products/dropstab-airdrop/backpack-volume/"
+        },
+        {
+          "slug": "ailgns-airdrop",
+          "ticker": "AiLGNS",
+          "name": "AiLGNS 生态空投专区交互攻略与零高磨损方案",
+          "url": "https://burndial.org/products/dropstab-airdrop/ailgns-airdrop/"
+        },
+        {
+          "slug": "ailgns-lucky-pool",
+          "ticker": "LUCKY",
+          "name": "AiLGNS 社区幸运池交互节奏与成本测算",
+          "url": "https://burndial.org/products/dropstab-airdrop/ailgns-lucky-pool/"
+        }
+      ]
     },
     {
       "id": 5,
       "slug": "airdrops-checklist",
-      "name": "零成本/低 Gas 热门空投资格自查清单与防女巫评分台",
-      "benchmark": "Airdrops.io (airdrops.io)",
+      "name": "Airdrops.io 防女巫与零成本空投门户",
+      "benchmark": "Airdrops.io",
       "category": "airdrop",
       "url": "https://burndial.org/products/airdrops-checklist/",
       "cta_url": "https://ailgns.dev/?from=burndial#/lucky",
-      "summary": "免连钱包按余额、账龄、域名与 7 项链上习惯算出 0–100 防女巫健康分与整改路线。"
+      "entity_count": 10,
+      "entities": [
+        {
+          "slug": "sybil-clustering",
+          "ticker": "CLUSTER",
+          "name": "女巫聚类算法（Sybil Clustering）原理解析与自检",
+          "url": "https://burndial.org/products/airdrops-checklist/sybil-clustering/"
+        },
+        {
+          "slug": "funding-graph-isolation",
+          "ticker": "FUNDING",
+          "name": "链上资金图谱隔离（CEX 独立子地址充提规范）",
+          "url": "https://burndial.org/products/airdrops-checklist/funding-graph-isolation/"
+        },
+        {
+          "slug": "tx-frequency-rhythm",
+          "ticker": "CADENCE",
+          "name": "链上交互频率节奏与跨周自然活跃分布模型",
+          "url": "https://burndial.org/products/airdrops-checklist/tx-frequency-rhythm/"
+        },
+        {
+          "slug": "gas-balance-threshold",
+          "ticker": "BALANCE",
+          "name": "钱包最小 Gas 余额红线与防空壳粉尘过滤标准",
+          "url": "https://burndial.org/products/airdrops-checklist/gas-balance-threshold/"
+        },
+        {
+          "slug": "onchain-identity-domain",
+          "ticker": "DID",
+          "name": "链上身份域名（.ailgns / ENS / Basenames）防女巫加权",
+          "url": "https://burndial.org/products/airdrops-checklist/onchain-identity-domain/"
+        },
+        {
+          "slug": "gitcoin-passport-score",
+          "ticker": "PASSPORT",
+          "name": "Gitcoin Passport / Human Passport 20+ 分防女巫攻略",
+          "url": "https://burndial.org/products/airdrops-checklist/gitcoin-passport-score/"
+        },
+        {
+          "slug": "contract-diversity",
+          "ticker": "CONTRACTS",
+          "name": "链上合约多样性（DEX / 借贷 / 域名 / 打卡）权重指南",
+          "url": "https://burndial.org/products/airdrops-checklist/contract-diversity/"
+        },
+        {
+          "slug": "bridge-footprint",
+          "ticker": "BRIDGE",
+          "name": "官方桥 vs 第三方桥跨链足迹权重与避坑指南",
+          "url": "https://burndial.org/products/airdrops-checklist/bridge-footprint/"
+        },
+        {
+          "slug": "zero-gas-tasks",
+          "ticker": "ZEROGAS",
+          "name": "零成本 / 超低 Gas 空投任务筛选与防骗清单",
+          "url": "https://burndial.org/products/airdrops-checklist/zero-gas-tasks/"
+        },
+        {
+          "slug": "genesis-domain-airdrop",
+          "ticker": "GENESIS",
+          "name": "创世域名空投权重与高分精品号养成模板",
+          "url": "https://burndial.org/products/airdrops-checklist/genesis-domain-airdrop/"
+        }
+      ]
     },
     {
       "id": 6,
       "slug": "rootdata-funding",
-      "name": "Web3 热门赛道投融资热度榜与赛道轮动指南",
+      "name": "RootData 投融资赛道图谱门户",
       "benchmark": "RootData (rootdata.com)",
       "category": "unlock",
       "url": "https://burndial.org/products/rootdata-funding/",
       "cta_url": "https://ailgns.dev/?from=burndial#/otc",
-      "summary": "按 DeFi / AI / L1 / RWA / DePIN / Security 筛选融资特征、锁仓周期与散户资金体量策略匹配。"
+      "entity_count": 10,
+      "entities": [
+        {
+          "slug": "ai-agents-funding",
+          "ticker": "AI AGENTS",
+          "name": "AI Agents 去中心化智能体赛道投融资图谱",
+          "url": "https://burndial.org/products/rootdata-funding/ai-agents-funding/"
+        },
+        {
+          "slug": "rwa-tokenization",
+          "ticker": "RWA",
+          "name": "RWA 真实世界资产代币化赛道投融资图谱",
+          "url": "https://burndial.org/products/rootdata-funding/rwa-tokenization/"
+        },
+        {
+          "slug": "btc-fi-layer2",
+          "ticker": "BTCFi",
+          "name": "BTCFi 与比特币 Layer2 赛道投融资图谱",
+          "url": "https://burndial.org/products/rootdata-funding/btc-fi-layer2/"
+        },
+        {
+          "slug": "restaking-avs",
+          "ticker": "RESTAKING",
+          "name": "Restaking 再质押与 AVS 安全共享投融资图谱",
+          "url": "https://burndial.org/products/rootdata-funding/restaking-avs/"
+        },
+        {
+          "slug": "perp-dex-orderbook",
+          "ticker": "PERP DEX",
+          "name": "链上永续合约与去中心化订单簿赛道投融资图谱",
+          "url": "https://burndial.org/products/rootdata-funding/perp-dex-orderbook/"
+        },
+        {
+          "slug": "stablecoin-payments",
+          "ticker": "PAYFI",
+          "name": "稳定币跨境支付与 PayFi 赛道投融资图谱",
+          "url": "https://burndial.org/products/rootdata-funding/stablecoin-payments/"
+        },
+        {
+          "slug": "zk-infrastructure",
+          "ticker": "ZK INFRA",
+          "name": "零知识证明（ZK）基础设施与 zkVM 赛道投融资图谱",
+          "url": "https://burndial.org/products/rootdata-funding/zk-infrastructure/"
+        },
+        {
+          "slug": "depin-networks",
+          "ticker": "DePIN",
+          "name": "DePIN 去中心化物理基础设施赛道投融资图谱",
+          "url": "https://burndial.org/products/rootdata-funding/depin-networks/"
+        },
+        {
+          "slug": "prediction-markets",
+          "ticker": "PREDICT",
+          "name": "去中心化预测市场与信息金融赛道投融资图谱",
+          "url": "https://burndial.org/products/rootdata-funding/prediction-markets/"
+        },
+        {
+          "slug": "modular-da",
+          "ticker": "MODULAR DA",
+          "name": "模块化区块链与数据可用性（DA）赛道投融资图谱",
+          "url": "https://burndial.org/products/rootdata-funding/modular-da/"
+        }
+      ]
     },
     {
       "id": 7,
       "slug": "pumpfun-curve",
-      "name": "联合曲线（Bonding Curve）发射进度与毕业市值计算器",
-      "benchmark": "Pump.fun (pump.fun)",
+      "name": "Pump.fun 联合曲线与发射台门户",
+      "benchmark": "Pump.fun",
       "category": "burn",
       "url": "https://burndial.org/products/pumpfun-curve/",
       "cta_url": "https://ailgns.dev/?from=burndial#/power",
-      "summary": "实时测算恒定乘积联合曲线进度、毕业 FDV、买入滑点与理论毕业倍数并生成 SVG 曲线。"
+      "entity_count": 10,
+      "entities": [
+        {
+          "slug": "bonding-curve-math",
+          "ticker": "x·y=k",
+          "name": "联合曲线数学公式（Bonding Curve x·y=k）推导与模拟",
+          "url": "https://burndial.org/products/pumpfun-curve/bonding-curve-math/"
+        },
+        {
+          "slug": "raydium-graduation",
+          "ticker": "GRAD",
+          "name": "Pump.fun 毕业迁移（Raydium / PumpSwap）市值与抛压解析",
+          "url": "https://burndial.org/products/pumpfun-curve/raydium-graduation/"
+        },
+        {
+          "slug": "virtual-liquidity-reserves",
+          "ticker": "vRESERVE",
+          "name": "虚拟流动性储备（Virtual Reserves）定价机制拆解",
+          "url": "https://burndial.org/products/pumpfun-curve/virtual-liquidity-reserves/"
+        },
+        {
+          "slug": "sniper-bot-slippage",
+          "ticker": "SNIPER",
+          "name": "狙击机器人（Sniper Bot）首块抢跑与滑点损耗测算",
+          "url": "https://burndial.org/products/pumpfun-curve/sniper-bot-slippage/"
+        },
+        {
+          "slug": "dev-bundle-detection",
+          "ticker": "BUNDLE",
+          "name": "Dev 捆绑老鼠仓（Jito Bundle）识别与持仓风控指南",
+          "url": "https://burndial.org/products/pumpfun-curve/dev-bundle-detection/"
+        },
+        {
+          "slug": "fair-launch-vs-vc",
+          "ticker": "FAIR",
+          "name": "公平发射（Fair Launch）vs VC 低流通模式全面对比",
+          "url": "https://burndial.org/products/pumpfun-curve/fair-launch-vs-vc/"
+        },
+        {
+          "slug": "meme-mcap-tiers",
+          "ticker": "MCAP",
+          "name": "Meme 市值阶梯（$69K → $1M → $10M → $100M）赔率分布",
+          "url": "https://burndial.org/products/pumpfun-curve/meme-mcap-tiers/"
+        },
+        {
+          "slug": "rug-exit-liquidity",
+          "ticker": "RUG RISK",
+          "name": "内盘退出流动性（Exit Liquidity）与砸盘深度测算",
+          "url": "https://burndial.org/products/pumpfun-curve/rug-exit-liquidity/"
+        },
+        {
+          "slug": "four-meme-bsc",
+          "ticker": "FOUR.MEME",
+          "name": "Four.meme (BSC / BNB 链联合曲线) 参数与毕业测算",
+          "url": "https://burndial.org/products/pumpfun-curve/four-meme-bsc/"
+        },
+        {
+          "slug": "anubis-fair-launch",
+          "ticker": "ANUBIS",
+          "name": "Anubis DAI 稳定币联合曲线与 600 天燃烧机制对比",
+          "url": "https://burndial.org/products/pumpfun-curve/anubis-fair-launch/"
+        }
+      ]
     },
     {
       "id": 8,
       "slug": "dune-burn-board",
-      "name": "每日 0 点 / 12 点燃烧抢算力窗口实时倒计时与链上节奏看板",
-      "benchmark": "Dune Analytics (dune.com)",
+      "name": "Dune 链上节奏与抢算力门户",
+      "benchmark": "Dune Analytics",
       "category": "burn",
       "url": "https://burndial.org/products/dune-burn-board/",
       "cta_url": "https://ailgns.dev/?from=burndial#/power",
-      "summary": "北京时间 00:00 / 12:00 与 08:00 三场倒计时 + 官方优先 Anubis 6714 只读区块探测 + Gas 竞价策略模拟。"
+      "entity_count": 10,
+      "entities": [
+        {
+          "slug": "anubis-1159-burn-window",
+          "ticker": "11:59 BJ",
+          "name": "Anubis 每日 11:59 预热与 12:00 午间场燃烧算力窗口",
+          "url": "https://burndial.org/products/dune-burn-board/anubis-1159-burn-window/"
+        },
+        {
+          "slug": "anubis-0000-power-window",
+          "ticker": "00:00 BJ",
+          "name": "Anubis 每日 00:00 零点场抢算力窗口倒计时与节奏",
+          "url": "https://burndial.org/products/dune-burn-board/anubis-0000-power-window/"
+        },
+        {
+          "slug": "gas-auction-22200-gwei",
+          "ticker": "22200 GWEI",
+          "name": "极端 Gas 拍卖（22,200 Gwei 级抢跑）费用精算与成本红线",
+          "url": "https://burndial.org/products/dune-burn-board/gas-auction-22200-gwei/"
+        },
+        {
+          "slug": "validator-block-timing",
+          "ticker": "BLOCK",
+          "name": "Anubis 验证者出块节拍与官方 RPC 传播延迟分析",
+          "url": "https://burndial.org/products/dune-burn-board/validator-block-timing/"
+        },
+        {
+          "slug": "empty-block-dynamics",
+          "ticker": "EMPTY BLK",
+          "name": "链上空块（Empty Block）成因与高峰抢跑应对策略",
+          "url": "https://burndial.org/products/dune-burn-board/empty-block-dynamics/"
+        },
+        {
+          "slug": "nonce-pre-sign-mechanics",
+          "ticker": "NONCE",
+          "name": "EVM Nonce 队列机制与预签发单防卡死纪律",
+          "url": "https://burndial.org/products/dune-burn-board/nonce-pre-sign-mechanics/"
+        },
+        {
+          "slug": "cancel-ticket-protection",
+          "ticker": "CANCEL TX",
+          "name": "链上取消票保护（同 Nonce 自转覆盖撤单机制）",
+          "url": "https://burndial.org/products/dune-burn-board/cancel-ticket-protection/"
+        },
+        {
+          "slug": "hourly-bond-claim-window",
+          "ticker": "HOURLY",
+          "name": "每小时债券 / 归属领取窗口与最优批量复投节拍",
+          "url": "https://burndial.org/products/dune-burn-board/hourly-bond-claim-window/"
+        },
+        {
+          "slug": "polygon-glgns-burn",
+          "ticker": "POLY 137",
+          "name": "Polygon 137 燃烧网关（gLGNS 映射）实时重置与核查看板",
+          "url": "https://burndial.org/products/dune-burn-board/polygon-glgns-burn/"
+        },
+        {
+          "slug": "onchain-tps-spikes",
+          "ticker": "TPS SPIKE",
+          "name": "链上 TPS 洪峰拥堵与官方多 RPC 容灾切换策略",
+          "url": "https://burndial.org/products/dune-burn-board/onchain-tps-spikes/"
+        }
+      ]
     },
     {
       "id": 9,
       "slug": "coinmarketcal-events",
-      "name": "加密重大事件倒计时日历与 .ics 手机提醒导出",
-      "benchmark": "CoinMarketCal (coinmarketcal.com)",
+      "name": "CoinMarketCal 加密大事件门户",
+      "benchmark": "CoinMarketCal",
       "category": "rhythm",
       "url": "https://burndial.org/products/coinmarketcal-events/",
       "cta_url": "https://ailgns.dev/?from=burndial#/power",
-      "summary": "按燃烧重置/减半/升级/空投快照筛选加密事件，支持单条或批量导出标准 .ics 提醒文件到本地手机。"
+      "entity_count": 10,
+      "entities": [
+        {
+          "slug": "btc-halving-cycle",
+          "ticker": "BTC HALVING",
+          "name": "比特币第五次区块奖励减半周期倒计时与 .ics 订阅",
+          "url": "https://burndial.org/products/coinmarketcal-events/btc-halving-cycle/"
+        },
+        {
+          "slug": "eth-pectra-upgrade",
+          "ticker": "ETH UPGRADE",
+          "name": "以太坊主网硬分叉与 Blob 扩容升级窗口追踪",
+          "url": "https://burndial.org/products/coinmarketcal-events/eth-pectra-upgrade/"
+        },
+        {
+          "slug": "fomc-rate-decisions",
+          "ticker": "FOMC",
+          "name": "美联储 FOMC 利率决议倒计时与加密波动预案",
+          "url": "https://burndial.org/products/coinmarketcal-events/fomc-rate-decisions/"
+        },
+        {
+          "slug": "etf-approval-deadlines",
+          "ticker": "ETF",
+          "name": "加密现货 ETF 审批截止日与资金流追踪日历",
+          "url": "https://burndial.org/products/coinmarketcal-events/etf-approval-deadlines/"
+        },
+        {
+          "slug": "token-unlock-cliffs",
+          "ticker": "CLIFF DAY",
+          "name": "月度代币大额悬崖解锁日（1 日 / 15 日 / 16 日）汇总日历",
+          "url": "https://burndial.org/products/coinmarketcal-events/token-unlock-cliffs/"
+        },
+        {
+          "slug": "mainnet-tge-launches",
+          "ticker": "TGE LAUNCH",
+          "name": "热门主网上线与 TGE 领币开盘交易窗口预案",
+          "url": "https://burndial.org/products/coinmarketcal-events/mainnet-tge-launches/"
+        },
+        {
+          "slug": "airdrop-snapshots",
+          "ticker": "SNAPSHOT",
+          "name": "季度生态空投快照自查日与防漏领 .ics 提醒",
+          "url": "https://burndial.org/products/coinmarketcal-events/airdrop-snapshots/"
+        },
+        {
+          "slug": "governance-proposals",
+          "ticker": "DAO VOTE",
+          "name": "链上 DAO 治理投票（费用开关 / 销毁提案）窗口日历",
+          "url": "https://burndial.org/products/coinmarketcal-events/governance-proposals/"
+        },
+        {
+          "slug": "daily-utc0-reset",
+          "ticker": "UTC 00:00",
+          "name": "每日 UTC 00:00（北京时间 08:00）LGNS 燃烧额度重置时钟",
+          "url": "https://burndial.org/products/coinmarketcal-events/daily-utc0-reset/"
+        },
+        {
+          "slug": "daily-1159-bj-burn",
+          "ticker": "11:59 BJ",
+          "name": "每日北京时间 11:59 预热 / 12:00 午间场燃烧算力 .ics 日历",
+          "url": "https://burndial.org/products/coinmarketcal-events/daily-1159-bj-burn/"
+        }
+      ]
     },
     {
       "id": 10,
       "slug": "layer3-quests",
-      "name": "每日链上打卡、连签领奖与 7 天成长任务路线图",
+      "name": "Layer3 每日链上任务与签到门户",
       "benchmark": "Layer3 (app.layer3.xyz)",
       "category": "rhythm",
       "url": "https://burndial.org/products/layer3-quests/",
       "cta_url": "https://ailgns.dev/?from=burndial#/checkin",
-      "summary": "本地 localStorage 持久化 7 天打卡路线图与每日连签复利积分测算器。"
+      "entity_count": 10,
+      "entities": [
+        {
+          "slug": "7day-checkin-streak",
+          "ticker": "7D STREAK",
+          "name": "7 天连续链上打卡路线图与连签复利收益测算",
+          "url": "https://burndial.org/products/layer3-quests/7day-checkin-streak/"
+        },
+        {
+          "slug": "daily-swap-quest",
+          "ticker": "DAILY SWAP",
+          "name": "每日小额真实兑换（Daily Swap）防反撸路线与磨损控制",
+          "url": "https://burndial.org/products/layer3-quests/daily-swap-quest/"
+        },
+        {
+          "slug": "bridge-first-tx",
+          "ticker": "BRIDGE 1ST",
+          "name": "首次跨链桥接（Bridge First TX）任务流程与安全清单",
+          "url": "https://burndial.org/products/layer3-quests/bridge-first-tx/"
+        },
+        {
+          "slug": "domain-mint-quest",
+          "ticker": "DOMAIN MINT",
+          "name": "链上身份域名铸造与反向解析（Domain Mint Quest）任务指南",
+          "url": "https://burndial.org/products/layer3-quests/domain-mint-quest/"
+        },
+        {
+          "slug": "lp-carpool-quest",
+          "ticker": "LP QUEST",
+          "name": "流动性拼车与 LP 组池任务（LP Carpool Quest）风控指南",
+          "url": "https://burndial.org/products/layer3-quests/lp-carpool-quest/"
+        },
+        {
+          "slug": "security-revoke-quest",
+          "ticker": "REVOKE",
+          "name": "每月链上授权体检与高危无限授权清理任务（Security Quest）",
+          "url": "https://burndial.org/products/layer3-quests/security-revoke-quest/"
+        },
+        {
+          "slug": "governance-vote-quest",
+          "ticker": "GOV VOTE",
+          "name": "零 Gas DAO 治理投票任务与链上公民活跃路线",
+          "url": "https://burndial.org/products/layer3-quests/governance-vote-quest/"
+        },
+        {
+          "slug": "testnet-faucet-quest",
+          "ticker": "FAUCET",
+          "name": "热门公链测试网领水与零成本体验任务路线（Testnet Quest）",
+          "url": "https://burndial.org/products/layer3-quests/testnet-faucet-quest/"
+        },
+        {
+          "slug": "social-referral-quest",
+          "ticker": "REFERRAL",
+          "name": "合规社区邀请与推广归因（?from= 矩阵）长期成长路线",
+          "url": "https://burndial.org/products/layer3-quests/social-referral-quest/"
+        },
+        {
+          "slug": "genesis-bonus-daily",
+          "ticker": "GENESIS XP",
+          "name": "创世身份每日加成打卡（Genesis Bonus）30–180 天复利模型",
+          "url": "https://burndial.org/products/layer3-quests/genesis-bonus-daily/"
+        }
+      ]
     }
   ],
   "guides": [
